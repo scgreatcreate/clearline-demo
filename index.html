@@ -35,8 +35,8 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261130d">
-<link rel="stylesheet" href="css/home.css?v=20261130d">
+<link rel="stylesheet" href="css/base.css?v=20261201c">
+<link rel="stylesheet" href="css/home.css?v=20261201c">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
@@ -494,14 +494,12 @@
     <div class="assure">
       <!-- Badge slot: placeholder seal for now. Becomes Mark's DANB "Dental Infection Prevention and Control Certificate"
            badge (Credly). Plain image or a link to his Credly page: Mark to decide (planning/08, E7). -->
-      <div class="badge-slot" role="img" aria-label="Certificate badge (placeholder)">
-        <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
-          <circle cx="36" cy="36" r="34" fill="none" stroke="#5CC0FF" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 4"/>
-          <circle cx="36" cy="36" r="26" fill="rgba(92,192,255,.08)" stroke="#B8E6F9" stroke-opacity=".35" stroke-width="1"/>
-          <path d="m27.5 36.5 5.5 5.5 11.5-12" fill="none" stroke="#B8E6F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="badge-label">[Certificate badge]</span>
-      </div>
+      <!-- Mark's certificate badge (Credly). Plain image for now; if Mark wants it linked, wrap it in:
+           <a href="https://www.credly.com/badges/3b466953-fcf5-4e2f-a7f3-21992cd65495" target="_blank" rel="noopener"> ... </a> -->
+      <img class="badge" src="assets/new/badge-dipc-96.webp"
+           srcset="assets/new/badge-dipc-88.webp 88w, assets/new/badge-dipc-96.webp 96w, assets/new/badge-dipc-176.webp 176w, assets/new/badge-dipc-192.webp 192w"
+           sizes="(max-width:759px) 88px, 96px" width="96" height="96" loading="lazy" decoding="async"
+           alt="Dental Infection Prevention and Control Certificate badge">
       <p class="fine-print">Our goal is to help your practice maintain compliance and audit readiness through education, monitoring, and ongoing support. While we work diligently to reduce compliance risks, no compliance program can guarantee protection from audits, citations, penalties, or regulatory actions.</p>
     </div>
     <div class="fine">
@@ -514,8 +512,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261130d"></script>
-<script src="js/hero.js?v=20261130d"></script>
-<script src="js/booking.js?v=20261130d"></script>
+<script src="js/site.js?v=20261201c"></script>
+<script src="js/hero.js?v=20261201c"></script>
+<script src="js/booking.js?v=20261201c"></script>
 </body>
 </html>

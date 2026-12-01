@@ -238,6 +238,27 @@
   });
   window.addEventListener('orientationchange', function(){ clearTimeout(rto); rto = setTimeout(relayout, 250); });
 
+  /* ================= "What we check" cards on touch screens: no hover, so the hover effect (line charge + photo zoom)
+     plays on scroll. A card is "in view" once its top line is at or above 55% of the screen height (45% from the bottom);
+     it resets when it scrolls back below that point, so it can play again. Reduced motion: the line is just shown. */
+  (function(){
+    var cards = document.querySelectorAll('.area');
+    if(!cards.length || !touchUI) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      Array.prototype.forEach.call(cards, function(c){ c.classList.add('rm-line'); }); return;
+    }
+    var queued = false;
+    function check(){
+      queued = false;
+      var line = window.innerHeight * 0.55;
+      Array.prototype.forEach.call(cards, function(c){ c.classList.toggle('in-view', c.getBoundingClientRect().top <= line); });
+    }
+    function queue(){ if(!queued){ queued = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', queue, {passive:true});
+    window.addEventListener('resize', queue);
+    check();
+  })();
+
   /* ================= FAQ: accessible accordion (several can be open; height via grid rows) ================= */
   Array.prototype.forEach.call(document.querySelectorAll('.qa-q'), function(btn){
     btn.addEventListener('click', function(){

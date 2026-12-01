@@ -412,7 +412,7 @@
         .from('.kicker',{ autoAlpha:0, y:12, duration:.8 }, .35)
         .from('#headline .w',{ autoAlpha:0, y:'0.45em', duration:1, stagger:.035 }, .45)
         .from('.hero-sub',{ autoAlpha:0, y:14, duration:.9 }, .9)
-        .from('.hero-ctas > *',{ autoAlpha:0, y:12, duration:.8, stagger:.08 }, 1.05)
+        .from('.hero-ctas > *',{ autoAlpha:0, y:12, duration:.8, stagger:.08, clearProps:'transform' }, 1.05)   // clear the leftover inline transform so the shared .btn:active press works
         .from('.hero-trust',{ autoAlpha:0, duration:.8 }, 1.25)
         .from('.cue',{ autoAlpha:0, duration:.8 }, 2.2)
         .add(scanLoop, 1.5);
