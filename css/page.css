@@ -94,13 +94,57 @@
 .legal h2{font-size:clamp(20px,1.8vw,24px);margin-top:36px}
 .legal .updated{margin-top:36px;font-size:13px}
 
+/* ---------- About ---------- */
+.about-prose p{font-size:18px;line-height:1.7;color:var(--text-l)}
+.about-prose p+p{margin-top:22px}
+.statement{margin-left:0;margin-right:0;max-width:52em;padding:34px 36px;border-radius:20px;background:linear-gradient(135deg,#0B3D73,#062A5A);
+  box-shadow:0 30px 60px -36px rgba(0,34,77,.6)}
+.statement p{font-size:clamp(20px,2vw,26px);font-weight:400;line-height:1.45;letter-spacing:-.01em;color:#fff}
+/* ---------- Compliance Corner ---------- */
+.post-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post-link{position:relative;display:flex;flex-direction:column;height:100%;padding:24px 24px 26px;border-radius:18px;background:#fff;border:1px solid var(--line-l);
+  box-shadow:0 30px 60px -40px rgba(0,34,77,.35);color:var(--text-l);
+  transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast) var(--ease-smooth-out),border-color var(--duration-fast) var(--ease-smooth-out)}
+.post-link:hover{transform:translateY(-3px);border-color:#B7CCE0;box-shadow:0 36px 64px -38px rgba(0,34,77,.45)}
+.post-link:active{transform:translateY(-1px)}
+.post-link:focus-visible{border-radius:18px;outline-offset:3px}
+.post-sample{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fix-l);background:var(--fix-bg);border-radius:6px;padding:3px 8px}
+.post-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--text-l2)}
+.post-link h2{margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.3;color:var(--text-l)}
+.post-sum{margin-top:10px;font-size:15px;line-height:1.55;color:var(--text-l2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-more{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--pass-l)}
+.post-more .arrow{width:16px;height:16px;transition:transform var(--duration-fast) var(--ease-smooth-out)}
+.post-link:hover .post-more .arrow{transform:translateX(3px)}
+.template-banner+.post-grid,.template-banner+.article-grid{margin-top:32px}
+.article-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:64px;align-items:start}
+.article-grid .body-sec+.body-sec{margin-top:0}
+.related{padding:22px 24px;border-radius:16px;background:rgba(255,255,255,.66);border:1px solid var(--line-l)}
+.related h2{font-size:16px;font-weight:600;letter-spacing:0;color:var(--text-l);margin-bottom:12px}
+.related ul{list-style:none;display:grid;gap:10px}
+.related .tlink{font-size:15px}
+/* ---------- service pages: price line + water quality block ---------- */
+.price-band{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px 26px;border-radius:16px;background:#fff;border:1px solid var(--line-l);max-width:46em}
+.price-band .price-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-l2)}
+.price-band .price{font-size:30px;font-weight:500;letter-spacing:-.02em;color:var(--text-l)}
+.price-band .price-note{font-size:15px;color:var(--text-l2)}
+.water-quality{max-width:46em}
+.water-quality p{margin-top:12px;font-size:17px;line-height:1.7;color:var(--text-l)}
+
 @media (max-width:1100px){
+  .post-grid{grid-template-columns:1fr 1fr}
+  .article-grid{grid-template-columns:1fr;gap:40px}
   .qa-group{grid-template-columns:1fr;gap:20px}
   .head-grid{grid-template-columns:1fr;gap:40px}
   .head-media{max-width:640px}
   .blocks{grid-template-columns:1fr 1fr}
 }
 @media (max-width:759px){
+  .about-prose p{font-size:16px}
+  .statement{padding:24px 20px}
+  .post-grid{grid-template-columns:1fr;gap:12px}
+  .post-link{padding:20px 20px 22px}
+  .price-band{padding:18px 18px}
+  .water-quality p{font-size:16px}
   :root{--head-pb:72px}
   .split{grid-template-columns:1fr;gap:48px}
   .blocks{grid-template-columns:1fr;gap:12px}

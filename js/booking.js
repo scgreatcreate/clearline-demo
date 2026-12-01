@@ -28,6 +28,10 @@
 
   var today = new Date(); today.setHours(0,0,0,0);
   var view = new Date(today.getFullYear(), today.getMonth(), 1);
+  // late in the month (no weekday left after today): open on next month, so the calendar never starts empty
+  (function(){ var d = new Date(today), last = new Date(today.getFullYear(), today.getMonth()+1, 0).getDate(), any = false;
+    for(var k = today.getDate()+1; k <= last; k++){ d.setDate(k); if(d.getDay() !== 0 && d.getDay() !== 6){ any = true; break; } }
+    if(!any) view = new Date(today.getFullYear(), today.getMonth()+1, 1); })();
   var minView = new Date(view), maxView = new Date(view.getFullYear(), view.getMonth()+2, 1);
   var selDate = null, selTime = null;
   var daysEl = document.getElementById('days'), chipsEl = document.getElementById('chips');
@@ -83,14 +87,18 @@
       setAttr(c, 'aria-label', booked ? t + ', booked' : null);
       setAttr(c, 'aria-pressed', selTime===t && !off ? 'true' : 'false');
     });
-  }  function update(){
+  }
+  // Two booking paths: "call" (free 15-minute call) and "inspection" (with a deposit step: UI only, no payment).
+  var bookPath = 'call', depositStep = false;
+  function update(){
     var msg;
+    depositStep = false;
     if(!selDate) msg = 'Pick a day, then a time.';
     else if(!selTime) msg = fmtDay(selDate) + '. Now pick a time.';
     else msg = fmtDay(selDate) + ' at ' + selTime + ' ET';
     softSwap(sumEl, msg);
     confirmBtn.disabled = !(selDate && selTime);
-    confirmBtn.textContent = 'Confirm time';
+    confirmBtn.textContent = bookPath === 'inspection' ? 'Continue to deposit' : 'Confirm time';
   }
   function selectedDayBtn(){
     if(!selDate) return null;
@@ -416,8 +424,63 @@
   nextBtn.addEventListener('click', function(){ if(view<maxView) changeMonth(1); });
   confirmBtn.addEventListener('click', function(){
     if(confirmBtn.disabled) return;
-    softSwap(sumEl, 'Demo only: nothing was booked. ' + fmtDay(selDate) + ' at ' + selTime + ' ET is highlighted.');
+    if(bookPath === 'inspection' && !depositStep){
+      // deposit step: shown in the summary area, so the glass panel keeps its size (no re-bake)
+      depositStep = true;
+      softSwap(sumEl, 'Deposit to reserve: [$ deposit]. Payment is by card. [Deposit terms]');
+      confirmBtn.textContent = 'Pay deposit to reserve';
+      return;
+    }
+    softSwap(sumEl, bookPath === 'inspection'
+      ? 'Demo only: no payment was taken and nothing was booked.'
+      : 'Demo only: nothing was booked. ' + fmtDay(selDate) + ' at ' + selTime + ' ET is highlighted.');
   });
+
+  /* ---- booking path switch ("Book a free 15-minute call" / "Book an inspection") ---- */
+  var pathBtns = Array.prototype.slice.call(document.querySelectorAll('#book .path'));
+  var pathParts = Array.prototype.slice.call(document.querySelectorAll('#book [data-for]'));
+  function setPath(p){
+    if(p !== 'call' && p !== 'inspection') return;
+    bookPath = p;
+    pathBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-path') === p ? 'true' : 'false'); });
+    pathParts.forEach(function(el){ el.hidden = el.getAttribute('data-for') !== p; });
+    sched.setAttribute('aria-label', p === 'inspection' ? 'Choose an inspection time (demo)' : 'Choose a call time (demo)');
+    update();
+  }
+  pathBtns.forEach(function(b){ b.addEventListener('click', function(){ setPath(b.getAttribute('data-path')); }); });
+  // links elsewhere on the page (pricing cards) can open a path: <a href="#book" data-book="inspection">
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-book]');
+    if(a) setPath(a.getAttribute('data-book'));
+  });
+
+  /* ---- "Prefer to write?" form: demo only (no network call), live character counter ---- */
+  var wForm = document.getElementById('writeForm');
+  if(wForm){
+    var wMsg = document.getElementById('w-msg'), wCount = wForm.querySelector('.count'), wN = wCount.querySelector('.n'),
+        wLive = document.getElementById('w-live'), wFields = wForm.querySelector('.write-fields'), wDone = wForm.querySelector('.write-done'),
+        wMax = parseInt(wMsg.getAttribute('maxlength'), 10) || 500, wSaid = '';
+    var count = function(){
+      var n = wMsg.value.length, left = wMax - n;
+      wN.textContent = n;
+      wCount.classList.toggle('near', left <= 50);
+      // tell screen readers only near the limit, not on every keystroke
+      var say = left === 0 ? 'Character limit reached.' : left <= 50 ? left + ' characters left.' : '';
+      if(say && say.split(' ')[0] !== wSaid.split(' ')[0] && (left === 0 || left % 10 === 0)){ wLive.textContent = say; wSaid = say; }
+    };
+    wMsg.addEventListener('input', count);
+    wForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!wForm.checkValidity()){ wForm.reportValidity(); return; }
+      wFields.hidden = true; wDone.hidden = false;
+      document.getElementById('write-h').focus({ preventScroll:true });
+    });
+    document.getElementById('w-again').addEventListener('click', function(){
+      wForm.reset(); count(); wDone.hidden = true; wFields.hidden = false;
+      document.getElementById('w-name').focus();
+    });
+    count();
+  }
   renderDays(); renderChips();
 
   // Bake after fonts settle (layout is final), then only when the glass changes size.
