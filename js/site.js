@@ -259,6 +259,28 @@
     check();
   })();
 
+  /* ================= "A visit in photos" (homepage) =================
+     Mouse screens: the four photos fade + rise in once, left to right, when the row scrolls into view; then still.
+     Touch screens / narrow windows: a sideways swipe row (CSS scroll-snap). Nothing ever moves on its own.
+     When the row scrolls sideways it becomes a labelled, focusable region so keyboards can scroll it too. */
+  (function(){
+    var scroller = document.querySelector('.visit-scroller'), row = scroller && scroller.querySelector('.visit-row');
+    if(!row) return;
+    function kb(){
+      var scrolls = scroller.scrollWidth > scroller.clientWidth + 1;
+      if(scrolls){ scroller.setAttribute('tabindex','0'); scroller.setAttribute('role','region'); scroller.setAttribute('aria-label','Visit photos, scroll sideways for more'); }
+      else { scroller.removeAttribute('tabindex'); scroller.removeAttribute('role'); scroller.removeAttribute('aria-label'); }
+    }
+    kb(); window.addEventListener('resize', kb);
+    var swipe = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 759px)').matches;
+    if(swipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    row.classList.add('visit-anim');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ row.classList.add('in'); io.disconnect(); } });
+    }, {threshold:.2});
+    io.observe(row);
+  })();
+
   /* ================= FAQ: accessible accordion (several can be open; height via grid rows) ================= */
   Array.prototype.forEach.call(document.querySelectorAll('.qa-q'), function(btn){
     btn.addEventListener('click', function(){

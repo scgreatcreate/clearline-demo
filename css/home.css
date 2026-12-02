@@ -47,7 +47,10 @@ h1 .w{display:inline-block;will-change:transform}
 /* The clearing: "Three areas" lifts to w3 by the end of its columns (light text stays AA), then the whole gap
    (its bottom padding + the report's top run) eases w3 -> w3c -> w7 as one S-curve; the report then clears to w9. */
 #check{--from:var(--w0);--land:var(--w3);--settle:calc(100% - var(--check-pb));--to:var(--w3c)}
-#report{--from:var(--w3c);--land:var(--w7);--settle:var(--clear-run);--to:var(--w9)}
+/* the clearing after "What we check" belongs to the first light section (the visit photos): w3c -> w7 within --clear-run
+   as before, then on to w9 by its bottom (as the report did), so the fade's curve matches the old one to within 1-2/255 */
+#visit{--from:var(--w3c);--land:var(--w7);--settle:var(--clear-run);--to:var(--w9)}
+#report{--from:var(--w9);--to:var(--w9)}
 #book{--from:var(--w9);--to:var(--w9)}
 #faq{--from:var(--w9);--to:var(--w9)}
 .check{padding:120px 0 var(--check-pb)}
@@ -108,9 +111,40 @@ h1 .w{display:inline-block;will-change:transform}
 .area li::before{content:"";flex:none;width:10px;height:1px;background:var(--text-d3);transform:translateY(-4px)}
 
 /* ---------- REPORT (light) ---------- */
-/* the fade (w3c -> w7 over --clear-run) is unchanged; the content is lifted into its light end, stopping where the water
-   is still lighter than w6 (+ a small margin): desktop w6 is passed 109px in, phone 81px. Dark text there is about 7.5:1 */
-.report{--report-lift:80px;padding:calc(var(--settle) - var(--report-lift)) 0 120px}
+.report{padding:24px 0 120px}
+
+/* ---------- A VISIT IN PHOTOS (light) ---------- */
+/* The fade (w3c -> w7 over --clear-run) is unchanged; the first block after it is lifted into its light end, stopping where
+   the water is still lighter than w6 (+ a small margin): desktop w6 is passed 109px in, phone 81px. Dark text there is about 7.5:1 */
+.visit{--lift:80px;padding:calc(var(--settle) - var(--lift)) 0 120px}
+.visit .sec-head{margin-bottom:40px}
+.visit .sec-head p{color:#33506D}   /* a step darker than --text-l2: this line sits high in the fade (lighter than w6), keeps ~5.5:1 */
+.visit-row{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.visit-card figure{margin:0}
+.visit-media{aspect-ratio:4/5;border-radius:14px;overflow:hidden;overflow:clip;background:#0B3D73;box-shadow:0 24px 44px -30px rgba(0,34,77,.55)}
+.visit-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform calc(var(--duration-very-slow) * 1.05) var(--ease-smooth-out)}
+@media (hover:hover){.visit-card:hover .visit-media img{transform:scale(1.08)}}   /* same as the "What we check" cards */
+.visit-card figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-l2)}
+/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): fade + slight rise, left to right, once (550ms each, 132ms apart) */
+.visit-anim .visit-card{opacity:0;transform:translateY(14px);transition:opacity 550ms var(--ease-smooth-out),transform 550ms var(--ease-smooth-out)}
+.visit-anim.in .visit-card{opacity:1;transform:none}
+.visit-anim.in .visit-card:nth-child(2){transition-delay:132ms}
+.visit-anim.in .visit-card:nth-child(3){transition-delay:264ms}
+.visit-anim.in .visit-card:nth-child(4){transition-delay:396ms}
+@media (max-width:1100px){.visit-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* touch screens (and narrow windows): one sideways row, wider than the screen, with snap; one card plus the edge of the next */
+@media (hover:none) and (pointer:coarse), (max-width:759px){
+  /* --gutter = the page's side margin (.wrap): 16px on phones, the hero-wrap margin from 760px (e.g. an iPad) */
+  .visit-scroller{--gutter:16px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .visit-scroller::-webkit-scrollbar{display:none}
+  @media (min-width:760px){.visit-scroller{--gutter:max(36px, (100vw - 1264px) / 2)}}
+  .visit-row{display:flex;gap:12px;width:max-content}
+  .visit-card{flex:none;width:min(calc((100vw - 32px) * .8), 340px);scroll-snap-align:start}   /* 80% of the phone column: the next card peeks in */
+  .visit-scroller:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:14px}
+}
+@media (prefers-reduced-motion: reduce){.visit-media img{transition:none}.visit-card:hover .visit-media img{transform:none}
+  .visit-anim .visit-card{opacity:1;transform:none;transition:none}}
 /* How a visit works: four short steps on the clear water, leading into the report */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;margin:0 0 64px}
 .steps li{display:flex;align-items:center;gap:12px;min-width:0}
@@ -333,7 +367,9 @@ h1 .w{display:inline-block;will-change:transform}
   .tag .t-status svg{width:10px;height:10px}
   .tags-label{font-size:10.5px}
   .check{padding:84px 0 var(--check-pb)}
-  .report{padding-bottom:84px;--report-lift:58px}
+  .report{padding:16px 0 84px}
+  .visit{--lift:58px;padding-bottom:84px}
+  .visit .sec-head{margin-bottom:28px}
   .areas{grid-template-columns:1fr}
   .area,.area+.area{padding:28px 0}
   .area+.area{border-top:1px solid var(--line-d)}
@@ -374,14 +410,21 @@ h1 .w{display:inline-block;will-change:transform}
 .why-card p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--text-l2)}
 .pricing{padding:0 0 104px}
 /* 1 or 2 cards, centered in the section */
-.price-grid{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.price-card{flex:0 1 420px;min-width:0}
+/* one plan: a single centered card, fine print under it */
+.price-single{display:grid;justify-items:center;gap:14px}
+.price-card{width:min(100%, 420px);min-width:0}
 .price-card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line-l);border-radius:18px;padding:28px 28px 30px;
   box-shadow:0 30px 60px -40px rgba(0,34,77,.35)}
 .price-card h3{font-size:18px;font-weight:500;color:var(--text-l)}
 .price-card .price{margin-top:12px;font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--text-l);font-variant-numeric:tabular-nums}
 .price-card .price-line{margin:10px 0 24px;font-size:15px;line-height:1.55;color:var(--text-l2)}
 .price-card .btn{margin-top:auto}
+.price-single .price-card{align-items:center;text-align:center}
+.price-card .price-from{font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--text-l2)}
+.price-single .price-card .price{margin-top:6px;font-size:52px}
+.price-card .price-per{margin-top:4px;font-size:15px;color:var(--text-l2)}
+.price-single .price-card .price-line{margin:16px 0 24px}
+.price-fine{max-width:34em;text-align:center;font-size:13px;line-height:1.5;color:var(--text-l2)}
 .btn-ghost-l{color:var(--text-l);border:1px solid rgba(0,34,77,.22);background:rgba(255,255,255,.55)}
 .btn-ghost-l:hover{border-color:rgba(0,34,77,.5);background:#fff}
 .btn-ghost-l:active{background:#E9F1F8}
@@ -429,7 +472,7 @@ h1 .w{display:inline-block;will-change:transform}
   .why-card{padding:20px 20px 22px}
   .pricing{padding-bottom:80px}
   .price-card{padding:22px 20px 24px}
-  .price-card .price{font-size:34px}
+  .price-card .price,.price-single .price-card .price{font-size:44px}
   .price-card .btn{width:100%}
   .paths{display:flex;width:100%;justify-self:stretch}
   .path{flex:1 1 0;padding:0 8px;font-size:13px;height:42px;white-space:normal;line-height:1.2}

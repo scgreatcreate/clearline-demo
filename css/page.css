@@ -123,8 +123,9 @@
 .related ul{list-style:none;display:grid;gap:10px}
 .related .tlink{font-size:15px}
 /* ---------- service pages: price line + water quality block ---------- */
-.price-band{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px 26px;border-radius:16px;background:#fff;border:1px solid var(--line-l);max-width:46em}
-.price-band .price-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-l2)}
+.price-band{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:22px 26px;border-radius:16px;background:#fff;border:1px solid var(--line-l);max-width:46em}
+.price-band .price-label{font-size:16px;color:var(--text-l2)}   /* reads as a sentence: "Plans from $395 per quarter*" */
+.price-wrap .price-fine{margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-l2);max-width:46em}
 .price-band .price{font-size:30px;font-weight:500;letter-spacing:-.02em;color:var(--text-l)}
 .price-band .price-note{font-size:15px;color:var(--text-l2)}
 .water-quality{max-width:46em}

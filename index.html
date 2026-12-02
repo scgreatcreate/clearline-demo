@@ -35,8 +35,8 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261201c">
-<link rel="stylesheet" href="css/home.css?v=20261201c">
+<link rel="stylesheet" href="css/base.css?v=20261202c">
+<link rel="stylesheet" href="css/home.css?v=20261202c">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
@@ -223,7 +223,56 @@
       </article>
     </div>
     <!-- copy: Mark to OK -->
-    <p class="areas-note">Photos are illustrative.</p>
+    <p class="areas-note">Photos on this page are illustrative.</p>
+  </div>
+</section>
+
+<!-- ===================== A VISIT IN PHOTOS (Mark's real-work images, baked by tools/bake-service-photos.py) ===================== -->
+<!-- Sits on the light end of the fade: this section now owns the w3c -> w7 clearing that the report had, unchanged. -->
+<section class="visit zone clear" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <!-- copy: Mark to OK -->
+    <div class="sec-head">
+      <h2 id="visit-h">What a visit looks like</h2>
+      <p>[Visit photos intro line]</p>
+    </div>
+    <!-- desktop: four in a row, fading in one after another once; touch screens: a sideways swipe row (scroll-snap). Nothing moves on its own. -->
+    <div class="visit-scroller">
+      <ul class="visit-row">
+        <li class="visit-card">
+          <figure>
+            <div class="visit-media"><img src="assets/new/visit-1-sampling-320.webp" srcset="assets/new/visit-1-sampling-320.webp 320w, assets/new/visit-1-sampling-640.webp 640w"
+                 sizes="(max-width:759px) 78vw, (max-width:1100px) 45vw, 300px" width="320" height="400" loading="lazy" decoding="async"
+                 alt="Specialist in a gown, face shield and gloves filling a sample cup from a dental unit&#8217;s water line."></div>
+            <figcaption>Sampling your waterlines</figcaption>
+          </figure>
+        </li>
+        <li class="visit-card">
+          <figure>
+            <div class="visit-media"><img src="assets/new/visit-2-sample-320.webp" srcset="assets/new/visit-2-sample-320.webp 320w, assets/new/visit-2-sample-640.webp 640w"
+                 sizes="(max-width:759px) 78vw, (max-width:1100px) 45vw, 300px" width="320" height="400" loading="lazy" decoding="async"
+                 alt="Gloved hand holding a clear sample cup as water runs into it from the line."></div>
+            <figcaption>Each sample, sealed for the lab</figcaption>
+          </figure>
+        </li>
+        <li class="visit-card">
+          <figure>
+            <div class="visit-media"><img src="assets/new/visit-3-surface-320.webp" srcset="assets/new/visit-3-surface-320.webp 320w, assets/new/visit-3-surface-640.webp 640w"
+                 sizes="(max-width:759px) 78vw, (max-width:1100px) 45vw, 300px" width="320" height="400" loading="lazy" decoding="async"
+                 alt="Specialist in a lab coat holding a surface test meter that shows a pass reading."></div>
+            <figcaption>Testing surfaces for bacteria</figcaption>
+          </figure>
+        </li>
+        <li class="visit-card">
+          <figure>
+            <div class="visit-media"><img src="assets/new/visit-4-records-320.webp" srcset="assets/new/visit-4-records-320.webp 320w, assets/new/visit-4-records-640.webp 640w"
+                 sizes="(max-width:759px) 78vw, (max-width:1100px) 45vw, 300px" width="320" height="400" loading="lazy" decoding="async"
+                 alt="A staff member reads a checklist on a clipboard next to a specialist in a gown and mask."></div>
+            <figcaption>Reviewing your records</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -311,31 +360,27 @@
   </div>
 </section>
 
-<!-- ===================== PRICING (amounts and wording: Mark, planning/08 E4). 1 or 2 cards: delete the second <li> for one price.
+<!-- ===================== PRICING (Mark's decision, 2026-12-02: one plan, "Starting at $395 per quarter*" + fine print).
      Mark's earlier pricing line, kept for reference: "Tailored compliance solutions with pricing designed around your practice's size and requirements." -->
 <section class="pricing zone clear" id="pricing" aria-labelledby="pricing-h">
   <div class="wrap">
     <!-- copy: Mark to OK -->
     <div class="sec-head">
-      <h2 id="pricing-h">[Pricing headline]</h2>
+      <h2 id="pricing-h">Simple, predictable pricing</h2>
       <p>[Pricing intro line]</p>
     </div>
-    <ul class="price-grid">
-      <li class="price-card">
-        <h3>[Service or plan name]</h3>
-        <p class="price">[$ price]</p>
+    <div class="price-single">
+      <!-- copy: Mark to OK -->
+      <div class="price-card">
+        <p class="price-from">Starting at</p>
+        <p class="price">$395</p>
+        <p class="price-per">per quarter*</p>
         <p class="price-line">[Short line: what's included]</p>
         <a class="btn btn-primary" href="#book" data-book="inspection">Book an inspection
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </li>
-      <li class="price-card">
-        <h3>[Service or plan name]</h3>
-        <p class="price">[$ price]</p>
-        <p class="price-line">[Short line: what's included]</p>
-        <a class="btn btn-ghost-l" href="#book" data-book="inspection">Book an inspection
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </li>
-    </ul>
+      </div>
+      <p class="price-fine">*Based on a yearly contract for dental offices with 6 or fewer operatories.</p>
+    </div>
   </div>
 </section>
 
@@ -512,8 +557,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261201c"></script>
-<script src="js/hero.js?v=20261201c"></script>
-<script src="js/booking.js?v=20261201c"></script>
+<script src="js/site.js?v=20261202c"></script>
+<script src="js/hero.js?v=20261202c"></script>
+<script src="js/booking.js?v=20261202c"></script>
 </body>
 </html>

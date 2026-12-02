@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/base.css?v=20261201c">
-<link rel="stylesheet" href="../../css/page.css?v=20261201c">
+<link rel="stylesheet" href="../../css/base.css?v=20261202c">
+<link rel="stylesheet" href="../../css/page.css?v=20261202c">
 </head>
 <body>
 <!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py -->
@@ -170,9 +170,13 @@
       <p class="triad">OSHA protects staff. CDC guidance protects patients. ClearLine shows you where you stand.</p>
       <p class="fine-note">Not affiliated with OSHA.</p>
     </div>
-    <!-- Price line (planning/08 A3 + E4: amount and wording from Mark). Replaces Mark's earlier pricing line, kept here so it can come back:
+    <!-- Price line (Mark's decision 2026-12-02: "Plans from $395 per quarter*" + fine print). Replaces Mark's earlier pricing line, kept here so it can come back:
          "Tailored compliance solutions with pricing designed around your practice's size and requirements." -->
-    <p class="body-sec price-band"><span class="price-label">Price</span><span class="price">[$ price]</span><span class="price-note">[Price note, e.g. per visit]</span></p>
+    <!-- copy: Mark to OK (Mark's decision, 2026-12-02) -->
+    <div class="body-sec price-wrap">
+      <p class="price-band"><span class="price-label">Plans from</span><span class="price">$395</span><span class="price-note">per quarter*</span></p>
+      <p class="price-fine">*Based on a yearly contract for dental offices with 6 or fewer operatories.</p>
+    </div>
     <!-- copy: Mark to OK -->
     <div class="body-sec cta-band">
       <h2>See where your practice stands.</h2>
@@ -240,6 +244,6 @@
 </footer>
 <!-- /@footer -->
 
-<script src="../../js/site.js?v=20261201c"></script>
+<script src="../../js/site.js?v=20261202c"></script>
 </body>
 </html>
