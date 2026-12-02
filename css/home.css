@@ -19,6 +19,7 @@ h1{font-weight:500;font-size:clamp(40px,4.7vw,74px);line-height:1.03;letter-spac
 h1 .w{display:inline-block;will-change:transform}
 .hero-sub{margin-top:26px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--text-d2);max-width:35em;font-weight:300}
 .hero-ctas{margin-top:71px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-ctas.intro .btn{transition:none}   /* while GSAP animates them in (hero.js), the CSS transform transition must not fight it */
 .hero-trust{margin-top:28px;font-size:13px;color:var(--text-d3);display:flex;gap:10px;align-items:center}
 .hero-trust svg{flex:none;opacity:.8}
 
@@ -95,6 +96,12 @@ h1 .w{display:inline-block;will-change:transform}
 .area-link:active::after{background:rgba(184,230,249,.04)}
 .area-link:focus-visible{outline:none}
 .area-link:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px}
+/* touch screens (scroll trigger): line charge and zoom together over 700ms, with a gentle ease-out (easeOutCubic: moves at
+   once, no slow start, a softer finish than the sharper desktop curve). Desktop hover keeps its timing. */
+@media (hover:none) and (pointer:coarse){
+  .area::before{transition:transform 700ms cubic-bezier(.33,1,.68,1)}
+  .area-media img,.area-media svg{transition:transform 700ms cubic-bezier(.33,1,.68,1)}
+}
 @media (prefers-reduced-motion: reduce){.area-media img,.area-media svg{transition:none}
   .area:hover .area-media img,.area:hover .area-media svg,.area.in-view .area-media img,.area.in-view .area-media svg{transform:none}
   .area.rm-line::before{transform:scaleX(1);transition:none}}   /* touch + reduced motion: no zoom, the line is simply shown */
@@ -125,24 +132,34 @@ h1 .w{display:inline-block;will-change:transform}
 .visit-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform calc(var(--duration-very-slow) * 1.05) var(--ease-smooth-out)}
 @media (hover:hover){.visit-card:hover .visit-media img{transform:scale(1.08)}}   /* same as the "What we check" cards */
 .visit-card figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-l2)}
-/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): fade + slight rise, left to right, once (550ms each, 132ms apart) */
-.visit-anim .visit-card{opacity:0;transform:translateY(14px);transition:opacity 550ms var(--ease-smooth-out),transform 550ms var(--ease-smooth-out)}
+/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): fade + slight rise, left to right, once (650ms each, 156ms apart) */
+.visit-anim .visit-card{opacity:0;transform:translateY(14px);transition:opacity 650ms var(--ease-smooth-out),transform 650ms var(--ease-smooth-out)}
 .visit-anim.in .visit-card{opacity:1;transform:none}
-.visit-anim.in .visit-card:nth-child(2){transition-delay:132ms}
-.visit-anim.in .visit-card:nth-child(3){transition-delay:264ms}
-.visit-anim.in .visit-card:nth-child(4){transition-delay:396ms}
+.visit-anim.in .visit-card:nth-child(2){transition-delay:156ms}
+.visit-anim.in .visit-card:nth-child(3){transition-delay:312ms}
+.visit-anim.in .visit-card:nth-child(4){transition-delay:468ms}
 @media (max-width:1100px){.visit-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* touch screens (and narrow windows): one sideways row, wider than the screen, with snap; one card plus the edge of the next */
 @media (hover:none) and (pointer:coarse), (max-width:759px){
   /* --gutter = the page's side margin (.wrap): 16px on phones, the hero-wrap margin from 760px (e.g. an iPad) */
-  .visit-scroller{--gutter:16px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);
+  .visit-scroller{position:relative;--gutter:16px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);
     overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .visit-scroller::-webkit-scrollbar{display:none}
   @media (min-width:760px){.visit-scroller{--gutter:max(36px, (100vw - 1264px) / 2)}}
   .visit-row{display:flex;gap:12px;width:max-content}
   .visit-card{flex:none;width:min(calc((100vw - 32px) * .8), 340px);scroll-snap-align:start}   /* 80% of the phone column: the next card peeks in */
   .visit-scroller:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:14px}
+  .visit .visit-dots{display:flex;justify-content:center;gap:0;margin-top:14px}
 }
+/* progress dashes under the swipe row (hidden where all four photos show). Each is a 24px-tall button for an easy tap;
+   the visible dash is 6px high: 8px light, the current one 22px site blue (state also shown by length, not only colour) */
+.visit-dots{display:none}
+.visit-dot{height:24px;padding:0 8px;display:grid;place-items:center;border-radius:12px}   /* even gaps; at least 24px wide to tap */
+.visit-dot::before{content:"";width:8px;height:6px;border-radius:3px;background:#6F87A0;opacity:.55;
+  transition:width var(--duration-medium) var(--ease-smooth-out),background-color var(--duration-medium) var(--ease-smooth-out),opacity var(--duration-medium) var(--ease-smooth-out)}
+.visit-dot[aria-current="true"]::before{width:22px;background:#0072BF;opacity:1}
+.visit-dot:focus-visible{outline:2px solid var(--focus);outline-offset:0}
+@media (prefers-reduced-motion: reduce){.visit-dot::before{transition:none}}
 @media (prefers-reduced-motion: reduce){.visit-media img{transition:none}.visit-card:hover .visit-media img{transform:none}
   .visit-anim .visit-card{opacity:1;transform:none;transition:none}}
 /* How a visit works: four short steps on the clear water, leading into the report */

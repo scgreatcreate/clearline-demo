@@ -401,18 +401,32 @@
         window.addEventListener('resize', function(){ setTimeout(stillHero,160); });
         return;
       }
-      running = true; requestAnimationFrame(loop);
-      gsap.set(tagEls,{autoAlpha:0});
-      gsap.set('.tags-label',{autoAlpha:0});
-      document.documentElement.classList.remove('pre');
+      // The intro waits for the web font (Sora, from Google Fonts), at most 1.5 s: a late font re-wraps the headline and
+      // would move the buttons after they have appeared. Everything stays hidden (.pre) until then.
+      var started = false, startIntro = c.add(function(){
+        if(started) return; started = true;
+        layout();
+        running = true; requestAnimationFrame(loop);
+        gsap.set(tagEls,{autoAlpha:0});
+        gsap.set('.tags-label',{autoAlpha:0});
+        document.documentElement.classList.remove('pre');
+        intro();
+      });
+      if(document.fonts && document.fonts.ready){ document.fonts.ready.then(startIntro); setTimeout(startIntro, 1500); }
+      else startIntro();
 
+      function intro(){
+      // the hero buttons' own CSS transform transition is off during the intro (.intro): it lagged GSAP's first write,
+      // so the rise ran from 12px to 12px and the buttons then slid up 12px once the intro ended. fromTo with an explicit end.
+      var ctaWrap = document.querySelector('.hero-ctas'); ctaWrap.classList.add('intro');
       var tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
       tl.to(state,{ reveal:1, duration:2.4, ease:'power2.inOut' }, 0)
         .from('.topbar',{ autoAlpha:0, y:-10, duration:.9 }, .2)
         .from('.kicker',{ autoAlpha:0, y:12, duration:.8 }, .35)
         .from('#headline .w',{ autoAlpha:0, y:'0.45em', duration:1, stagger:.035 }, .45)
         .from('.hero-sub',{ autoAlpha:0, y:14, duration:.9 }, .9)
-        .from('.hero-ctas > *',{ autoAlpha:0, y:12, duration:.8, stagger:.08, clearProps:'transform' }, 1.05)   // clear the leftover inline transform so the shared .btn:active press works
+        .fromTo('.hero-ctas > *',{ autoAlpha:0, y:12 },{ autoAlpha:1, y:0, duration:.8, stagger:.08, clearProps:'transform',   // cleared at the end so the shared .btn:active press works
+           onComplete:function(){ ctaWrap.classList.remove('intro'); } }, 1.05)
         .from('.hero-trust',{ autoAlpha:0, duration:.8 }, 1.25)
         .from('.cue',{ autoAlpha:0, duration:.8 }, 2.2)
         .add(scanLoop, 1.5);
@@ -420,6 +434,7 @@
       // Navbar rule draws itself in once, from under the "r" outward, then stays.
       navBrand._rule = { p:0 }; applyClip(navBrand);
       gsap.to(navBrand._rule, { p:1, duration:1.2, ease:'power2.inOut', delay:1.0, onUpdate:function(){ applyClip(navBrand); } });
+      }
 
       function scanLoop(){
         var x0 = mobile ? -20 : W*0.44, x1 = W+40;

@@ -272,6 +272,31 @@
       else { scroller.removeAttribute('tabindex'); scroller.removeAttribute('role'); scroller.removeAttribute('aria-label'); }
     }
     kb(); window.addEventListener('resize', kb);
+    // progress dashes (touch / narrow screens): follow the swipe; a tap scrolls to that photo
+    var cards = row.querySelectorAll('.visit-card'), dots = document.querySelectorAll('.visit-dot');
+    if(dots.length === cards.length){
+      var dq = false;
+      function current(){
+        var max = scroller.scrollWidth - scroller.clientWidth, x = scroller.scrollLeft;
+        if(max <= 1) return 0;
+        if(x >= max - 2) return cards.length - 1;
+        var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0, best = 0, bd = Infinity;
+        Array.prototype.forEach.call(cards, function(c, i){ var d = Math.abs(c.offsetLeft - pad - x); if(d < bd){ bd = d; best = i; } });
+        return best;
+      }
+      function mark(){ dq = false; var k = current();
+        Array.prototype.forEach.call(dots, function(d, i){ if(i === k) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+      scroller.addEventListener('scroll', function(){ if(!dq){ dq = true; requestAnimationFrame(mark); } }, {passive:true});
+      window.addEventListener('resize', mark);
+      Array.prototype.forEach.call(dots, function(d, i){
+        d.addEventListener('click', function(){
+          var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0;
+          var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          scroller.scrollTo({ left: cards[i].offsetLeft - pad, behavior: smooth ? 'smooth' : 'auto' });
+        });
+      });
+      mark();
+    }
     var swipe = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 759px)').matches;
     if(swipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     row.classList.add('visit-anim');
