@@ -25,23 +25,11 @@ body.lab{background:var(--w9);color:var(--text-l)}
 .lab .book.lab-copy{padding-top:24px}
 .lab .book.lab-copy .sec-head{margin-bottom:24px}
 
-/* ---------- A. calendar suspects (applied to the static copies) ---------- */
-/* 2: frost without filter:blur; soft edge faked with a soft shadow of the same tint */
-.lab-v2 .frost,.lab-v5 .frost{filter:none;box-shadow:0 0 14px 4px rgba(243,249,253,.72)}
-/* 3: no will-change / translateZ anywhere in the calendar */
-.lab-v3 .stage-bg,.lab-v3 .optic,.lab-v3 .frost,.lab-v3 .sched::before,.lab-v3 .sched::after,.lab-v3 .cal,.lab-v3 .slots,.lab-v3 .lens,.lab-v3 .lens-optic,.lab-v3 .lens-copy,
-.lab-v5 .stage-bg,.lab-v5 .optic,.lab-v5 .frost,.lab-v5 .sched::before,.lab-v5 .sched::after,.lab-v5 .cal,.lab-v5 .slots,.lab-v5 .lens,.lab-v5 .lens-optic,.lab-v5 .lens-copy{will-change:auto!important;transform:none!important}
-/* 4: no backdrop image */
-.lab-v4 .stage-bg,.lab-v5 .stage-bg{display:none}
-/* 7: no CSS masks (backdrop soft edge, iridescent rim) */
-.lab-v7 .stage-bg{-webkit-mask:none;mask:none}
-.lab-v7 .sched::before{display:none}
-/* 8: backdrop layer panel-sized instead of oversized */
-.lab-v8 .stage-bg{inset:0}
-/* 9: no big soft drop shadow */
-.lab-v9 .sched{box-shadow:none}
-/* 10: no baked refraction image in the panel */
-.lab-v10 .optic{display:none}
+/* ---------- A. re-test of the fix (2026-12-02) ----------
+   #2 puts the OLD forced layers back on its copy, exactly as before the fix; #3 is a plain copy of the fixed calendar */
+.lab-v2 .stage-bg,.lab-v2 .optic,.lab-v2 .frost{will-change:transform;transform:translateZ(0)}
+.lab-v2 .sched::before,.lab-v2 .sched::after,.lab-v2 .cal,.lab-v2 .slots,.lab-v2 .lens-copy{will-change:transform}
+.lab-v2 .lens{will-change:transform,opacity}
 
 /* ---------- B. swipe-row indicators ---------- */
 .lab-row{padding:40px 0 56px}
@@ -103,5 +91,18 @@ body.lab{background:var(--w9);color:var(--text-l)}
 .lab-tube::after{content:"";position:absolute;left:4px;right:4px;top:1px;height:3px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.75) 20%,rgba(255,255,255,.75) 80%,rgba(255,255,255,0));pointer-events:none}
 .lab-ind-fill .lab-dot::before{width:6px;height:6px;background:rgba(16,44,78,.38);box-shadow:0 0 0 1.5px rgba(255,255,255,.85);
   background-image:linear-gradient(#fff,#fff);background-size:100% calc(var(--on,0) * 100%);background-repeat:no-repeat;background-position:center}
+
+/* 4. GLASS PILL (Elio's version of 2): wider, slimmer capsule; thin grey dashes; a pill lens that fits a dash */
+.lab-ind-pill .lab-dot{width:34px;height:24px}
+.lab-ind-pill .lab-dot::before{width:10px;height:2px;border-radius:1px;background:rgba(16,44,78,.26)}
+.lab-ind-pill .lab-dot[aria-current="true"]::before{background:#0072BF}
+.lab-ind-pill .lab-capsule{inset:3px -8px}                                  /* 18px tall, ~152px wide */
+.lab-ind-pill .lab-capsule::after{inset:1px 12% auto;height:40%}
+.lab-ind-pill .lab-lens{width:24px;height:12px;margin-top:-6px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.42) 42%,rgba(214,234,250,.24) 70%,rgba(185,218,245,.38) 100%);
+  box-shadow:inset 0 .75px 1px #fff,inset 0 -1.5px 3px rgba(0,70,150,.26),inset 0 0 0 .75px rgba(255,255,255,.8),inset 0 0 5px rgba(120,200,255,.42),
+    0 3px 7px -3px rgba(0,40,90,.5),0 .5px 1.5px rgba(0,34,77,.16)}
+.lab-ind-pill .lab-lens::after{left:12%;top:8%;width:76%;height:34%;border-radius:999px;transform:none;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
+.lab-ind-pill .lab-lens-dots b{width:10px;height:2px;margin:-1px 0 0 -5px;border-radius:1px;box-shadow:none}
 
 @media (prefers-reduced-motion: reduce){.lab-dot::before{transition:none}}

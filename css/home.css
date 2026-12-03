@@ -228,7 +228,7 @@ h1 .w{display:inline-block;will-change:transform}
    copies stay hidden until the stage image is ready (.lg-ready). */
 .book{position:relative;overflow-x:hidden;overflow-x:clip}
 .glass-stage{--bezel:22px;--pad:30px;position:relative;isolation:isolate}
-.stage-bg{position:absolute;inset:-110px -120px -190px;z-index:-1;pointer-events:none;background-repeat:no-repeat;opacity:0;will-change:transform;transform:translateZ(0);
+.stage-bg{position:absolute;inset:-110px -120px -190px;z-index:-1;pointer-events:none;background-repeat:no-repeat;opacity:0;
   transition:opacity var(--duration-very-slow) var(--ease-out);
   -webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 64%,rgba(0,0,0,.45) 82%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent,#000 20%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 64%,rgba(0,0,0,.45) 82%,transparent);mask-composite:intersect}
@@ -238,14 +238,12 @@ h1 .w{display:inline-block;will-change:transform}
   /* glass on a light page reads through its shadow: a close contact shadow + a wide soft lift */
   box-shadow:0 1px 2px rgba(0,34,77,.10),0 8px 18px -8px rgba(0,34,77,.22),0 44px 80px -34px rgba(0,34,77,.55),0 0 0 .5px rgba(0,34,77,.12)}
 /* refracted copy of the stage (bezel bends what is just outside the panel) */
-/* own compositor layers: the big filtered copy and the frost are rendered once and cached,
-   so text and state changes on top never re-run the panel's SVG filter */
-.optic{position:absolute;z-index:0;pointer-events:none;background-repeat:no-repeat;opacity:0;transition:opacity var(--duration-slow) var(--ease-out);will-change:transform;transform:translateZ(0)}
+.optic{position:absolute;z-index:0;pointer-events:none;background-repeat:no-repeat;opacity:0;transition:opacity var(--duration-slow) var(--ease-out)}
 .lg-ready .optic{opacity:1}
 .optic-still{position:absolute;inset:0;width:100%;height:100%;display:block}   /* the panel refraction, baked once (booking.js): a plain bitmap, nothing to redraw when it scrolls back into view */
 /* frosted, tinted center where the text sits; the bezel ring stays clear so the bend shows */
 .frost{position:absolute;inset:calc(var(--bezel) - 4px);z-index:1;pointer-events:none;border-radius:calc(30px - var(--bezel) + 4px);
-  background:rgba(243,249,253,.72);filter:blur(7px);will-change:transform;transform:translateZ(0)}
+  background:rgba(243,249,253,.72);filter:blur(7px)}
 /* edge shade + inner glow + specular rim */
 .sched::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
   /* thick bright top/left specular rim, darker edge shade, inner shadow along the bottom (image 19 cues) */
@@ -259,10 +257,10 @@ h1 .w{display:inline-block;will-change:transform}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .cal,.slots{position:relative;z-index:3}
-/* Safari: keep the glass rim, glow and the content each on their own compositor layer, so a change inside
-   the calendar (month switch, chips, text swap) can never invalidate the filtered/masked glass layers */
-.sched::before,.sched::after{will-change:transform}
-.cal,.slots{will-change:transform}
+/* NO forced compositing layers in the calendar (no will-change / translateZ on .stage-bg, .optic, .frost, the rim and
+   glow, .cal, .slots or the lenses at rest). Tested on Elio's iPhone (/lab/glass/, 2026-12-02): with them, iPhone Safari
+   dropped these layers when the calendar scrolled off-screen and re-created them on the way back, so the glass blinked
+   and popped in. Only a lens that is moving gets its own layer, for the length of the move (booking.js). */
 .cal{padding:var(--pad);border-right:1px solid rgba(255,255,255,.6);box-shadow:1px 0 0 rgba(0,34,77,.07)}
 .cal-head{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 /* the month never wraps, even mid-swap while its width eases from the old text to the new one */
@@ -306,12 +304,12 @@ h1 .w{display:inline-block;will-change:transform}
 .slot[disabled]{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);box-shadow:none;color:rgba(10,31,58,.45);cursor:not-allowed}
 .slot.booked{text-decoration:line-through;text-decoration-color:rgba(10,31,58,.4)}
 /* ---- selection LENS (GSAP moves it; transform + opacity only) ---- */
-.lens{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;overflow:hidden;overflow:clip;will-change:transform,opacity;transform-origin:0 0;
+.lens{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;overflow:hidden;overflow:clip;transform-origin:0 0;
   box-shadow:0 8px 16px -8px rgba(0,50,120,.6),0 2px 4px -1px rgba(0,50,120,.25)}
 .lens-day{border-radius:50%}
 .lens-chip{border-radius:999px}
 .lens-optic{position:absolute;overflow:hidden;overflow:clip;pointer-events:none}
-.lens-copy{position:absolute;left:0;top:0;background-repeat:no-repeat;will-change:transform;transform-origin:0 0;opacity:0;transition:opacity var(--duration-fast) var(--ease-out)}
+.lens-copy{position:absolute;left:0;top:0;background-repeat:no-repeat;transform-origin:0 0;opacity:0;transition:opacity var(--duration-fast) var(--ease-out)}
 .lg-ready .lens-copy{opacity:1}
 /* tint: deep under the number (white text above 4.5:1 even over the palest sphere), clear at the rim so the bend shows */
 .lens::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;

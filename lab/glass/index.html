@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /@meta -->
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=20261202p">
-<link rel="stylesheet" href="css/home.css?v=20261202p">
-<link rel="stylesheet" href="lab/lab.css?v=20261202p">
+<link rel="stylesheet" href="css/base.css?v=20261202q">
+<link rel="stylesheet" href="css/home.css?v=20261202q">
+<link rel="stylesheet" href="lab/lab.css?v=20261202q">
 </head>
 <body class="lab">
 <!-- LAB PAGE: hidden test page for Elio's iPhone checks. noindex, not linked, not in the sitemap. Remove /lab/ before launch. -->
@@ -33,14 +33,14 @@
 <section class="zone clear lab-top">
   <div class="wrap lab-intro">
     <p class="lab-kicker">ClearLine lab · A · <a href="lab/">back to lab</a></p>
-    <h1>Calendar glass "pop" test</h1>
+    <h1>Calendar glass "pop" test (re-test of the fix)</h1>
     <p>Each calendar below is separated by more than a screen of empty space. For each number: scroll until the calendar is completely off-screen (up, then down), scroll back, and watch the glass panel. <b>Note the numbers where the glass panel does NOT blink or pop back in.</b></p>
-    <p>1 is the live calendar exactly as on the homepage. 2-10 are copies of it with one thing switched off (copies are static: tapping does nothing).</p>
-    <p class="lab-build" id="labBuild">build 20261202p</p>
+    <p>Your first test showed the blink comes from forced graphics layers (only #3 and #5 stopped it). This re-test: 1 is the fixed live calendar, 2 is a copy with the old layers put back (should still blink), 3 is a plain copy of the fixed one (copies are static: tapping does nothing).</p>
+    <p class="lab-build" id="labBuild">build 20261202q</p>
   </div>
 </section>
 <div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<div class="lab-live-label wrap"><p class="lab-num">1</p><h2>Live (control)</h2><p>The real calendar and code, as on the homepage.</p></div>
+<div class="lab-live-label wrap"><p class="lab-num">1</p><h2>Live, FIXED</h2><p>The real calendar and code as now on the homepage: no forced layers (the fix from your test: #3 and #5 stopped the blink). Should NOT blink. Tap a day and a time too, to check the glass lens still moves smoothly.</p></div>
 <section class="book zone clear" id="book" aria-labelledby="book-h">
   <div class="wrap grid">
     <div class="sec-head">
@@ -124,72 +124,23 @@
 <div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
 <section class="book zone clear lab-copy lab-v2" aria-label="Test 2">
   <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">2</p><h2>Frost without blur</h2><p>The frosted centre (.frost) has no filter:blur; its soft edge is faked with a soft shadow.</p></div>
+    <div class="sec-head lab-label"><p class="lab-num">2</p><h2>Old version (layers back on)</h2><p>A copy with the old forced layers put back exactly as before the fix (will-change / translateZ on every calendar layer). This one SHOULD still blink: it shows your phone can see the difference.</p></div>
     <div class="book-side lab-slot" data-v="2"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
   </div>
 </section>
 <div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
 <section class="book zone clear lab-copy lab-v3" aria-label="Test 3">
   <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">3</p><h2>No extra layers</h2><p>No will-change / translateZ on any calendar layer (.stage-bg, .optic, .frost, rim, glow, .cal, .slots, lenses).</p></div>
+    <div class="sec-head lab-label"><p class="lab-num">3</p><h2>Fixed, copy</h2><p>A plain copy of #1 (the fixed calendar). Should NOT blink.</p></div>
     <div class="book-side lab-slot" data-v="3"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v4" aria-label="Test 4">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">4</p><h2>No backdrop image</h2><p>The silk backdrop (.stage-bg) is hidden: the panel sits over the plain page colour.</p></div>
-    <div class="book-side lab-slot" data-v="4"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v5" aria-label="Test 5">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">5</p><h2>All of 2 + 3 + 4</h2><p>Frost without blur, no extra layers and no backdrop image together.</p></div>
-    <div class="book-side lab-slot" data-v="5"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v6" aria-label="Test 6">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">6</p><h2>Copy, nothing changed</h2><p>A plain copy of #1 with nothing switched off. If this one does NOT blink but #1 does, the copying itself changes the result (tell me).</p></div>
-    <div class="book-side lab-slot" data-v="6"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v7" aria-label="Test 7">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">7</p><h2>No masks</h2><p>The backdrop's soft-edge mask and the iridescent rim (both CSS masks) are off.</p></div>
-    <div class="book-side lab-slot" data-v="7"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v8" aria-label="Test 8">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">8</p><h2>Backdrop not oversized</h2><p>The backdrop layer is panel-sized instead of extending 110-190px past it (much smaller layer).</p></div>
-    <div class="book-side lab-slot" data-v="8"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v9" aria-label="Test 9">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">9</p><h2>No big soft shadow</h2><p>The panel's large soft drop shadow is off.</p></div>
-    <div class="book-side lab-slot" data-v="9"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
-  </div>
-</section>
-<div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
-<section class="book zone clear lab-copy lab-v10" aria-label="Test 10">
-  <div class="wrap grid">
-    <div class="sec-head lab-label"><p class="lab-num">10</p><h2>No baked glass image</h2><p>The baked refraction image inside the panel is removed (the panel shows only frost and tint).</p></div>
-    <div class="book-side lab-slot" data-v="10"><p class="lab-wait">This copy appears once calendar 1 (above) has finished drawing its glass: scroll up to calendar 1 first if it is still empty.</p></div>
   </div>
 </section>
 <div class="lab-spacer" aria-hidden="true"><span>scroll</span></div>
 <section class="zone clear lab-end"><div class="wrap"><p>End of test. <a href="lab/">Back to lab</a></p></div></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261202p"></script>
-<script src="js/booking.js?v=20261202p"></script>
-<script src="lab/glass.js?v=20261202p"></script>
+<script src="js/site.js?v=20261202q"></script>
+<script src="js/booking.js?v=20261202q"></script>
+<script src="lab/glass.js?v=20261202q"></script>
 </body>
 </html>

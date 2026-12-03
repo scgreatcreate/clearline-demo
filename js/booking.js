@@ -374,8 +374,24 @@
     var cx = s.x + w/2, cy = s.y + h/2, f = function(v){ return v.toFixed(3); };
     var orient = th ? function(sx, sy){ return 'rotate('+f(th)+'rad) scale('+f(sx)+','+f(sy)+') rotate('+f(-th)+'rad)'; }
                     : function(sx, sy){ return 'scale('+f(sx)+','+f(sy)+')'; };
-    this.el.style.transform = 'translate3d('+f(cx)+'px,'+f(cy)+'px,0) '+orient(s.sx, s.sy)+' translate('+f(-w/2)+'px,'+f(-h/2)+'px)';
-    this.copy.style.transform = 'translate('+f(M + w/2)+'px,'+f(M + h/2)+'px) '+orient(1/s.sx, 1/s.sy)+' translate3d('+f(-(cx + this.wx))+'px,'+f(-(cy + this.wy))+'px,0)';
+    // 3D (own layer) only while the lens is moving; at rest a plain 2D transform, so no layer is kept (see layer())
+    var z = this.live ? ',0' : '', tr = this.live ? 'translate3d(' : 'translate(';
+    this.el.style.transform = tr+f(cx)+'px,'+f(cy)+'px'+z+') '+orient(s.sx, s.sy)+' translate('+f(-w/2)+'px,'+f(-h/2)+'px)';
+    this.copy.style.transform = 'translate('+f(M + w/2)+'px,'+f(M + h/2)+'px) '+orient(1/s.sx, 1/s.sy)+' '+tr+f(-(cx + this.wx))+'px,'+f(-(cy + this.wy))+'px'+z+')';
+  };
+  // A lens gets its own compositor layer only while it animates, and gives it back ~120 ms after the last move ends.
+  // Kept layers made iPhone Safari blink the calendar when it scrolled back into view (css/home.css, LIQUID GLASS).
+  Lens.prototype.layer = function(on){
+    var self = this;
+    clearTimeout(this.layerT);
+    if(on){
+      if(!this.live){ this.live = true; this.el.style.willChange = 'transform, opacity'; this.copy.style.willChange = 'transform'; }
+      return;
+    }
+    this.layerT = setTimeout(function(){
+      if(!self.live) return;
+      self.live = false; self.el.style.willChange = ''; self.copy.style.willChange = ''; self.render();
+    }, 120);
   };
   Lens.prototype.light = function(cell){
     var prev = this.grid.querySelector('.lit'); if(prev && prev !== cell) prev.classList.remove('lit');
@@ -384,7 +400,8 @@
   Lens.prototype.stop = function(){ if(this.tw){ this.tw.kill(); this.tw = null; } if(hasGsap) gsap.killTweensOf(this.st); };
   Lens.prototype.hide = function(){
     this.shown = false; this.cell = null; this.light(null);
-    if(hasGsap){ this.stop(); gsap.to(this.el,{ opacity:0, duration:.2, ease:'power1.out' }); }
+    var self = this;
+    if(hasGsap){ this.stop(); this.layer(true); gsap.to(this.el,{ opacity:0, duration:.2, ease:'power1.out', onComplete:function(){ self.layer(false); } }); }
     else this.el.style.opacity = 0;
   };
   // Jump without motion (month change, resize, reduced motion)
@@ -393,7 +410,7 @@
     var p = this.measure(cell);
     if(hasGsap){ this.stop(); gsap.killTweensOf(this.el); }
     var st = this.st; st.x = p.x; st.y = p.y; st.sx = st.sy = 1; st.rot = 0; this.render();
-    this.el.style.opacity = 1; this.shown = true; this.cell = cell; this.light(cell);
+    this.el.style.opacity = 1; this.shown = true; this.cell = cell; this.light(cell); this.layer(false);
   };
   // Liquid morph: the leading edge leaves first while the trailing edge holds (a capsule bridging old and
   // new spots, thinning a little at the neck), then the tail catches up and the lens squashes and settles.
@@ -405,9 +422,10 @@
     if(!this.shown){
       // first selection: the drop lands and swells into place
       this.shown = true; this.cell = cell;
+      this.layer(true);
       st.x = p.x; st.y = p.y; st.sx = st.sy = .55; st.rot = 0; this.render();
       gsap.to(this.el,{ opacity:1, duration:.22, ease:'power1.out', overwrite:true });
-      gsap.to(st,{ sx:1, sy:1, duration:.7, ease:'elastic.out(1,0.5)', onUpdate:function(){ self.render(); } });
+      gsap.to(st,{ sx:1, sy:1, duration:.7, ease:'elastic.out(1,0.5)', onUpdate:function(){ self.render(); }, onComplete:function(){ self.layer(false); } });
       setTimeout(function(){ if(self.cell === cell) self.light(cell); }, 90);
       return;
     }
@@ -430,6 +448,7 @@
     // chips: an almost rigid capsule; small stretch along the main travel axis only, less on short moves
     var cStretch = .12*Math.min(1, n/2.5), cOther = .04*Math.min(1, n/2.5);
     st.rot = day ? Math.atan2(dy, dx) : 0;
+    this.layer(true);
     var T = { t:0 };
     this.tw = gsap.to(T,{ t:1, duration:dur, ease:'none',
       onUpdate:function(){
@@ -460,15 +479,16 @@
         // the landing bounce (kept): a soft squash along the travel axis, then an elastic settle
         var sq = day ? { sx:.9, sy:1.08 } : (horiz ? { sx:.95, sy:1.035 } : { sx:1.035, sy:.95 });
         gsap.fromTo(st, sq, { sx:1, sy:1, duration:.62, ease:'elastic.out(1,0.42)',
-          onUpdate:function(){ self.render(); }, onComplete:function(){ st.rot = 0; self.render(); } });
+          onUpdate:function(){ self.render(); }, onComplete:function(){ st.rot = 0; self.render(); self.layer(false); } });
       }
     });
   };
   Lens.prototype.press = function(on){
     if(!hasGsap || reduceMQ.matches || !this.shown) return;
     var self = this;
+    this.layer(true);
     gsap.to(this.st, on ? { sx:1.12, sy:1.12, duration:.2, ease:'power2.out', overwrite:'auto', onUpdate:function(){ self.render(); } }
-                        : { sx:1, sy:1, duration:.6, ease:'elastic.out(1,0.45)', overwrite:'auto', onUpdate:function(){ self.render(); } });
+                        : { sx:1, sy:1, duration:.6, ease:'elastic.out(1,0.45)', overwrite:'auto', onUpdate:function(){ self.render(); }, onComplete:function(){ self.layer(false); } });
   };
 
   var lensDay = new Lens(document.getElementById('lensDay'), daysEl, 'day');

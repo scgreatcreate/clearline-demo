@@ -19,13 +19,16 @@
     var deco = document.createElement('div'); deco.className = 'lab-deco'; deco.setAttribute('aria-hidden', 'true');
     ind.insertBefore(deco, ind.firstChild);
     var cap, worm, wl, wm, wr, lens, lensDots, tube, liquid, men;
-    if(kind === 'worm' || kind === 'drop'){ cap = document.createElement('div'); cap.className = 'lab-capsule'; deco.appendChild(cap); }
+    var pill = kind === 'pill', glassLens = kind === 'drop' || pill;
+    // response of the squash to swipe speed: #4 reacts ~18% faster than #2 (shorter smoothing, quicker settle)
+    var vBlend = pill ? .35 : .3, vDecay = pill ? .78 : .82, MAG = pill ? 1.3 : 1.5;
+    if(kind === 'worm' || glassLens){ cap = document.createElement('div'); cap.className = 'lab-capsule'; deco.appendChild(cap); }
     if(kind === 'worm'){
       worm = document.createElement('span'); worm.className = 'lab-worm';
       worm.innerHTML = '<i class="l"></i><i class="m"></i><i class="r"></i>';
       wl = worm.children[0]; wm = worm.children[1]; wr = worm.children[2]; deco.appendChild(worm);
     }
-    if(kind === 'drop'){
+    if(glassLens){
       lens = document.createElement('span'); lens.className = 'lab-lens';
       lensDots = document.createElement('span'); lensDots.className = 'lab-lens-dots';
       for(var k=0; k<n; k++) lensDots.appendChild(document.createElement('b'));
@@ -59,10 +62,11 @@
         wr.style.transform = 'translateX('+Math.max(0, len - 6.5).toFixed(2)+'px)';
       }
       if(lens){
+        // position comes straight from the scroll every frame (no smoothing); only the squash uses the speed
         var x = a + (b - a)*f, s = rm ? 0 : Math.min(.38, spd*.09);
-        var sx = 1 + s, sy = 1 - s*.45, M = 1.5;
-        lens.style.transform = 'translate('+(x - 13).toFixed(2)+'px,0) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
-        lensDots.style.transform = 'translate('+(13 - x*M).toFixed(2)+'px,'+(13 - cy*M).toFixed(2)+'px) scale('+M+')';
+        var sx = 1 + s, sy = 1 - s*.45, M = MAG, hw = lens.offsetWidth/2, hh = lens.offsetHeight/2;
+        lens.style.transform = 'translate('+(x - hw).toFixed(2)+'px,0) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
+        lensDots.style.transform = 'translate('+(hw - x*M).toFixed(2)+'px,'+(hh - cy*M).toFixed(2)+'px) scale('+M+')';
       }
       if(tube){
         var t0 = 9, xi = a + (b - a)*f, fillLen = Math.max(0, xi - t0), dir = vel >= 0 ? 1 : -1, lean = rm ? 0 : Math.min(3, spd*.8);
@@ -84,7 +88,7 @@
       raf = 0;
       var np = readP(), dt = lastT ? Math.max(8, t - lastT) : 16;
       var inst = (np - lastP) / (dt/1000);
-      vel = vel*.7 + inst*.3; if(np === lastP) vel *= .82;
+      vel = vel*(1 - vBlend) + inst*vBlend; if(np === lastP) vel *= vDecay;
       lastP = np; p = np; lastT = t; render();
       if(Math.abs(vel) > .02) raf = requestAnimationFrame(frame); else { vel = 0; lastT = 0; render(); }
     }
