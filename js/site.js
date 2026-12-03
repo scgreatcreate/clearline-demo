@@ -272,44 +272,69 @@
       else { scroller.removeAttribute('tabindex'); scroller.removeAttribute('role'); scroller.removeAttribute('aria-label'); }
     }
     kb(); window.addEventListener('resize', kb);
-    // progress dashes (touch / narrow screens): follow the swipe; a tap scrolls to that photo
-    var cards = row.querySelectorAll('.visit-card'), dots = document.querySelectorAll('.visit-dot');
-    if(dots.length === cards.length){
-      var dq = false;
-      function current(){
-        var max = scroller.scrollWidth - scroller.clientWidth, x = scroller.scrollLeft;
-        if(max <= 1) return 0;
-        if(x >= max - 2) return cards.length - 1;
-        var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0, best = 0, bd = Infinity;
-        Array.prototype.forEach.call(cards, function(c, i){ var d = Math.abs(c.offsetLeft - pad - x); if(d < bd){ bd = d; best = i; } });
-        return best;
+    // Swipe position (touch / narrow screens): the glass pill indicator (Elio's #4 from /lab/dots/), driven continuously
+    // by the swipe position p (0 = photo 1 ... 3 = photo 4, fractional mid-swipe), so it follows the finger. The four
+    // real buttons keep "Photo n of 4", aria-current and tap-to-jump. Reduced motion: no squash, the lens just moves.
+    var cards = row.querySelectorAll('.visit-card'), wrap = document.querySelector('.visit-dots');
+    var dots = wrap ? wrap.querySelectorAll('.visit-dot') : [];
+    if(wrap && dots.length === cards.length && cards.length > 1){
+      var n = cards.length, reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var glass = document.createElement('div'); glass.className = 'visit-glass'; glass.setAttribute('aria-hidden','true');
+      var cap = document.createElement('div'); cap.className = 'visit-capsule'; glass.appendChild(cap);
+      wrap.insertBefore(glass, wrap.firstChild);
+      var lens = document.createElement('span'); lens.className = 'visit-lens'; lens.setAttribute('aria-hidden','true');
+      var view = document.createElement('span'); view.className = 'visit-lens-view';
+      var lensDots = document.createElement('span'); lensDots.className = 'visit-lens-dots';
+      for(var k=0; k<n; k++) lensDots.appendChild(document.createElement('b'));
+      view.appendChild(lensDots); lens.appendChild(view); wrap.appendChild(lens);
+      var cx = [], cy = 0, p = 0, lastP = 0, vel = 0, lastT = 0, raf = 0, M = 1.3;
+      var clamp = function(v, a, b){ return v < a ? a : (v > b ? b : v); };
+      var ease = function(x){ return x*x*(3 - 2*x); };
+      function stepW(){ return cards[1].offsetLeft - cards[0].offsetLeft || 1; }
+      function readP(){ return clamp(scroller.scrollLeft / stepW(), 0, n - 1); }
+      function measure(){
+        cx = Array.prototype.map.call(dots, function(d){ return d.offsetLeft + d.offsetWidth/2; });
+        cy = wrap.offsetHeight/2;
+        Array.prototype.forEach.call(lensDots.children, function(b, i){ b.style.left = cx[i]+'px'; b.style.top = cy+'px'; });
       }
-      // dimming (swipe row only): each photo's overlay follows its distance from the snap point, in step with the swipe:
-      // 0 at the page margin, .45 (about 55% brightness) one card-step away. Reduced motion: current bright, others dim.
-      var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-      function dim(k){
-        var scrolls = scroller.scrollWidth > scroller.clientWidth + 1;
-        var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0;
-        var stepW = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1, x = scroller.scrollLeft;
-        Array.prototype.forEach.call(cards, function(c, i){
+      function render(){
+        var rm = reduceMQ.matches, scrolls = scroller.scrollWidth > scroller.clientWidth + 1, cur = Math.round(p);
+        Array.prototype.forEach.call(dots, function(d, j){ if(j === cur) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+        // photo dimming: 0 at the page margin, .45 (about 55% brightness) one card-step away; reduced motion: current bright, others dim
+        Array.prototype.forEach.call(cards, function(c, j){
           if(!scrolls){ c.style.removeProperty('--dim'); return; }
-          var d = reduceMQ.matches ? (i === k ? 0 : 1) : Math.min(1, Math.abs((c.offsetLeft - pad) - x) / stepW);
-          c.style.setProperty('--dim', (.45 * d).toFixed(3));
+          c.style.setProperty('--dim', (.45 * (rm ? (j === cur ? 0 : 1) : Math.min(1, Math.abs(p - j)))).toFixed(3));
+        });
+        if(!wrap.offsetWidth || !cx.length) return;                       // indicator hidden (desktop)
+        var i = Math.min(Math.floor(p), n - 2), f = p - i, x = cx[i] + (cx[i+1] - cx[i])*f;
+        var s = rm ? 0 : Math.min(.38, clamp(Math.abs(vel), 0, 6)*.09), sx = 1 + s, sy = 1 - s*.45;
+        var hw = lens.offsetWidth/2, hh = lens.offsetHeight/2, step = (cx[1] - cx[0]) || 1;
+        lens.style.transform = 'translate('+(x - hw).toFixed(2)+'px,0) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
+        view.style.transform = 'scale('+(1/sx).toFixed(4)+','+(1/sy).toFixed(4)+')';
+        lensDots.style.transform = 'translate('+(hw - x*M).toFixed(2)+'px,'+(hh - cy*M).toFixed(2)+'px) scale('+M+')';
+        Array.prototype.forEach.call(lensDots.children, function(b, j){
+          b.style.setProperty('--c', ease(clamp(1 - Math.abs(x - cx[j]) / (step*.4), 0, 1)).toFixed(3));   // blue only as it centres
         });
       }
-      function mark(){ dq = false; var k = current();
-        Array.prototype.forEach.call(dots, function(d, i){ if(i === k) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
-        dim(k); }
-      scroller.addEventListener('scroll', function(){ if(!dq){ dq = true; requestAnimationFrame(mark); } }, {passive:true});
-      window.addEventListener('resize', mark);
+      // one rAF loop while the row moves; the lens gets its own layer only for that time (no kept layers: see the calendar)
+      function frame(t){
+        raf = 0;
+        var np = readP(), dt = lastT ? Math.max(8, t - lastT) : 16, inst = (np - lastP) / (dt/1000);
+        vel = vel*.65 + inst*.35; if(np === lastP) vel *= .78;
+        lastP = np; p = np; lastT = t; render();
+        if(Math.abs(vel) > .02) raf = requestAnimationFrame(frame);
+        else { vel = 0; lastT = 0; render(); lens.style.willChange = ''; }
+      }
+      scroller.addEventListener('scroll', function(){ if(!raf){ lens.style.willChange = 'transform'; raf = requestAnimationFrame(frame); } }, {passive:true});
+      window.addEventListener('resize', function(){ measure(); p = lastP = readP(); render(); });
       Array.prototype.forEach.call(dots, function(d, i){
         d.addEventListener('click', function(){
           var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0;
-          var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          scroller.scrollTo({ left: cards[i].offsetLeft - pad, behavior: smooth ? 'smooth' : 'auto' });
+          scroller.scrollTo({ left: cards[i].offsetLeft - pad, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
         });
       });
-      mark();
+      measure(); p = lastP = readP(); render();
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); render(); });
     }
     var swipe = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 759px)').matches;
     if(swipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
