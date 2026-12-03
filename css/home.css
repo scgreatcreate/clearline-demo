@@ -128,26 +128,32 @@ h1 .w{display:inline-block;will-change:transform}
 .visit .sec-head p{color:#33506D}   /* a step darker than --text-l2: this line sits high in the fade (lighter than w6), keeps ~5.5:1 */
 .visit-row{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .visit-card figure{margin:0}
-.visit-media{aspect-ratio:4/5;border-radius:14px;overflow:hidden;overflow:clip;background:#0B3D73;box-shadow:0 24px 44px -30px rgba(0,34,77,.55)}
+.visit-media{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;overflow:clip;background:#0B3D73;box-shadow:0 24px 44px -30px rgba(0,34,77,.55)}
 .visit-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform calc(var(--duration-very-slow) * 1.05) var(--ease-smooth-out)}
 @media (hover:hover){.visit-card:hover .visit-media img{transform:scale(1.08)}}   /* same as the "What we check" cards */
 .visit-card figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-l2)}
-/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): fade + slight rise, left to right, once (650ms each, 156ms apart) */
-.visit-anim .visit-card{opacity:0;transform:translateY(14px);transition:opacity 650ms var(--ease-smooth-out),transform 650ms var(--ease-smooth-out)}
+/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): fade + slight rise, left to right, once (725ms each, 174ms apart) */
+.visit-anim .visit-card{opacity:0;transform:translateY(14px);transition:opacity 725ms var(--ease-smooth-out),transform 725ms var(--ease-smooth-out)}
 .visit-anim.in .visit-card{opacity:1;transform:none}
-.visit-anim.in .visit-card:nth-child(2){transition-delay:156ms}
-.visit-anim.in .visit-card:nth-child(3){transition-delay:312ms}
-.visit-anim.in .visit-card:nth-child(4){transition-delay:468ms}
+.visit-anim.in .visit-card:nth-child(2){transition-delay:174ms}
+.visit-anim.in .visit-card:nth-child(3){transition-delay:348ms}
+.visit-anim.in .visit-card:nth-child(4){transition-delay:522ms}
 @media (max-width:1100px){.visit-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* touch screens (and narrow windows): one sideways row, wider than the screen, with snap; one card plus the edge of the next */
 @media (hover:none) and (pointer:coarse), (max-width:759px){
   /* --gutter = the page's side margin (.wrap): 16px on phones, the hero-wrap margin from 760px (e.g. an iPad) */
-  .visit-scroller{position:relative;--gutter:16px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);
+  /* --cw = card width (80% of the phone column). The gap is the gutter + 2px, so when a card snaps to the page margin the
+     previous card ends past the screen edge: no sliver on the left. A spacer after the last card lets it snap to
+     the margin too (the row simply ends to its right). */
+  .visit-scroller{position:relative;--gutter:16px;--cw:min(calc((100vw - 32px) * .8), 340px);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);
     overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .visit-scroller::-webkit-scrollbar{display:none}
   @media (min-width:760px){.visit-scroller{--gutter:max(36px, (100vw - 1264px) / 2)}}
-  .visit-row{display:flex;gap:12px;width:max-content}
-  .visit-card{flex:none;width:min(calc((100vw - 32px) * .8), 340px);scroll-snap-align:start}   /* 80% of the phone column: the next card peeks in */
+  .visit-row{display:flex;gap:calc(var(--gutter) + 2px);width:max-content}   /* gutter + 2px: clears sub-pixel snap rounding */
+  .visit-row::after{content:"";flex:none;width:calc(100vw - 3 * var(--gutter) - 2px - var(--cw))}
+  .visit-card{flex:none;width:var(--cw);scroll-snap-align:start}   /* the next card peeks in on the right */
+  /* the photos away from the snap point are dimmed (site.js sets --dim from the scroll position); captions stay as they are */
+  .visit-media::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgb(2,10,30);opacity:var(--dim,0);pointer-events:none}
   .visit-scroller:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:14px}
   .visit .visit-dots{display:flex;justify-content:center;gap:0;margin-top:14px}
 }
@@ -236,6 +242,7 @@ h1 .w{display:inline-block;will-change:transform}
    so text and state changes on top never re-run the panel's SVG filter */
 .optic{position:absolute;z-index:0;pointer-events:none;background-repeat:no-repeat;opacity:0;transition:opacity var(--duration-slow) var(--ease-out);will-change:transform;transform:translateZ(0)}
 .lg-ready .optic{opacity:1}
+.optic-still{position:absolute;inset:0;width:100%;height:100%;display:block}   /* the panel refraction, baked once (booking.js): a plain bitmap, nothing to redraw when it scrolls back into view */
 /* frosted, tinted center where the text sits; the bezel ring stays clear so the bend shows */
 .frost{position:absolute;inset:calc(var(--bezel) - 4px);z-index:1;pointer-events:none;border-radius:calc(30px - var(--bezel) + 4px);
   background:rgba(243,249,253,.72);filter:blur(7px);will-change:transform;transform:translateZ(0)}

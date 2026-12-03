@@ -284,8 +284,22 @@
         Array.prototype.forEach.call(cards, function(c, i){ var d = Math.abs(c.offsetLeft - pad - x); if(d < bd){ bd = d; best = i; } });
         return best;
       }
+      // dimming (swipe row only): each photo's overlay follows its distance from the snap point, in step with the swipe:
+      // 0 at the page margin, .45 (about 55% brightness) one card-step away. Reduced motion: current bright, others dim.
+      var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function dim(k){
+        var scrolls = scroller.scrollWidth > scroller.clientWidth + 1;
+        var pad = parseFloat(getComputedStyle(scroller).scrollPaddingLeft) || 0;
+        var stepW = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1, x = scroller.scrollLeft;
+        Array.prototype.forEach.call(cards, function(c, i){
+          if(!scrolls){ c.style.removeProperty('--dim'); return; }
+          var d = reduceMQ.matches ? (i === k ? 0 : 1) : Math.min(1, Math.abs((c.offsetLeft - pad) - x) / stepW);
+          c.style.setProperty('--dim', (.45 * d).toFixed(3));
+        });
+      }
       function mark(){ dq = false; var k = current();
-        Array.prototype.forEach.call(dots, function(d, i){ if(i === k) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+        Array.prototype.forEach.call(dots, function(d, i){ if(i === k) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+        dim(k); }
       scroller.addEventListener('scroll', function(){ if(!dq){ dq = true; requestAnimationFrame(mark); } }, {passive:true});
       window.addEventListener('resize', mark);
       Array.prototype.forEach.call(dots, function(d, i){

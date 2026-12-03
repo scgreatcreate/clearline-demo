@@ -119,7 +119,7 @@
   var stageWrap = document.querySelector('.glass-stage'), stageBg = document.getElementById('stageBg');
   var sched = document.getElementById('sched'), panelOptic = document.getElementById('panelOptic');
   var stage = { url:'', w:0, h:0, key:'' };
-  var mapCache = {};
+  var mapCache = {}, mapData = {};
   var PANEL_M = 44;
   if(!hasGsap) root.classList.add('no-lens');
 
@@ -145,6 +145,7 @@
       }
     }
     cx.putImageData(img,0,0);
+    mapData[key] = { w:w, h:h, d:D };
     return (mapCache[key] = c.toDataURL('image/png'));
   }
   function setAttrs(el, o){ for(var k in o) el.setAttribute(k, o[k]); return el; }
@@ -206,6 +207,116 @@
   }
   function bgSize(){ return stage.bg.w.toFixed(2)+'px '+stage.bg.h.toFixed(2)+'px'; }
 
+  /* ---- panel still: the panel's refraction baked into a plain image ----
+     The live SVG filter (feImage map + feDisplacementMap + blur) is redrawn in software whenever the browser drops the
+     layer's tiles, which iPhone Safari does when the panel scrolls off-screen: on the way back the glass blinked out
+     and popped in. So the same optics are computed once here (feDisplacementMap's formula, then a blur of the same
+     strength) and shown as an ordinary background image with no filter: nothing to redraw on re-entry.
+     Re-baked only when the panel's size or the stage changes. */
+  var panelBake = { key:'', canvas:null, pending:'' };
+  var BAKE_K = Math.min(window.devicePixelRatio || 1, 1.5);   // the glass is blurred, so 1.5x is plenty (3x phones too)
+  function showBaked(){
+    var s = panelOptic.style;
+    if(panelBake.canvas.parentNode !== panelOptic){ panelOptic.textContent = ''; panelOptic.appendChild(panelBake.canvas); }
+    s.backgroundImage = 'none'; s.filter = 'none';
+  }
+  // one box-blur pass over lines [l0, l1): horizontal (rows) or vertical (columns); edges clamped (clipped by the panel anyway)
+  function boxBlurLines(src, dst, w, h, r, horiz, l0, l1){
+    var n = horiz ? w : h, step = horiz ? 4 : w*4, div = 2*r+1;
+    for(var l=l0; l<l1; l++){
+      var base = horiz ? l*w*4 : l*4;
+      for(var ch=0; ch<4; ch++){
+        var acc = 0, i, o = base + ch;
+        for(i=-r; i<=r; i++){ acc += src[o + (i<0?0:(i>n-1?n-1:i))*step]; }
+        for(i=0; i<n; i++){
+          dst[o + i*step] = acc/div;
+          var add = i+r+1, sub = i-r; if(add > n-1) add = n-1; if(sub < 0) sub = 0;
+          acc += src[o + add*step] - src[o + sub*step];
+        }
+      }
+    }
+  }
+  // runs a list of [fn, count] jobs in ~8 ms slices, so scrolling never stalls while the still is computed
+  function sliced(jobs, done, cancelled){
+    var j = 0, at = 0;
+    (function slice(){
+      if(cancelled()) return;
+      var end = performance.now() + 8;
+      while(j < jobs.length && performance.now() < end){
+        var job = jobs[j], n = Math.min(job[1], at + job[2]);
+        job[0](at, n); at = n;
+        if(at >= job[1]){ j++; at = 0; }
+      }
+      if(j < jobs.length) setTimeout(slice, 0); else done();
+    })();
+  }
+  function bakePanel(key, mapKey, pw, ph, M, scale, blur){
+    if(panelBake.pending === key) return;
+    panelBake.pending = key;
+    var e = imgCache[stage.url], map = mapData[mapKey];
+    if(!e || !e.ok || !map) return;
+    var run = function(){
+      if(panelBake.pending !== key) return;
+      // decode the backdrop off the main thread first (createImageBitmap), so reading its pixels back is quick
+      if(window.createImageBitmap && !e.bitmap){
+        createImageBitmap(e.img).then(function(bm){ e.bitmap = bm; run(); }, function(){ e.bitmap = e.img; run(); });
+        return;
+      }
+      var t0 = performance.now(), k = BAKE_K;
+      var W = Math.round((pw + 2*M)*k), H = Math.round((ph + 2*M)*k);
+      // source: the stage image, placed exactly as the optic's background was (a CPU canvas: fast to read back)
+      var sc = document.createElement('canvas'); sc.width = W; sc.height = H;
+      var sx = sc.getContext('2d', { willReadFrequently:true });
+      sx.drawImage(e.bitmap || e.img, (stage.bg.x - (geo.px - M))*k, (stage.bg.y - (geo.py - M))*k, stage.bg.w*k, stage.bg.h*k);
+      var S = sx.getImageData(0,0,W,H).data;
+      var A = new Float32Array(W*H*4), B = new Float32Array(W*H*4), mw = map.w, mh = map.h, md = map.d;
+      var n0 = scale*(128/255 - .5), W1 = W-1, H1 = H-1;
+      // feDisplacementMap: P'(x,y) = P(x + scale*(R-.5), y + scale*(G-.5)), sampled bilinearly
+      function displaceRows(y0, y1){
+        for(var Y=y0; Y<y1; Y++){
+          var y = (Y+.5)/k, my = Math.floor(y - M), rowIn = my >= 0 && my < mh;
+          for(var X=0; X<W; X++){
+            var x = (X+.5)/k, mx = Math.floor(x - M), dx = n0, dy = n0;
+            if(rowIn && mx >= 0 && mx < mw){ var mi = (my*mw + mx)*4; dx = scale*(md[mi]/255 - .5); dy = scale*(md[mi+1]/255 - .5); }
+            var fx = (x + dx)*k - .5, fy = (y + dy)*k - .5, x0 = Math.floor(fx), y0f = Math.floor(fy), ax = fx - x0, ay = fy - y0f;
+            var xa = x0 < 0 ? 0 : (x0 > W1 ? W1 : x0), xb = x0+1 < 0 ? 0 : (x0+1 > W1 ? W1 : x0+1);
+            var ya = y0f < 0 ? 0 : (y0f > H1 ? H1 : y0f), yb = y0f+1 < 0 ? 0 : (y0f+1 > H1 ? H1 : y0f+1);
+            var i00 = (ya*W+xa)*4, i10 = (ya*W+xb)*4, i01 = (yb*W+xa)*4, i11 = (yb*W+xb)*4;
+            var w00 = (1-ax)*(1-ay), w10 = ax*(1-ay), w01 = (1-ax)*ay, w11 = ax*ay, o = (Y*W+X)*4;
+            A[o]   = S[i00]*w00 + S[i10]*w10 + S[i01]*w01 + S[i11]*w11;
+            A[o+1] = S[i00+1]*w00 + S[i10+1]*w10 + S[i01+1]*w01 + S[i11+1]*w11;
+            A[o+2] = S[i00+2]*w00 + S[i10+2]*w10 + S[i01+2]*w01 + S[i11+2]*w11;
+            A[o+3] = S[i00+3]*w00 + S[i10+3]*w10 + S[i01+3]*w01 + S[i11+3]*w11;
+          }
+        }
+      }
+      // Gaussian blur of the same strength: three box passes each way
+      var sigma = blur*k, r = Math.max(1, Math.round((Math.sqrt(12*sigma*sigma/3 + 1) - 1)/2));
+      var oc = document.createElement('canvas'); oc.width = W; oc.height = H; oc.className = 'optic-still';
+      var octx = oc.getContext('2d'), outImg = octx.createImageData(W, H), out = outImg.data;
+      var jobs = [[displaceRows, H, 24]];
+      for(var pass=0; pass<3; pass++){
+        jobs.push([function(a,b){ boxBlurLines(A, B, W, H, r, true, a, b); }, H, 48]);
+        (function(last){ jobs.push([function(a,b){ boxBlurLines(B, last ? out : A, W, H, r, false, a, b); }, W, 48]); })(pass === 2);
+      }
+      sliced(jobs, function(){
+        octx.putImageData(outImg, 0, 0);
+        panelBake.key = key; panelBake.canvas = oc; showBaked();
+        panelOptic.setAttribute('data-bake-ms', Math.round(performance.now() - t0));
+      }, function(){ return panelBake.pending !== key; });
+    };
+    // bake only when the booking glass is within ~1.5 screens (never during the hero intro)
+    whenNear(run);
+  }
+  var nearStage = !('IntersectionObserver' in window), nearQueue = [];
+  function whenNear(f){ if(nearStage) f(); else nearQueue.push(f); }
+  if(!nearStage){
+    var nio = new IntersectionObserver(function(es){
+      if(es.some(function(e){ return e.isIntersecting; })){ nearStage = true; nio.disconnect(); nearQueue.splice(0).forEach(function(f){ f(); }); }
+    }, { rootMargin:'150% 0px 150% 0px' });
+    nio.observe(stageWrap);
+  }
+
   /* ---- panel optic ---- */
   var geo = { px:0, py:0 };
   function layoutPanel(){
@@ -216,9 +327,18 @@
     var radius = parseFloat(getComputedStyle(sched).borderTopLeftRadius) || 30;
     var s = panelOptic.style;
     s.left = -M+'px'; s.top = -M+'px'; s.width = (pw + 2*M)+'px'; s.height = (ph + 2*M)+'px';
-    s.backgroundImage = 'url("'+stage.url+'")'; s.backgroundSize = bgSize();
-    s.backgroundPosition = (stage.bg.x - (geo.px - M)).toFixed(2)+'px '+(stage.bg.y - (geo.py - M)).toFixed(2)+'px';
-    s.filter = opticFilter('fPanel', pw + 2*M, ph + 2*M, M, M, pw, ph, bakeMap(pw, ph, radius, bezel + 8), pw < 500 ? 46 : 64, 1.6);
+    var mapKey = Math.max(2,Math.round(pw))+'x'+Math.max(2,Math.round(ph))+'r'+radius.toFixed(1)+'b'+(bezel + 8).toFixed(1);
+    var scale = pw < 500 ? 46 : 64;
+    var bakedKey = [mapKey, stage.key, geo.px.toFixed(1), geo.py.toFixed(1)].join('|');
+    if(panelBake.key === bakedKey && panelBake.canvas){ showBaked(); }
+    else {
+      // live SVG filter until the still is ready (same look); then the still replaces it
+      if(panelBake.canvas && panelBake.canvas.parentNode === panelOptic) panelOptic.removeChild(panelBake.canvas);
+      s.backgroundImage = 'url("'+stage.url+'")'; s.backgroundSize = bgSize();
+      s.backgroundPosition = (stage.bg.x - (geo.px - M)).toFixed(2)+'px '+(stage.bg.y - (geo.py - M)).toFixed(2)+'px';
+      s.filter = opticFilter('fPanel', pw + 2*M, ph + 2*M, M, M, pw, ph, bakeMap(pw, ph, radius, bezel + 8), scale, 1.6);
+      bakePanel(bakedKey, mapKey, pw, ph, M, scale, 1.6);
+    }
     var b = stageBg.style;
     b.backgroundImage = 'url("'+stage.url+'")'; b.backgroundSize = bgSize(); b.backgroundPosition = stage.bg.x.toFixed(2)+'px '+stage.bg.y.toFixed(2)+'px';
   }
