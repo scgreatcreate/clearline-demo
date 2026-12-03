@@ -93,16 +93,16 @@ body.lab{background:var(--w9);color:var(--text-l)}
   background-image:linear-gradient(#fff,#fff);background-size:100% calc(var(--on,0) * 100%);background-repeat:no-repeat;background-position:center}
 
 /* 4. GLASS PILL (Elio's version of 2): wider, slimmer capsule; thin grey dashes; a pill lens that fits a dash */
-.lab-ind-pill .lab-dot{width:34px;height:24px}
-.lab-ind-pill .lab-dot::before{width:10px;height:2px;border-radius:1px;background:rgba(16,44,78,.26)}
-.lab-ind-pill .lab-dot[aria-current="true"]::before{background:#0072BF}
-.lab-ind-pill .lab-capsule{inset:3px -8px}                                  /* 18px tall, ~152px wide */
+.lab-ind-pill .lab-dot{width:40px;height:24px}   /* 16px dash + the same 24px gap as before */
+.lab-ind-pill .lab-dot::before{width:16px;height:2.1px;border-radius:1.05px;background:rgba(16,44,78,.26)}
+/* the dashes stay grey; only the magnified copy inside the lens is blue (no blue dash poking out mid-swipe) */
+.lab-ind-pill .lab-capsule{inset:3px -8px}                                  /* 18px tall, ~176px wide */
 .lab-ind-pill .lab-capsule::after{inset:1px 12% auto;height:40%}
-.lab-ind-pill .lab-lens{width:24px;height:12px;margin-top:-6px;border-radius:6px;
+.lab-ind-pill .lab-lens{width:30px;height:12px;margin-top:-6px;border-radius:6px;   /* the 16px dash + 7px of glass each side */
   background:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.42) 42%,rgba(214,234,250,.24) 70%,rgba(185,218,245,.38) 100%);
   box-shadow:inset 0 .75px 1px #fff,inset 0 -1.5px 3px rgba(0,70,150,.26),inset 0 0 0 .75px rgba(255,255,255,.8),inset 0 0 5px rgba(120,200,255,.42),
     0 3px 7px -3px rgba(0,40,90,.5),0 .5px 1.5px rgba(0,34,77,.16)}
 .lab-ind-pill .lab-lens::after{left:12%;top:8%;width:76%;height:34%;border-radius:999px;transform:none;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
-.lab-ind-pill .lab-lens-dots b{width:10px;height:2px;margin:-1px 0 0 -5px;border-radius:1px;box-shadow:none}
+.lab-ind-pill .lab-lens-dots b{width:16px;height:2.1px;margin:-1.05px 0 0 -8px;border-radius:1.05px;box-shadow:none}
 
 @media (prefers-reduced-motion: reduce){.lab-dot::before{transition:none}}
