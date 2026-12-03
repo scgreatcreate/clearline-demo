@@ -202,7 +202,6 @@ h1 .w{display:inline-block;will-change:transform}
 .legend div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--text-l2)}
 .doc{background:var(--white);border-radius:18px;border:1px solid var(--line-l);box-shadow:0 30px 60px -40px rgba(0,34,77,.35);overflow:hidden;overflow:clip}
 .doc-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line-l)}
-.doc-head .brand{--mark-h:38px;--name-size:19px;--tag-size:7.5px;--rule-h:5px;gap:10px}
 
 .doc-meta{padding:16px 26px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--text-l2);border-bottom:1px solid var(--line-l);background:#F8FBFD}
 .doc-meta b{font-weight:500;color:var(--text-l)}

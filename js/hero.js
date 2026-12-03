@@ -4,7 +4,6 @@
   var hasGsap = typeof window.gsap !== 'undefined';
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var navBrand = window.ClearLine.navBrand, applyClip = window.ClearLine.applyClip;
 
   /* ================= HERO FLOW FIELD (canvas) ================= */
   var hero = document.querySelector('.hero');
@@ -431,9 +430,6 @@
         .from('.cue',{ autoAlpha:0, duration:.8 }, 2.2)
         .add(scanLoop, 1.5);
 
-      // Navbar rule draws itself in once, from under the "r" outward, then stays.
-      navBrand._rule = { p:0 }; applyClip(navBrand);
-      gsap.to(navBrand._rule, { p:1, duration:1.2, ease:'power2.inOut', delay:1.0, onUpdate:function(){ applyClip(navBrand); } });
       }
 
       function scanLoop(){

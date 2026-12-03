@@ -1,109 +1,9 @@
-/* ClearLine: shared page script (brand rule, the water depth system, FAQ accordion). Runs on every page.
-   Moved out of index.html unchanged; the hero (hero.js) uses navBrand/applyClip through window.ClearLine. */
+/* ClearLine: shared page script (the water depth system, FAQ accordion, menus, visit row). Runs on every page.
+   (The old text logo's tapered rule lived here; it went with the logo swap to Mark's own logo, 2026-12-03.) */
 (function(){
   'use strict';
   // iOS Safari only applies :active (the press-sink) when a touch listener exists on the page
   document.addEventListener('touchstart', function(){}, { passive:true });
-  /* ================= BRAND RULE =================
-     A tapered line from the center of the "l" in Clear to the center of the last "e" in Line (symmetric
-     about the r/L join). Equal optical gaps: the line sits exactly halfway between the baseline of
-     "ClearLine" (no descenders) and the cap tops of "DENTAL COMPLIANCE", measured from real font metrics. */
-  // Rendered as a tapered SVG path: compared against an elliptical radial-gradient element at 1x/2x/3x, the path was crisper.
-  var brands = Array.prototype.slice.call(document.querySelectorAll('.brand'));
-  var navBrand = document.getElementById('navBrand');
-  var mctx = document.createElement('canvas').getContext('2d');
-  function glyphBox(node, i){ var r = document.createRange(); r.setStart(node,i); r.setEnd(node,i+1); return r.getBoundingClientRect(); }
-  function applyClip(b){
-    if(!b._g) return;
-    var g = b._g, p = b._rule ? b._rule.p : 1;
-    g.rect.setAttribute('x', (g.xc - (g.xc-g.x0)*p).toFixed(2)); g.rect.setAttribute('width', ((g.x1-g.x0)*p).toFixed(2));
-  }
-  // Real baseline of a text element: a zero-size inline-block sits exactly on it.
-  function baselineOf(el){
-    var p = el.querySelector('i.bl');
-    if(!p){ p = document.createElement('i'); p.className = 'bl'; p.setAttribute('aria-hidden','true');
-      p.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;overflow:hidden'; el.appendChild(p); }
-    return p.getBoundingClientRect().top;
-  }
-  function inkMetrics(el, sample){
-    var cs = getComputedStyle(el);
-    mctx.font = cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-    var m = mctx.measureText(sample);
-    return { asc: m.actualBoundingBoxAscent || parseFloat(cs.fontSize)*.72, desc: m.actualBoundingBoxDescent || 0 };
-  }
-  function fitRule(b, idx){
-    var rule = b.querySelector('.brand-rule'); if(!rule) return;
-    var nameEl = b.querySelector('.brand-name'), tagEl = b.querySelector('.brand-tag');
-    var c = b.querySelector('.brand-name .c').firstChild, l = b.querySelector('.brand-name .l').firstChild;
-    var fs = parseFloat(getComputedStyle(nameEl).fontSize);
-    var dpr = window.devicePixelRatio || 1;
-    // thinner rule: peak ~1.2px on the phone lockup, ~1.5px on desktop, a whole number of device pixels
-    // phone (approved, unchanged): whole device pixels. Desktop: no hard minimum, a thin anti-aliased lens ~1.4px at peak
-    var phoneLockup = window.innerWidth < 760;
-    var Td = phoneLockup ? Math.max(2, Math.round(fs * .06 * dpr)) : fs * .056 * dpr, T = Td/dpr;
-    // equal optical gaps, measured ink to ink: bottom of "ClearLine" -> rule -> cap tops of DENTAL COMPLIANCE
-    var g = Math.max(2.5, fs * .15);
-    var nInk = inkMetrics(nameEl, 'ClearLine'), tInk = inkMetrics(tagEl, 'DENTAL COMPLIANCE');
-    rule.style.height = ''; rule.style.marginTop = rule.style.marginBottom = '0px'; b.querySelector('.brand-type').style.transform = '';
-    var inkBottom = baselineOf(nameEl) + nInk.desc, inkTop = baselineOf(tagEl) - tInk.asc;
-    var h0 = rule.getBoundingClientRect().height;
-    rule.style.height = Math.max(0, h0 + (2*g + T) - (inkTop - inkBottom)).toFixed(2) + 'px';
-    inkBottom = baselineOf(nameEl) + nInk.desc; inkTop = baselineOf(tagEl) - tInk.asc;
-    // crisp AND equal: the midpoint between the inks is where the rule goes; nudge the whole text block by
-    // under half a device pixel so that midpoint sits on the pixel grid (gaps stay exactly equal)
-    var ideal = (inkBottom + inkTop)/2 * dpr, snapped = phoneLockup ? ((Td % 2) ? Math.floor(ideal) + .5 : Math.round(ideal)) : ideal;
-    var typeEl = b.querySelector('.brand-type');
-    typeEl.style.transform = Math.abs(snapped - ideal) > .01 ? 'translateY(' + ((snapped - ideal)/dpr).toFixed(3) + 'px)' : '';
-    var sr = rule.getBoundingClientRect(); if(!sr.width) return;
-    var cy = snapped/dpr - sr.top;
-    // span: left edge of the "l" in Clear to the right edge of the last "e" in Line
-    var gl = glyphBox(c,1), ge = glyphBox(l,3);
-    var x0 = gl.left - sr.left, x1 = ge.right - sr.left;
-    // desktop: both ends on whole device pixels, so the two tips anti-alias identically (mirror images)
-    if(!phoneLockup){ x0 = Math.round(gl.left*dpr)/dpr - sr.left; x1 = Math.round(ge.right*dpr)/dpr - sr.left; }
-    var xc = (x0 + x1)/2, hw = (x1 - x0)/2;
-    // one smooth lens profile (gaussian-like): thickest at the center, thinning continuously to the tips
-    // Desktop: the geometry never gets thinner than ~0.7 device px (sub-pixel-thin tips anti-alias unevenly in
-    // Chrome: a flat 6px "second tip" at 1x). Below that, the gradient's alpha carries the thinning instead
-    // (alpha x thickness = the same ink per column, so the look is unchanged).
-    var hMin = phoneLockup ? 0 : .35/dpr;
-    var lens = function(s){ return (T/2) * Math.pow(Math.max(0, 1 - s*s), 1.6); };
-    var K = 48, topPts = [], botPts = [], f = function(v){ return v.toFixed(2); };
-    for(var k=0;k<=K;k++){
-      var s = -1 + 2*k/K, half = Math.max(hMin, lens(s)), x = xc + s*hw;
-      topPts.push(f(x)+' '+f(cy - half)); botPts.unshift(f(x)+' '+f(cy + half));
-    }
-    var d = 'M' + topPts.join(' L') + ' L' + botPts.join(' L') + ' Z';
-    var light = b.classList.contains('brand-light');
-    var end = light ? '#0070C0' : '#5CC0FF', mid = light ? '#1E9BFF' : '#E2F5FF', id = 'br' + idx;
-    var stops;
-    if(phoneLockup){
-      stops = '<stop offset="0" stop-color="'+end+'" stop-opacity="0"/><stop offset=".2" stop-color="'+end+'" stop-opacity=".85"/>'+
-        '<stop offset=".5" stop-color="'+mid+'" stop-opacity="1"/><stop offset=".8" stop-color="'+end+'" stop-opacity=".85"/>'+
-        '<stop offset="1" stop-color="'+end+'" stop-opacity="0"/>';
-    } else {
-      // desktop: 21 stops on eased curves: a continuous tip fade (no bands), color easing from the end tone
-      // into the mid tone, and a subtle bright core at the center
-      var core = light ? '#4FB4FF' : '#F6FCFF', hx = function(h){ var n = parseInt(h.slice(1),16); return [n>>16&255, n>>8&255, n&255]; };
-      var cE = hx(end), cM = hx(mid), cC = hx(core), mixc = function(a,b2,t){ return 'rgb('+[0,1,2].map(function(i){ return Math.round(a[i]+(b2[i]-a[i])*t); }).join(',')+')'; };
-      stops = '';
-      for(var si=0; si<=60; si++){
-        var o = si/60, dd = Math.abs(o - .5)*2;                                     // 0 at the center, 1 at the tips
-        var alpha = Math.pow(Math.max(0, 1 - Math.pow(dd, 2.2)), 1.35);             // smooth, continuous fade to the tips
-        alpha *= lens(dd) / Math.max(hMin, lens(dd));                               // the thinning the geometry no longer does
-        var tm = Math.min(1, Math.max(0, (dd - .06)/.7)); tm = tm*tm*(3 - 2*tm);    // mid tone near the center, end tone outward
-        var col = dd < .14 ? mixc(cC, cM, dd/.14) : mixc(cM, cE, tm);
-        stops += '<stop offset="'+o.toFixed(3)+'" stop-color="'+col+'" stop-opacity="'+alpha.toFixed(3)+'"/>';
-      }
-    }
-    rule.innerHTML = '<svg aria-hidden="true"><defs><linearGradient id="'+id+'g" gradientUnits="userSpaceOnUse" x1="'+f(x0)+'" y1="0" x2="'+f(x1)+'" y2="0">'+
-        stops + '</linearGradient>'+
-      '<clipPath id="'+id+'c"><rect y="-8" height="'+f(sr.height+16)+'" x="0" width="0"/></clipPath></defs>'+
-      '<path clip-path="url(#'+id+'c)" fill="url(#'+id+'g)" d="'+d+'"/></svg>';
-    b._g = { x0:x0-1, x1:x1+1, xc:xc, rect: rule.querySelector('rect') };
-    applyClip(b);
-  }
-  function fitRules(){ brands.forEach(fitRule); }
 
   /* ================= THE WATER: one continuous gradient through every zone =================
      Anchors come from the depth map (each zone's --from / --land at --settle / --land at --sink / --to).
@@ -221,9 +121,8 @@
   function queueWater(){ clearTimeout(waterT); waterT = setTimeout(buildWater, 120); }
 
   /* ================= INIT (shared part) ================= */
-  fitRules();
   buildWater();
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitRules(); buildWater(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ buildWater(); });
   // keep the water in line with the sections whenever anything changes height (new sections, fonts, rotation)
   if('ResizeObserver' in window){ var waterRO = new ResizeObserver(queueWater); waterRO.observe(document.body); document.querySelectorAll('.zone').forEach(function(z){ waterRO.observe(z); }); }
   window.addEventListener('orientationchange', queueWater);
@@ -231,7 +130,7 @@
   // iOS fires 'resize' whenever the toolbar collapses or expands while scrolling. The hero is 100svh, so its
   // height doesn't change: on touch devices only a WIDTH change (or rotation) re-lays out the hero.
   var rto, lastW = window.innerWidth, touchUI = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-  function relayout(){ lastW = window.innerWidth; fitRules(); }
+  function relayout(){ lastW = window.innerWidth; }
   window.addEventListener('resize', function(){
     if(touchUI && Math.abs(window.innerWidth - lastW) < 1) return;
     clearTimeout(rto); rto = setTimeout(relayout, 120);
@@ -419,5 +318,5 @@
     document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(a) fixLink(a); }, true);
   }
 
-  window.ClearLine = { navBrand: navBrand, applyClip: applyClip, fitRules: fitRules, buildWater: buildWater, queueWater: queueWater };
+  window.ClearLine = { buildWater: buildWater, queueWater: queueWater };
 })();

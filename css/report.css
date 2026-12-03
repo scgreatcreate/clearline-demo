@@ -3,7 +3,6 @@
 .sr{max-width:960px;background:var(--white);border:1px solid var(--line-l);border-radius:18px;overflow:hidden;overflow:clip;
   box-shadow:0 30px 60px -40px rgba(0,34,77,.35);color:var(--text-l)}
 .sr-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 30px;border-bottom:1px solid var(--line-l)}
-.sr-head .brand{--mark-h:38px;--name-size:19px;--tag-size:7.5px;--rule-h:5px;gap:10px}
 .sr-sample{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-l2)}
 .stamp{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--pass-l);border:1.5px solid currentColor;border-radius:6px;padding:4px 10px}
 .sr-title{padding:26px 30px 0}
