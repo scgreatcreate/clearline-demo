@@ -18,7 +18,7 @@
     // decorative layer (aria-hidden): built per variant
     var deco = document.createElement('div'); deco.className = 'lab-deco'; deco.setAttribute('aria-hidden', 'true');
     ind.insertBefore(deco, ind.firstChild);
-    var cap, worm, wl, wm, wr, lens, lensDots, tube, liquid, men;
+    var cap, worm, wl, wm, wr, lens, lensDots, lensView, tube, liquid, men;
     var pill = kind === 'pill', glassLens = kind === 'drop' || pill;
     // response of the squash to swipe speed: #4 reacts ~18% faster than #2 (shorter smoothing, quicker settle)
     var vBlend = pill ? .35 : .3, vDecay = pill ? .78 : .82, MAG = pill ? 1.3 : 1.5;
@@ -32,7 +32,12 @@
       lens = document.createElement('span'); lens.className = 'lab-lens';
       lensDots = document.createElement('span'); lensDots.className = 'lab-lens-dots';
       for(var k=0; k<n; k++) lensDots.appendChild(document.createElement('b'));
-      lens.appendChild(lensDots); ind.appendChild(lens); lens.setAttribute('aria-hidden', 'true');
+      // #4: the magnified view sits in its own wrapper, counter-scaled against the lens squash (the view never
+      // distorts) and softly faded toward the lens ends (no hard cut at the rim)
+      lensView = null;
+      if(pill){ lensView = document.createElement('span'); lensView.className = 'lab-lens-view'; lensView.appendChild(lensDots); lens.appendChild(lensView); }
+      else lens.appendChild(lensDots);
+      ind.appendChild(lens); lens.setAttribute('aria-hidden', 'true');
     }
     if(kind === 'fill'){
       tube = document.createElement('div'); tube.className = 'lab-tube';
@@ -67,6 +72,14 @@
         var sx = 1 + s, sy = 1 - s*.45, M = MAG, hw = lens.offsetWidth/2, hh = lens.offsetHeight/2;
         lens.style.transform = 'translate('+(x - hw).toFixed(2)+'px,0) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
         lensDots.style.transform = 'translate('+(hw - x*M).toFixed(2)+'px,'+(hh - cy*M).toFixed(2)+'px) scale('+M+')';
+        if(pill){
+          lensView.style.transform = 'scale('+(1/sx).toFixed(4)+','+(1/sy).toFixed(4)+')';
+          // blue only as the lens centres on a dash: full at the centre, none from 40% of a step away
+          var stepX = (cx[1] - cx[0]) || 1;
+          Array.prototype.forEach.call(lensDots.children, function(bd, j){
+            bd.style.setProperty('--c', ease(clamp(1 - Math.abs(x - cx[j]) / (stepX*.4), 0, 1)).toFixed(3));
+          });
+        }
       }
       if(tube){
         var t0 = 9, xi = a + (b - a)*f, fillLen = Math.max(0, xi - t0), dir = vel >= 0 ? 1 : -1, lean = rm ? 0 : Math.min(3, spd*.8);
