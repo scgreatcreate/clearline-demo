@@ -424,6 +424,7 @@
         .from('.kicker',{ autoAlpha:0, y:12, duration:.8 }, .35)
         .from('#headline .w',{ autoAlpha:0, y:'0.45em', duration:1, stagger:.035 }, .45)
         .from('.hero-sub',{ autoAlpha:0, y:14, duration:.9 }, .9)
+        .from('.hero-price',{ autoAlpha:0, y:12, duration:.8 }, 1.0)
         .fromTo('.hero-ctas > *',{ autoAlpha:0, y:12 },{ autoAlpha:1, y:0, duration:.8, stagger:.08, clearProps:'transform',   // cleared at the end so the shared .btn:active press works
            onComplete:function(){ ctaWrap.classList.remove('intro'); } }, 1.05)
         .from('.hero-trust',{ autoAlpha:0, duration:.8 }, 1.25)

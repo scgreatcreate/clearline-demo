@@ -27,8 +27,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/new/apple-touch-icon.png?v=3">
 <link rel="manifest" href="../../site.webmanifest?v=3">
 <link rel="preload" href="../../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/base.css?v=20261206c">
-<link rel="stylesheet" href="../../css/page.css?v=20261206c">
+<link rel="stylesheet" href="../../css/base.css?v=20261206d">
+<link rel="stylesheet" href="../../css/page.css?v=20261206d">
 </head>
 <body>
 <!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py -->
@@ -37,6 +37,8 @@
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="../../#top">
       <img class="brand-logo" src="../../assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
+      <!-- copy: Mark to OK (his brochure note: in italics with the logo) -->
+      <span class="brand-tag">serving Georgia dental practices</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="../../#check">What we check</a>
@@ -79,7 +81,7 @@
     <div class="menu-cta">
       <a class="btn btn-primary" href="../../#book">Book a free 15-minute call
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">Email us</a>
+      <a class="btn btn-ghost" href="../../#write">Email us</a>
     </div>
   </div>
 </div>
@@ -134,7 +136,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="../../#book">Book a free 15-minute call
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-ghost-l" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">Email us</a>
+        <a class="btn btn-ghost-l" href="../../#write">Email us</a>
       </div>
     </div>
   </div>
@@ -153,9 +155,24 @@
         <!-- copy: Mark to OK -->
         <p class="tagline">[Footer tagline]</p>
       </div>
-      <div class="contact">
-        <a class="link" href="tel:+16789933300">(678) 993-3300</a>
-        <a class="link" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">info@clearlinedental.com</a>
+      <div class="foot-side">
+        <div class="contact">
+          <a class="link" href="tel:+16789933300">(678) 993-3300</a>
+          <!-- copy: Mark to OK (Mark, 12-04: a sentence near the footer) -->
+          <p class="email-line">Email us at <a class="link" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">info@clearlinedental.com</a></p>
+          <!-- copy: Mark to OK (his brochure) -->
+          <p class="place">Marietta, GA</p>
+        </div>
+        <!-- Mark's 6 social icons (his image, 12-02). Not links yet: they get an href once his accounts are live.
+             Outline glyphs drawn for this site (simple stand-ins, no download). -->
+        <ul class="social" aria-label="Social media (coming soon)">
+          <li><span class="soc" role="img" aria-label="Facebook (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 21v-7.4h2.6l.4-3.1h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3.1h2.6V21"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="X (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h4.3l10.7 16h-4.3Z"/><path d="M19.2 4l-6.1 6.9M4.8 20l6.1-6.9"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="YouTube (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.3" width="18" height="11.4" rx="3.4"/><path d="M10.3 9.6v4.8l4-2.4Z"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="LinkedIn (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2V17M11 17v-6.8M11 13.2c0-1.9 1.3-3 2.9-3s2.9 1.1 2.9 3V17"/><circle cx="7" cy="6.9" r=".6" fill="currentColor"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="Instagram (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.7" cy="7.3" r=".5" fill="currentColor"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="TikTok (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.8 4v10.6a3.4 3.4 0 1 1-3.4-3.4"/><path d="M13.8 4c.4 2.4 2 4 4.4 4.2"/></svg></span></li>
+        </ul>
       </div>
     </div>
     <nav class="foot-links" aria-label="Site">
@@ -188,6 +205,6 @@
 </footer>
 <!-- /@footer -->
 
-<script src="../../js/site.js?v=20261206c"></script>
+<script src="../../js/site.js?v=20261206d"></script>
 </body>
 </html>

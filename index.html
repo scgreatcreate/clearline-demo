@@ -35,8 +35,8 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261206c">
-<link rel="stylesheet" href="css/home.css?v=20261206c">
+<link rel="stylesheet" href="css/base.css?v=20261206d">
+<link rel="stylesheet" href="css/home.css?v=20261206d">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
@@ -55,6 +55,8 @@
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="#top">
       <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
+      <!-- copy: Mark to OK (his brochure note: in italics with the logo) -->
+      <span class="brand-tag">serving Georgia dental practices</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="#check">What we check</a>
@@ -97,7 +99,7 @@
     <div class="menu-cta">
       <a class="btn btn-primary" href="#book">Book a free 15-minute call
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">Email us</a>
+      <a class="btn btn-ghost" href="#write">Email us</a>
     </div>
   </div>
 </div>
@@ -105,15 +107,19 @@
 
   <div class="hero-copy">
     <div class="wrap"><div class="inner">
-      <!-- copy: Mark to OK -->
-      <p class="kicker"><span class="dot"></span>[Hero kicker]</p>
-      <h1 id="headline">Know where your practice stands before an inspector does.</h1>
-      <p class="hero-sub">Stay compliant and protect your license. One visit, one clear report.</p>
+      <!-- copy: Mark to OK. Kicker, headline and subline: Mark's handwritten brochure notes (12-04), as written (his capital "C").
+           Previous headline/subline, kept for reference: "Know where your practice stands before an inspector does." /
+           "Stay compliant and protect your license. One visit, one clear report." -->
+      <p class="kicker"><span class="dot"></span>Independent. On-site. Clear findings.</p>
+      <h1 id="headline">Protect your patients. Strengthen your Compliance.</h1>
+      <p class="hero-sub">Waterline Safety and Infection control reviews with clear, actionable findings.</p>
+      <!-- copy: Mark to OK (his brochure, page 1) -->
+      <p class="hero-price">Starting at $395 per quarter<span class="sep" aria-hidden="true">|</span>1&ndash;6 operatories</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#book">Book a free 15-minute call
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <!-- the address is a PLACEHOLDER kept in tools/partials/site.json; tools/sync-partials.py writes it into every mailto: link -->
-        <a class="btn btn-ghost" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">Email us</a>
+        <!-- was "Email us" (Mark: not next to the call button; it moved to the menu, the form and the footer). Our pick, Elio OK 12-06 -->
+        <a class="btn btn-ghost" href="sample-report/">See a sample report</a>
       </div>
       <p class="hero-trust"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg><!-- copy: Mark to OK (was the inspect-only line) -->[Hero trust line]</p>
     </div></div>
@@ -165,7 +171,8 @@
                sizes="(max-width:759px) calc(100vw - 32px), (max-width:1100px) 30vw, 380px" width="640" height="400" loading="lazy" decoding="async"
                alt="Gloved hands filling a sample vial from a dental unit's air and water syringe.">
         </figure>
-        <h3><a class="area-link" href="services/#waterline">Waterline testing<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+        <!-- copy: Mark to OK (titles reworded 12-06 so the 3 cards read as one package; were "Waterline testing", "Infection control and sterilization review", "OSHA-related safety review") -->
+        <h3><a class="area-link" href="services/#waterline">Waterline monitoring<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>We test the water flowing through your chair lines for bacteria, operatory by operatory.</p>
         <ul><li>Samples from each dental unit</li><li>Results in CFU/mL against the standard</li></ul>
       </article>
@@ -175,9 +182,10 @@
                sizes="(max-width:759px) calc(100vw - 32px), (max-width:1100px) 30vw, 380px" width="640" height="400" loading="lazy" decoding="async"
                alt="An open sterilizer, with a gloved hand holding a spore-test vial.">
         </figure>
-        <h3><a class="area-link" href="services/#sterilization">Infection control and sterilization review<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+        <!-- copy: Mark to OK -->
+        <h3><a class="area-link" href="services/#sterilization">Infection control &amp; sterilization<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>We walk through instrument processing and check your sterilizer monitoring records.</p>
-        <ul><li>Spore-test logs and sterilizer records</li><li>Instrument processing workflow</li></ul>
+        <ul><li>Spore-test logs and sterilizer records</li><li>Instrument processing workflow</li><!-- copy: Mark to OK --><li>ATP surface cleanliness checks</li></ul>
       </article>
       <article class="area">
         <!-- no honest photo for this service yet: a quiet line drawing in the site's style (clipboard checklist over the brand's flow lines) -->
@@ -212,7 +220,8 @@
             <g fill="none" stroke="#F2B84B" stroke-width="1.6" stroke-linecap="round"><circle cx="272" cy="256" r="10" stroke-opacity=".85"/><path d="M272 251.5v5M272 260.5v.2"/></g>
           </svg>
         </figure>
-        <h3><a class="area-link" href="services/#safety">OSHA-related safety review<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
+        <!-- copy: Mark to OK -->
+        <h3><a class="area-link" href="services/#safety">Safety &amp; documentation<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3>
         <p>We review the paperwork and habits behind a safe workplace: records, safety data sheets and training.</p>
         <ul><li>Safety data sheets and written plans</li><li>Staff training records</li></ul>
       </article>
@@ -437,20 +446,31 @@
       </div>
     </div>
     </div>
-    <!-- "Prefer to write?" (planning/08 A12): demo only, no network call. The friend connects it to Mark's inbox later. -->
-    <form class="write" id="writeForm" aria-labelledby="write-h">
+    <!-- "Prefer to write?" (planning/08 A12): demo only, no network call. The friend connects it to Mark's inbox later.
+         id="write" is the target of every "Email us" button on the site (Mark, 12-04: a form with several fields, not the email app).
+         Field names for the back end: name, practice, email, phone, operatories, message. -->
+    <form class="write" id="write" aria-labelledby="write-h">
       <h3 id="write-h" tabindex="-1">Prefer to write?</h3>
       <!-- copy: Mark to OK -->
       <p class="write-intro">[Form intro line]</p>
       <div class="write-fields">
-        <div class="field"><label for="w-name">Name</label><input id="w-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field field-msg"><label for="w-msg">Message</label>
+        <div class="field"><label for="w-name">Name<span class="req" aria-hidden="true">*</span></label><input id="w-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="w-practice">Practice name<span class="req" aria-hidden="true">*</span></label><input id="w-practice" name="practice" autocomplete="organization" required></div>
+        <div class="field"><label for="w-email">Email<span class="req" aria-hidden="true">*</span></label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="w-phone">Phone</label><input id="w-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="w-ops">Number of operatories</label>
+          <select id="w-ops" name="operatories">
+            <option value="">Choose</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            <option value="7+">7 or more</option>
+          </select>
+        </div>
+        <div class="field field-msg"><label for="w-msg">Message<span class="req" aria-hidden="true">*</span></label>
           <textarea id="w-msg" name="message" rows="4" maxlength="500" required aria-describedby="w-count"></textarea>
           <p class="count" id="w-count"><span class="n">0</span> / 500 characters</p>
           <p class="sr-only" id="w-live" aria-live="polite"></p>
         </div>
-        <div class="write-actions"><button class="btn btn-primary" type="submit">Send</button><span class="write-demo">Demo: nothing is sent yet.</span></div>
+        <div class="write-actions"><button class="btn btn-primary" type="submit">Send</button><span class="write-demo">Demo: nothing is sent yet.</span><span class="write-req"><span aria-hidden="true">*</span> Required</span></div>
       </div>
       <div class="write-done" hidden>
         <p class="done-title">Thank you. Your message is ready.</p>
@@ -512,9 +532,24 @@
         <!-- copy: Mark to OK -->
         <p class="tagline">[Footer tagline]</p>
       </div>
-      <div class="contact">
-        <a class="link" href="tel:+16789933300">(678) 993-3300</a>
-        <a class="link" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">info@clearlinedental.com</a>
+      <div class="foot-side">
+        <div class="contact">
+          <a class="link" href="tel:+16789933300">(678) 993-3300</a>
+          <!-- copy: Mark to OK (Mark, 12-04: a sentence near the footer) -->
+          <p class="email-line">Email us at <a class="link" href="mailto:info@clearlinedental.com?subject=ClearLine%20inquiry">info@clearlinedental.com</a></p>
+          <!-- copy: Mark to OK (his brochure) -->
+          <p class="place">Marietta, GA</p>
+        </div>
+        <!-- Mark's 6 social icons (his image, 12-02). Not links yet: they get an href once his accounts are live.
+             Outline glyphs drawn for this site (simple stand-ins, no download). -->
+        <ul class="social" aria-label="Social media (coming soon)">
+          <li><span class="soc" role="img" aria-label="Facebook (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 21v-7.4h2.6l.4-3.1h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3.1h2.6V21"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="X (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4h4.3l10.7 16h-4.3Z"/><path d="M19.2 4l-6.1 6.9M4.8 20l6.1-6.9"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="YouTube (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.3" width="18" height="11.4" rx="3.4"/><path d="M10.3 9.6v4.8l4-2.4Z"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="LinkedIn (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.2V17M11 17v-6.8M11 13.2c0-1.9 1.3-3 2.9-3s2.9 1.1 2.9 3V17"/><circle cx="7" cy="6.9" r=".6" fill="currentColor"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="Instagram (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.7" cy="7.3" r=".5" fill="currentColor"/></svg></span></li>
+          <li><span class="soc" role="img" aria-label="TikTok (coming soon)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.8 4v10.6a3.4 3.4 0 1 1-3.4-3.4"/><path d="M13.8 4c.4 2.4 2 4 4.4 4.2"/></svg></span></li>
+        </ul>
       </div>
     </div>
     <nav class="foot-links" aria-label="Site">
@@ -548,8 +583,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261206c"></script>
-<script src="js/hero.js?v=20261206c"></script>
-<script src="js/booking.js?v=20261206c"></script>
+<script src="js/site.js?v=20261206d"></script>
+<script src="js/hero.js?v=20261206d"></script>
+<script src="js/booking.js?v=20261206d"></script>
 </body>
 </html>

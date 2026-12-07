@@ -595,7 +595,7 @@
   });
 
   /* ---- "Prefer to write?" form: demo only (no network call), live character counter ---- */
-  var wForm = document.getElementById('writeForm');
+  var wForm = document.getElementById('write');
   if(wForm){
     var wMsg = document.getElementById('w-msg'), wCount = wForm.querySelector('.count'), wN = wCount.querySelector('.n'),
         wLive = document.getElementById('w-live'), wFields = wForm.querySelector('.write-fields'), wDone = wForm.querySelector('.write-done'),

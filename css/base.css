@@ -69,7 +69,9 @@ a{color:inherit;text-decoration:none}
 /* ---------- Logo: Mark's own ClearLine logo as one image (logo-final/, 2026-12-03) ----------
    White version on the dark header and footer; the colour version on light cards (report). Height sets the size. */
 .brand-logo{display:block;height:var(--logo-h,52px);width:auto;max-width:none}
-.brand-nav{--logo-h:52px}
+.brand-nav{--logo-h:52px;position:relative}
+/* Mark's line under the header logo. Absolutely placed, so the header keeps its height and layout. */
+.brand-tag{position:absolute;left:0;top:100%;margin-top:3px;white-space:nowrap;font-size:12.5px;font-style:italic;font-weight:300;letter-spacing:.01em;color:var(--text-d2);pointer-events:none}
 .brand-foot{--logo-h:60px;margin-bottom:26px}
 .brand-doc{--logo-h:44px}
 /* small label above a headline (hero, inner page heads) */
@@ -153,6 +155,14 @@ footer>.wrap{position:relative;z-index:1}
 .foot .tagline{font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .foot .contact{display:flex;flex-wrap:wrap;gap:6px 28px}
 .foot .contact .link{font-size:15px;color:var(--text-d);white-space:nowrap}
+.foot-side{display:grid;gap:18px;justify-items:end}
+.foot .contact{align-items:baseline}
+.foot .contact p{font-size:15px;color:var(--text-d2);white-space:nowrap}
+.foot .contact .email-line .link{padding-left:0}
+/* social icons: quiet outline glyphs in thin circles, secondary to the logo and the badge; not links yet */
+.social{list-style:none;display:flex;gap:10px}
+.soc{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(184,230,249,.28);color:#9FB6CD}
+.soc svg{display:block}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:22px;margin-left:-2px}   /* -2px: the link padding, so the text sits on the shared edge */
 .foot-links .link{font-size:14px;color:var(--text-d2)}
 .foot-links .link:hover{color:#fff}
@@ -225,6 +235,7 @@ footer>.wrap{position:relative;z-index:1}
   :root{--clear-run:150px;--sink-run:170px;--check-pb:84px;--foot-sink:280px}
   .topbar{height:72px;padding-top:6px}
   .brand-nav{--logo-h:44px}
+  .brand-tag{display:none}   /* phones: it would sit 4px above the hero kicker; phone header left as is (see batch 3 report) */
   .brand-foot{--logo-h:50px}
   .nav .link{display:none}
   .nav .btn{height:38px;padding:0 14px;font-size:13px}
@@ -234,6 +245,9 @@ footer>.wrap{position:relative;z-index:1}
   .menu-btn{display:grid}
   .menu{display:block}
   .foot{grid-template-columns:1fr}
+  .foot-side{justify-items:start}
+  .foot .contact{flex-direction:column;align-items:flex-start;gap:6px}
+  .foot .contact>.link{margin-left:-2px}
   .fine{flex-direction:column}
   .qa-q{font-size:16px;padding:18px 2px}
   .qa-a p{padding:0 8px 20px 2px}

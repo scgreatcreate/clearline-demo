@@ -18,7 +18,9 @@
 h1{font-weight:500;font-size:clamp(40px,4.7vw,74px);line-height:1.03;letter-spacing:-.032em;color:#fff;max-width:12.5em;text-wrap:balance}
 h1 .w{display:inline-block;will-change:transform}
 .hero-sub{margin-top:26px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--text-d2);max-width:35em;font-weight:300}
-.hero-ctas{margin-top:71px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-price{margin-top:14px;font-size:15px;font-weight:500;letter-spacing:.005em;color:var(--text-d)}   /* one short price line under the subline (Mark's brochure), not a box */
+.hero-price .sep{margin:0 .6em;color:var(--text-d3);font-weight:300}
+.hero-ctas{margin-top:57px;display:flex;flex-wrap:wrap;gap:12px}   /* was 71px: the price line (14px gap + ~24px) took part of it */
 .hero-ctas.intro .btn{transition:none}   /* while GSAP animates them in (hero.js), the CSS transform transition must not fight it */
 .hero-trust{margin-top:28px;font-size:13px;color:var(--text-d3);display:flex;gap:10px;align-items:center}
 .hero-trust svg{flex:none;opacity:.8}
@@ -380,6 +382,7 @@ h1 .w{display:inline-block;will-change:transform}
   .kicker{font-size:13px;margin-bottom:10px}
   h1{font-size:clamp(30px,8.4vw,38px);line-height:1.04}
   .hero-sub{font-size:15px;margin-top:12px;line-height:1.5}
+  .hero-price{margin-top:8px;font-size:13px}
   .hero-ctas{margin-top:16px;gap:8px}
   /* one button per row (full width), as approved: the short "Email us" must not pull the pair onto one row
      (that would lift the copy block and move the line band and its chips) */
@@ -493,11 +496,16 @@ h1 .w{display:inline-block;will-change:transform}
 .field{display:grid;gap:6px;min-width:0}
 .field-msg,.write-actions{grid-column:1 / -1}
 .field label{font-size:13px;font-weight:500;color:var(--text-l)}
-.field input,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--text-l);background:#fff;border:1px solid #C5D5E4;border-radius:12px;padding:11px 14px;
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:15px;color:var(--text-l);background:#fff;border:1px solid #C5D5E4;border-radius:12px;padding:11px 14px;
   transition:border-color var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast) var(--ease-smooth-out)}
 .field textarea{resize:vertical;min-height:112px;line-height:1.55}
-.field input:hover,.field textarea:hover{border-color:#8FA9C2}
-.field input:focus,.field textarea:focus{outline:none;border-color:#0072BF;box-shadow:0 0 0 3px rgba(1,148,253,.22)}
+.field select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:40px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%2345607C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+.field .req{margin-left:2px;color:var(--pass-l)}
+.write-req{margin-left:auto;font-size:12px;color:var(--text-l2)}
+.write{scroll-margin-top:24px}   /* "Email us" buttons land here (#write) */
+.field input:hover,.field textarea:hover,.field select:hover{border-color:#8FA9C2}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#0072BF;box-shadow:0 0 0 3px rgba(1,148,253,.22)}
 .count{justify-self:end;font-size:12px;color:var(--text-l2);font-variant-numeric:tabular-nums;transition:color var(--duration-fast) var(--ease-smooth-out)}
 .count.near{color:var(--fix-l);font-weight:500}
 .write-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
