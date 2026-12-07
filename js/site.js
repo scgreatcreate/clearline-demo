@@ -269,7 +269,7 @@
   /* ================= PHONE MENU: dialog with focus trap, Esc to close, focus back to the button ================= */
   var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
   if(menuBtn && menu){
-    // out of the hero's stacking context, so the fixed panel covers every section (on the homepage the bar sits in the hero)
+    // last in <body>, so the fixed panel covers every section and the bar
     document.body.appendChild(menu);
     var menuClose = menu.querySelector('.menu-close'), wideMQ = window.matchMedia('(min-width:760px)');
     var focusables = function(){ return Array.prototype.slice.call(menu.querySelectorAll('a[href],button:not([disabled])')); };
@@ -297,6 +297,52 @@
     });
     var onWide = function(){ if(wideMQ.matches) setMenu(false, false); };
     if(wideMQ.addEventListener) wideMQ.addEventListener('change', onWide); else wideMQ.addListener(onWide);
+  }
+
+  /* ================= SMART STICKY HEADER (batch 6) =================
+     Switch: data-smart-header="on" on .topbar (tools/partials/header.html); anything else = the old bar, nothing runs here.
+     At the very top: shown, transparent (as designed). Scrolling down past the bar: it slides up out of view. Scrolling up
+     (8px or more): it slides back on its near-opaque bar (.is-stuck). Keyboard focus inside it, or a jump to an anchor,
+     keeps it shown (the anchor lands below it: scroll-margin-top in base.css). While the phone menu is open nothing changes.
+     will-change only while it slides (.is-moving), so iPhone Safari keeps no extra layer between slides. */
+  var bar = document.querySelector('.topbar[data-smart-header="on"]');
+  if(bar){
+    var rootEl = document.documentElement, lastY = 0, acc = 0, hidden = false, stuck = false, pinned = false, pinT, ticking = false, TH = 8;
+    var reduceHM = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var curY = function(){ var max = Math.max(0, rootEl.scrollHeight - window.innerHeight);
+      return Math.min(max, Math.max(0, window.scrollY || window.pageYOffset || 0)); };   // iOS bounce at either end is ignored
+    var setHidden = function(h){
+      if(h === hidden) return; hidden = h;
+      if(!reduceHM.matches) bar.classList.add('is-moving');
+      bar.classList.toggle('is-hidden', h);
+    };
+    bar.addEventListener('transitionend', function(e){ if(e.target === bar && e.propertyName === 'transform') bar.classList.remove('is-moving'); });
+    bar.addEventListener('transitioncancel', function(e){ if(e.target === bar) bar.classList.remove('is-moving'); });
+    var setStuck = function(st){ if(st !== stuck){ stuck = st; bar.classList.toggle('is-stuck', st); } };
+    var update = function(){
+      ticking = false;
+      if(rootEl.classList.contains('menu-open')){ lastY = curY(); acc = 0; return; }
+      var y = curY(), dy = y - lastY, h = bar.offsetHeight; lastY = y;
+      setStuck(y > h);                                          // over the hero / page head the bar stays see-through
+      // a step of more than 60% of the screen in one frame is a jump (anchor, hash on load, End key), not a finger or wheel:
+      // show the bar, so the target lands below it (also covers jumps that outlast the pin on a slow phone)
+      if(y <= h || pinned || Math.abs(dy) > window.innerHeight * .6 || bar.contains(document.activeElement)){ setHidden(false); acc = 0; return; }
+      if((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;   // direction changed: start counting again
+      acc += dy;
+      if(acc > TH) setHidden(true);
+      else if(acc < -TH) setHidden(false);
+    };
+    var queue = function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } };
+    // an in-page jump (menu link, "Book", "Email us", FAQ link): show the bar and keep it shown until the scroll settles
+    var pin = function(){ pinned = true; setHidden(false); clearTimeout(pinT); pinT = setTimeout(function(){ pinned = false; }, 1000); };   // the scroll may start late on a busy page; ends 350ms after it stops (Edge sends its last smooth step ~200ms late)
+    window.addEventListener('scroll', function(){ if(pinned){ clearTimeout(pinT); pinT = setTimeout(function(){ pinned = false; lastY = curY(); acc = 0; }, 350); } queue(); }, {passive:true});
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if(a && a.pathname === location.pathname && a.hash && a.hash.length > 1) pin();
+    });
+    window.addEventListener('hashchange', pin);
+    bar.addEventListener('focusin', function(){ setHidden(false); });
+    lastY = curY(); if(location.hash) pin(); update();
   }
 
   /* ================= OPENED FROM DISK (file://): folder links -> folder/index.html =================

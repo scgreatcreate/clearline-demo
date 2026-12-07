@@ -37,13 +37,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/new/apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest?v=3">
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/base.css?v=20261206e">
-<link rel="stylesheet" href="css/page.css?v=20261206e">
+<link rel="stylesheet" href="css/base.css?v=20261206f">
+<link rel="stylesheet" href="css/page.css?v=20261206f">
 </head>
 <body>
 <!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py -->
 <!-- @header -->
-<div class="topbar">
+<!-- SMART STICKY HEADER switch: data-smart-header="on" hides the bar on scroll down and brings it back on scroll up.
+     "off" = the old bar that scrolls away with the page. That is the whole switch (css/base.css + js/site.js read it). -->
+<div class="topbar" data-smart-header="on">
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="#top">
       <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
@@ -51,13 +53,14 @@
       <span class="brand-tag">serving Georgia dental practices</span>
     </a>
     <!-- copy-id: M-02 --><nav class="nav" aria-label="Main">
-      <a class="link" href="#check">What we check</a>
+      <a class="link nav-svc" href="services/">Our service</a>
       <a class="link" href="sample-report/">Sample report</a>
-      <!-- Mark's label is "About Us" (About doc, 12-06). Kept "About" here: "About Us" leaves only 22px between logo and menu at 1220px (need 40). Phone menu + footer say "About Us". -->
-      <a class="link nav-about" href="about/">About</a>
-      <a class="link nav-adv" href="advantage/">The ClearLine Advantage</a>
+      <!-- Mark's label "About Us" (About doc, 12-06), now everywhere: with the shorter batch 6 labels it fits (gap tiers: css/base.css) -->
+      <a class="link nav-about" href="about/">About Us</a>
+      <!-- nav label "Why ClearLine" (Elio, batch 6); the page itself keeps Mark's title "The ClearLine Advantage" -->
+      <a class="link nav-adv" href="advantage/">Why ClearLine</a>
       <a class="link nav-cc" href="compliance-corner/">Compliance Corner</a>
-      <a class="link nav-q" href="faq/">Questions</a>
+      <a class="link nav-q" href="faq/">FAQ</a>
       <a class="btn btn-ghost" href="#book">Book</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <svg class="menu-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -76,17 +79,16 @@
     </div>
     <!-- copy-id: M-03 --><nav aria-label="Menu links">
       <ul class="menu-links">
-        <li class="has-sub"><a href="#check">What we check<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <li class="has-sub"><a href="services/">Our service<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="menu-sub">
-            <li><a href="services/">Our service</a></li>
             <li><a href="georgia/">Georgia waterline rule</a></li>
           </ul>
         </li>
         <li><a href="sample-report/">Sample report<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><a href="about/">About Us<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="advantage/">The ClearLine Advantage<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="advantage/">Why ClearLine<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><a href="compliance-corner/">Compliance Corner<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="faq/">Questions<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="faq/">FAQ<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </nav>
     <div class="menu-cta">
@@ -166,9 +168,9 @@
       <a class="link" href="georgia/">Georgia waterline rule</a>
       <a class="link" href="sample-report/">Sample report</a>
       <a class="link" href="about/">About Us</a>
-      <a class="link" href="advantage/">The ClearLine Advantage</a>
+      <a class="link" href="advantage/">Why ClearLine</a>
       <a class="link" href="compliance-corner/">Compliance Corner</a>
-      <a class="link" href="faq/">Questions</a>
+      <a class="link" href="faq/">FAQ</a>
     </nav>
     <!-- Mark's fine print (planning/07, item 5), word for word. Same text on /disclaimer/. -->
     <div class="assure">
@@ -191,6 +193,6 @@
 </footer>
 <!-- /@footer -->
 
-<script src="js/site.js?v=20261206e"></script>
+<script src="js/site.js?v=20261206f"></script>
 </body>
 </html>

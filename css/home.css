@@ -56,6 +56,9 @@ h1 .w{display:inline-block;will-change:transform}
 #report{--from:var(--w9);--to:var(--w9)}
 #book{--from:var(--w9);--to:var(--w9)}
 #faq{--from:var(--w9);--to:var(--w9)}
+/* batch 6 order: ... report (w9) -> why -> pricing -> book -> FAQ -> write -> footer. Everything after the visit stays clear (w9),
+   so only the footer sinks (its own water). Listed so the no-JS fallback paints them too. */
+#why,#pricing,#write{--from:var(--w9);--to:var(--w9)}
 .check{padding:120px 0 var(--check-pb)}
 .trust-m{display:none}
 /* "New in Georgia" line at the top of the section (links to the FAQ answer and opens it) */
@@ -342,12 +345,12 @@ h1 .w{display:inline-block;will-change:transform}
 .summary{margin-top:auto;padding-top:22px;font-size:14px;color:var(--text-g2);min-height:calc(22px + 4.8em)}
 .summary b{color:var(--text-l);font-weight:500}
 /* Confirm: a #0072BF glass pill (like a glass stop button): specular cap, bright rim, soft inner glow */
-.book .btn-primary{position:relative;overflow:hidden;overflow:clip;width:100%;margin-top:12px;border:1px solid rgba(255,255,255,.45);background-color:#0072BF;isolation:isolate;
+.book .btn-primary,.write .btn-primary{position:relative;overflow:hidden;overflow:clip;width:100%;margin-top:12px;border:1px solid rgba(255,255,255,.45);background-color:#0072BF;isolation:isolate;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(120,210,255,.45),inset 0 -8px 14px -6px rgba(0,30,80,.35),0 12px 24px -12px rgba(0,114,191,.85),0 0 0 .5px rgba(0,60,120,.25)}
-.book .btn-primary::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:38%;border-radius:999px;z-index:-1;pointer-events:none;
+.book .btn-primary::before,.write .btn-primary::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:38%;border-radius:999px;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));transition:opacity var(--duration-fast) var(--ease-smooth-out)}
-.book .btn-primary:hover:not([disabled]){background-color:#0066AB;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(120,210,255,.5),inset 0 -8px 14px -6px rgba(0,30,80,.38),0 16px 30px -12px rgba(0,102,171,.9),0 0 0 .5px rgba(0,60,120,.25)}
-.book .btn-primary:active:not([disabled]){background-color:#005C9A}
+.book .btn-primary:hover:not([disabled]),.write .btn-primary:hover:not([disabled]){background-color:#0066AB;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(120,210,255,.5),inset 0 -8px 14px -6px rgba(0,30,80,.38),0 16px 30px -12px rgba(0,102,171,.9),0 0 0 .5px rgba(0,60,120,.25)}
+.book .btn-primary:active:not([disabled]),.write .btn-primary:active:not([disabled]){background-color:#005C9A}
 .book .btn[disabled]{background:rgba(255,255,255,.4);color:rgba(10,31,58,.5);border-color:rgba(255,255,255,.75);opacity:1;
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(0,34,77,.05)}
 .book .btn[disabled]::before{opacity:.6}
@@ -484,16 +487,21 @@ h1 .w{display:inline-block;will-change:transform}
 .path:active{transform:scale(.97)}
 .path[aria-pressed="true"]{color:#fff;background:#0072BF;box-shadow:0 6px 14px -6px rgba(0,114,191,.8)}
 .path:focus-visible{outline-offset:2px}
-#book [hidden]{display:none!important}
-/* the form sits under the calendar, on its own white card (readable over the fading silk) */
+#book [hidden],.write [hidden]{display:none!important}
+/* under the calendar: a quiet link down to the form (batch 6) */
+.book-write{margin-top:22px;font-size:15px}
+/* "Prefer to write?" (batch 6): its own section after the FAQ. Desktop: heading + intro on the left, the form card on the
+   right, on the same columns as the booking and FAQ sections above it, so the three line up. */
+.write-sec{padding:40px 0 110px}
+.write-sec .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.write-sec .sec-head p{color:var(--text-l2)}
+.write-sec h2:focus{outline:none}
+@media (max-width:1100px){.write-sec .grid{grid-template-columns:1fr;gap:0}}
 .book-side{min-width:0}
 .book .sec-head [data-for] .points{margin-top:18px}
 .write .btn-primary{width:auto;min-width:150px;margin-top:0}
-.write{position:relative;z-index:1;margin-top:56px;background:rgba(255,255,255,.86);border:1px solid var(--line-l);border-radius:20px;padding:26px 28px 28px;
+.write{position:relative;z-index:1;background:rgba(255,255,255,.86);border:1px solid var(--line-l);border-radius:20px;padding:26px 28px 28px;
   box-shadow:0 30px 60px -40px rgba(0,34,77,.35)}
-.write h3{font-size:20px;font-weight:500;letter-spacing:-.015em;color:var(--text-l)}
-.write h3:focus{outline:none}
-.write-intro{margin-top:6px;font-size:15px;color:var(--text-l2)}
 .write-fields{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .field{display:grid;gap:6px;min-width:0}
 .field-msg,.write-actions{grid-column:1 / -1}
@@ -505,7 +513,6 @@ h1 .w{display:inline-block;will-change:transform}
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%2345607C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}
 .field .req{margin-left:2px;color:var(--pass-l)}
 .write-req{margin-left:auto;font-size:12px;color:var(--text-l2)}
-.write{scroll-margin-top:24px}   /* "Email us" buttons land here (#write) */
 .field input:hover,.field textarea:hover,.field select:hover{border-color:#8FA9C2}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#0072BF;box-shadow:0 0 0 3px rgba(1,148,253,.22)}
 .count{justify-self:end;font-size:12px;color:var(--text-l2);font-variant-numeric:tabular-nums;transition:color var(--duration-fast) var(--ease-smooth-out)}
@@ -529,7 +536,7 @@ h1 .w{display:inline-block;will-change:transform}
   .price-card .btn{width:100%}
   .paths{display:flex;width:100%;justify-self:stretch}
   .path{flex:1 1 0;padding:0 8px;font-size:13px;height:42px;white-space:normal;line-height:1.2}
-  .write{margin-top:40px;padding:20px 18px 22px}
+  .write{padding:20px 18px 22px}
   .write-fields{grid-template-columns:1fr}
   .write-actions .btn{width:100%}
 }

@@ -36,23 +36,19 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261206e">
-<link rel="stylesheet" href="css/home.css?v=20261206e">
+<link rel="stylesheet" href="css/base.css?v=20261206f">
+<link rel="stylesheet" href="css/home.css?v=20261206f">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
 <svg id="optics" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs></defs></svg>
 
-<!-- ===================== HERO ===================== -->
-<header class="hero" id="top">
-  <canvas id="flow" aria-hidden="true"></canvas>
-  <div class="hero-scrim"></div>
-  <div class="grain"></div>
-
-<!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py. On the homepage it sits inside the
-     hero (same place as before the split, so Chromium composites the hero exactly as before); other pages put it first in <body>. -->
+<!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py. First in <body> on every page
+     (batch 6: it left the hero so the smart sticky header can sit above every section; the hero isolates its own layers). -->
 <!-- @header -->
-<div class="topbar">
+<!-- SMART STICKY HEADER switch: data-smart-header="on" hides the bar on scroll down and brings it back on scroll up.
+     "off" = the old bar that scrolls away with the page. That is the whole switch (css/base.css + js/site.js read it). -->
+<div class="topbar" data-smart-header="on">
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="#top">
       <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
@@ -60,13 +56,14 @@
       <span class="brand-tag">serving Georgia dental practices</span>
     </a>
     <!-- copy-id: M-02 --><nav class="nav" aria-label="Main">
-      <a class="link" href="#check">What we check</a>
+      <a class="link nav-svc" href="services/">Our service</a>
       <a class="link" href="sample-report/">Sample report</a>
-      <!-- Mark's label is "About Us" (About doc, 12-06). Kept "About" here: "About Us" leaves only 22px between logo and menu at 1220px (need 40). Phone menu + footer say "About Us". -->
-      <a class="link nav-about" href="about/">About</a>
-      <a class="link nav-adv" href="advantage/">The ClearLine Advantage</a>
+      <!-- Mark's label "About Us" (About doc, 12-06), now everywhere: with the shorter batch 6 labels it fits (gap tiers: css/base.css) -->
+      <a class="link nav-about" href="about/">About Us</a>
+      <!-- nav label "Why ClearLine" (Elio, batch 6); the page itself keeps Mark's title "The ClearLine Advantage" -->
+      <a class="link nav-adv" href="advantage/">Why ClearLine</a>
       <a class="link nav-cc" href="compliance-corner/">Compliance Corner</a>
-      <a class="link nav-q" href="faq/">Questions</a>
+      <a class="link nav-q" href="faq/">FAQ</a>
       <a class="btn btn-ghost" href="#book">Book</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <svg class="menu-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -85,17 +82,16 @@
     </div>
     <!-- copy-id: M-03 --><nav aria-label="Menu links">
       <ul class="menu-links">
-        <li class="has-sub"><a href="#check">What we check<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <li class="has-sub"><a href="services/">Our service<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="menu-sub">
-            <li><a href="services/">Our service</a></li>
             <li><a href="georgia/">Georgia waterline rule</a></li>
           </ul>
         </li>
         <li><a href="sample-report/">Sample report<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><a href="about/">About Us<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="advantage/">The ClearLine Advantage<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="advantage/">Why ClearLine<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         <li><a href="compliance-corner/">Compliance Corner<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="faq/">Questions<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="faq/">FAQ<svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </nav>
     <div class="menu-cta">
@@ -106,6 +102,12 @@
   </div>
 </div>
 <!-- /@header -->
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-scrim"></div>
+  <div class="grain"></div>
 
   <div class="hero-copy">
     <div class="wrap"><div class="inner">
@@ -453,38 +455,8 @@
       </div>
     </div>
     </div>
-    <!-- "Prefer to write?" (planning/08 A12): demo only, no network call. The friend connects it to Mark's inbox later.
-         id="write" is the target of every "Email us" button on the site (Mark, 12-04: a form with several fields, not the email app).
-         Field names for the back end: name, practice, email, phone, operatories, message. -->
-    <form class="write" id="write" aria-labelledby="write-h">
-      <!-- copy-id: B-06 --><h3 id="write-h" tabindex="-1">Prefer to write?</h3>
-      <!-- copy: Mark to OK -->
-      <!-- copy-id: B-02 --><p class="write-intro">[Form intro line]</p>
-      <div class="write-fields">
-        <div class="field"><label for="w-name">Name<span class="req" aria-hidden="true">*</span></label><input id="w-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="w-practice">Practice name<span class="req" aria-hidden="true">*</span></label><input id="w-practice" name="practice" autocomplete="organization" required></div>
-        <div class="field"><label for="w-email">Email<span class="req" aria-hidden="true">*</span></label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="w-phone">Phone</label><input id="w-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field"><label for="w-ops">Number of operatories</label>
-          <select id="w-ops" name="operatories">
-            <option value="">Choose</option>
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-            <option value="7+">7 or more</option>
-          </select>
-        </div>
-        <div class="field field-msg"><label for="w-msg">Message<span class="req" aria-hidden="true">*</span></label>
-          <textarea id="w-msg" name="message" rows="4" maxlength="500" required aria-describedby="w-count"></textarea>
-          <p class="count" id="w-count"><span class="n">0</span> / 500 characters</p>
-          <p class="sr-only" id="w-live" aria-live="polite"></p>
-        </div>
-        <div class="write-actions"><button class="btn btn-primary" type="submit">Send</button><span class="write-demo">Demo: nothing is sent yet.</span><span class="write-req"><span aria-hidden="true">*</span> Required</span></div>
-      </div>
-      <!-- copy-id: B-07 --><div class="write-done" hidden>
-        <p class="done-title">Thank you. Your message is ready.</p>
-        <p>Demo only: nothing was sent. Once the form is connected, it goes straight to our inbox and we reply by email.</p>
-        <button type="button" class="link-btn" id="w-again">Write another message</button>
-      </div>
-    </form>
+    <!-- copy: Mark to OK (Elio, batch 6: the form has its own section after the FAQ) -->
+    <!-- copy-id: B-08 --><p class="book-write"><a class="tlink" href="#write">Prefer to write? Send us a message <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
   </div>
 </section>
@@ -525,6 +497,47 @@
     </div>
   </div>
 </section>
+
+<!-- ===================== PREFER TO WRITE? (batch 6: its own section after the FAQ, form always open) ===================== -->
+<section class="write-sec zone clear" id="write" aria-labelledby="write-h">
+  <div class="wrap grid">
+    <div class="sec-head">
+      <!-- copy-id: B-06 --><h2 id="write-h" tabindex="-1">Prefer to write?</h2>
+      <!-- copy: Mark to OK -->
+      <!-- copy-id: B-02 --><p class="write-intro">[Form intro line]</p>
+    </div>
+    <!-- "Prefer to write?" (planning/08 A12): demo only, no network call. The friend connects it to Mark's inbox later.
+         id="write" (the section) is the target of every "Email us" button on the site (Mark, 12-04: a form with several fields, not the email app).
+         Field names for the back end: name, practice, email, phone, operatories, message. -->
+    <form class="write" id="write-form" aria-labelledby="write-h">
+      <div class="write-fields">
+        <div class="field"><label for="w-name">Name<span class="req" aria-hidden="true">*</span></label><input id="w-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="w-practice">Practice name<span class="req" aria-hidden="true">*</span></label><input id="w-practice" name="practice" autocomplete="organization" required></div>
+        <div class="field"><label for="w-email">Email<span class="req" aria-hidden="true">*</span></label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="w-phone">Phone</label><input id="w-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="w-ops">Number of operatories</label>
+          <select id="w-ops" name="operatories">
+            <option value="">Choose</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            <option value="7+">7 or more</option>
+          </select>
+        </div>
+        <div class="field field-msg"><label for="w-msg">Message<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="w-msg" name="message" rows="4" maxlength="500" required aria-describedby="w-count"></textarea>
+          <p class="count" id="w-count"><span class="n">0</span> / 500 characters</p>
+          <p class="sr-only" id="w-live" aria-live="polite"></p>
+        </div>
+        <div class="write-actions"><button class="btn btn-primary" type="submit">Send</button><span class="write-demo">Demo: nothing is sent yet.</span><span class="write-req"><span aria-hidden="true">*</span> Required</span></div>
+      </div>
+      <!-- copy-id: B-07 --><div class="write-done" hidden>
+        <p class="done-title">Thank you. Your message is ready.</p>
+        <p>Demo only: nothing was sent. Once the form is connected, it goes straight to our inbox and we reply by email.</p>
+        <button type="button" class="link-btn" id="w-again">Write another message</button>
+      </div>
+    </form>
+  </div>
+</section>
+
 </main>
 
 <!-- ===================== SHARED FOOTER: edit tools/partials/footer.html, then run tools/sync-partials.py ===================== -->
@@ -564,9 +577,9 @@
       <a class="link" href="georgia/">Georgia waterline rule</a>
       <a class="link" href="sample-report/">Sample report</a>
       <a class="link" href="about/">About Us</a>
-      <a class="link" href="advantage/">The ClearLine Advantage</a>
+      <a class="link" href="advantage/">Why ClearLine</a>
       <a class="link" href="compliance-corner/">Compliance Corner</a>
-      <a class="link" href="faq/">Questions</a>
+      <a class="link" href="faq/">FAQ</a>
     </nav>
     <!-- Mark's fine print (planning/07, item 5), word for word. Same text on /disclaimer/. -->
     <div class="assure">
@@ -590,8 +603,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261206e"></script>
-<script src="js/hero.js?v=20261206e"></script>
-<script src="js/booking.js?v=20261206e"></script>
+<script src="js/site.js?v=20261206f"></script>
+<script src="js/hero.js?v=20261206f"></script>
+<script src="js/booking.js?v=20261206f"></script>
 </body>
 </html>

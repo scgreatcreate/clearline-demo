@@ -420,7 +420,7 @@
       var ctaWrap = document.querySelector('.hero-ctas'); ctaWrap.classList.add('intro');
       var tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
       tl.to(state,{ reveal:1, duration:2.4, ease:'power2.inOut' }, 0)
-        .from('.topbar',{ autoAlpha:0, y:-10, duration:.9 }, .2)
+        .from('.topbar > .wrap',{ autoAlpha:0, y:-10, duration:.9, clearProps:'transform' }, .2)   // the bar's inside: the bar's own transform is the sticky header's (site.js)
         .from('.kicker',{ autoAlpha:0, y:12, duration:.8 }, .35)
         .from('#headline .w',{ autoAlpha:0, y:'0.45em', duration:1, stagger:.035 }, .45)
         .from('.hero-sub',{ autoAlpha:0, y:14, duration:.9 }, .9)
