@@ -97,6 +97,10 @@
 /* ---------- About ---------- */
 .about-prose p{font-size:18px;line-height:1.7;color:var(--text-l)}
 .about-prose p+p{margin-top:22px}
+.about-prose .about-lead{gap:22px}
+.about-prose .about-lead li::before{transform:translateY(-3px)}
+.pillar-grid.pillar-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+@media (max-width:1023px){.pillar-grid.pillar-3{grid-template-columns:1fr}}
 .statement{margin-left:0;margin-right:0;max-width:52em;padding:34px 36px;border-radius:20px;background:linear-gradient(135deg,#0B3D73,#062A5A);
   box-shadow:0 30px 60px -36px rgba(0,34,77,.6)}
 .statement p{font-size:clamp(20px,2vw,26px);font-weight:400;line-height:1.45;letter-spacing:-.01em;color:#fff}

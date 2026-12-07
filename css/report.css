@@ -34,6 +34,9 @@
 .sr-table tbody tr{transition:background-color var(--duration-fast) var(--ease-smooth-out)}
 .sr-table tbody tr:hover{background:#F6FAFD}
 .sr-table tr.fix{background:#FFFBF2}
+/* ATP table: surface name + where on it, on two lines (fits 360px phones) */
+.sr-atp tbody th{white-space:normal}
+.sr-atp .sr-where{display:block;font-size:13px;font-weight:400;color:var(--text-l2)}
 .chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .pass .chip{background:var(--pass-bg);color:var(--pass-l)}
 .fix .chip{background:var(--fix-bg);color:var(--fix-l)}

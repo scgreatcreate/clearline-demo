@@ -579,8 +579,13 @@
   /* ---- booking path switch ("Book a free 15-minute call" / "Book an inspection") ---- */
   var pathBtns = Array.prototype.slice.call(document.querySelectorAll('#book .path'));
   var pathParts = Array.prototype.slice.call(document.querySelectorAll('#book [data-for]'));
+  // INSPECTION BOOKING SWITCH: read from data-inspection-booking on #book ("off" = free 15-minute call only).
+  // To turn inspection booking back on, set that attribute to "on" in index.html. Nothing else changes.
+  var bookSec = document.getElementById('book');
+  var INSPECTION_BOOKING = !!bookSec && bookSec.getAttribute('data-inspection-booking') === 'on';
   function setPath(p){
     if(p !== 'call' && p !== 'inspection') return;
+    if(p === 'inspection' && !INSPECTION_BOOKING) p = 'call';
     bookPath = p;
     pathBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-path') === p ? 'true' : 'false'); });
     pathParts.forEach(function(el){ el.hidden = el.getAttribute('data-for') !== p; });
