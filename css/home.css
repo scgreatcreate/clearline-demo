@@ -488,12 +488,24 @@ h1 .w{display:inline-block;will-change:transform}
 .path[aria-pressed="true"]{color:#fff;background:#0072BF;box-shadow:0 6px 14px -6px rgba(0,114,191,.8)}
 .path:focus-visible{outline-offset:2px}
 #book [hidden],.write [hidden]{display:none!important}
-/* the link down to the form (batch 6; moved 12-07): left column, plain w9 background, the same .tlink as "See the full sample
-   report" (#00639F on #EEF4F9, about 5.9:1). Never under the calendar: the silk reaches 190px below it (150px on phones).
-   Stacked (1100px and under) the calendar follows this column and the silk reaches 110px above it (90px on phones), so the
-   link moves above the shield line, which keeps its place as the last line over the calendar. */
+/* the link down to the form (batch 6; 12-07): the same .tlink as "See the full sample report" (#00639F on #EEF4F9, about 5.9:1).
+   Desktop: last line of the left column, on the plain background. Stacked (1100px and under): a copy just under the calendar
+   card instead (28px below its edge), left-aligned. Under the card the background is NOT plain: the card's blue haze and the
+   silk ribbon's edge sit there (measured 12-07: as a bare text link it fell to 2.75-4.17:1 against the real pixels). So there it
+   sits on its own small solid pill (a quiet ghost button), same link colour: #00639F on #F7FAFD = 6.3:1 whatever is behind. */
 .book-write{margin-top:6px}
-@media (max-width:1100px){.book .sec-head .book-write{order:1;margin-top:8px}.book .sec-head .book-note{order:2}}
+.book-write-under{display:none}
+@media (max-width:1100px){
+  .book .sec-head .book-write{display:none}
+  /* position + z-index: the calendar card is positioned, so without its own layer the link is painted UNDER the card's silk
+     layer (that was the faded, gradient-like look of the first version, 12-06) */
+  .book-write-under{display:block;margin-top:28px;position:relative;z-index:1}
+  .book-write-under .tlink{padding:11px 16px;background:#F7FAFD;border:1px solid var(--line-l);border-radius:999px;text-decoration:none;
+    box-shadow:0 10px 24px -16px rgba(0,34,77,.45)}
+  .book-write-under .tlink:hover{background:#fff}
+}
+/* narrow phones (360 class): a touch less padding and 15px text so the pill stays on one line instead of wrapping */
+@media (max-width:380px){.book-write-under .tlink{padding:10px 13px;gap:6px;font-size:15px}}
 /* "Prefer to write?" (batch 6): its own section after the FAQ. Desktop: heading + intro on the left, the form card on the
    right, on the same columns as the booking and FAQ sections above it, so the three line up. */
 .write-sec{padding:40px 0 110px}
