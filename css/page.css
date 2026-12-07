@@ -130,11 +130,22 @@
 .price-band .price-note{font-size:15px;color:var(--text-l2)}
 .water-quality{max-width:46em}
 .water-quality p{margin-top:12px;font-size:17px;line-height:1.7;color:var(--text-l)}
+/* /services/: the one service, as Mark's 5 parts (title beside its text, same split as the FAQ groups) */
+.parts{list-style:none;border-bottom:1px solid var(--line-l)}
+.part{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start;padding:40px 0;border-top:1px solid var(--line-l);scroll-margin-top:24px}
+.part-n{display:block;font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--pass-l);font-variant-numeric:tabular-nums}
+.part-title h2{margin-top:10px;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.02em;color:var(--text-l);text-wrap:balance}
+.part-body>p{font-size:17px;line-height:1.7;color:var(--text-l)}
+.part-body .water-quality{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-l)}
+.part-body .water-quality h3{font-size:17px;font-weight:500;letter-spacing:-.01em;color:var(--text-l)}
+.part-body .part-link{margin-top:24px}
+.remediation p{max-width:46em;padding:18px 22px;border-left:2px solid var(--blue);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0;font-size:16px;line-height:1.6;color:var(--text-l)}
 
 @media (max-width:1100px){
   .post-grid{grid-template-columns:1fr 1fr}
   .article-grid{grid-template-columns:1fr;gap:40px}
   .qa-group{grid-template-columns:1fr;gap:20px}
+  .part{grid-template-columns:1fr;gap:16px}
   .head-grid{grid-template-columns:1fr;gap:40px}
   .head-media{max-width:640px}
   .blocks{grid-template-columns:1fr 1fr}
@@ -146,6 +157,10 @@
   .post-link{padding:20px 20px 22px}
   .price-band{padding:18px 18px}
   .water-quality p{font-size:16px}
+  .part{padding:28px 0}
+  .part-body>p{font-size:16px}
+  .part-body .water-quality{margin-top:22px;padding-top:20px}
+  .remediation p{padding:16px 18px;font-size:15px}
   :root{--head-pb:72px}
   .split{grid-template-columns:1fr;gap:48px}
   .blocks{grid-template-columns:1fr;gap:12px}

@@ -9,8 +9,6 @@
   <url><loc>https://www.example.com/georgia/</loc></url>
   <url><loc>https://www.example.com/privacy/</loc></url>
   <url><loc>https://www.example.com/sample-report/</loc></url>
-  <url><loc>https://www.example.com/services/infection-control/</loc></url>
-  <url><loc>https://www.example.com/services/safety-review/</loc></url>
-  <url><loc>https://www.example.com/services/waterline-testing/</loc></url>
+  <url><loc>https://www.example.com/services/</loc></url>
   <url><loc>https://www.example.com/terms/</loc></url>
 </urlset>
