@@ -488,8 +488,12 @@ h1 .w{display:inline-block;will-change:transform}
 .path[aria-pressed="true"]{color:#fff;background:#0072BF;box-shadow:0 6px 14px -6px rgba(0,114,191,.8)}
 .path:focus-visible{outline-offset:2px}
 #book [hidden],.write [hidden]{display:none!important}
-/* under the calendar: a quiet link down to the form (batch 6) */
-.book-write{margin-top:22px;font-size:15px}
+/* the link down to the form (batch 6; moved 12-07): left column, plain w9 background, the same .tlink as "See the full sample
+   report" (#00639F on #EEF4F9, about 5.9:1). Never under the calendar: the silk reaches 190px below it (150px on phones).
+   Stacked (1100px and under) the calendar follows this column and the silk reaches 110px above it (90px on phones), so the
+   link moves above the shield line, which keeps its place as the last line over the calendar. */
+.book-write{margin-top:6px}
+@media (max-width:1100px){.book .sec-head .book-write{order:1;margin-top:8px}.book .sec-head .book-note{order:2}}
 /* "Prefer to write?" (batch 6): its own section after the FAQ. Desktop: heading + intro on the left, the form card on the
    right, on the same columns as the booking and FAQ sections above it, so the three line up. */
 .write-sec{padding:40px 0 110px}

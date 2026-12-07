@@ -302,12 +302,12 @@
   /* ================= SMART STICKY HEADER (batch 6) =================
      Switch: data-smart-header="on" on .topbar (tools/partials/header.html); anything else = the old bar, nothing runs here.
      At the very top: shown, transparent (as designed). Scrolling down past the bar: it slides up out of view. Scrolling up
-     (8px or more): it slides back on its near-opaque bar (.is-stuck). Keyboard focus inside it, or a jump to an anchor,
-     keeps it shown (the anchor lands below it: scroll-margin-top in base.css). While the phone menu is open nothing changes.
+     (8px or more): it slides back on its near-opaque bar (.is-stuck). Keyboard focus inside it (:focus-visible; a mouse
+     click leaves focus on a link too, and that must not hold the bar), or a jump to an anchor, keeps it shown (the anchor lands below it: scroll-margin-top in base.css). While the phone menu is open nothing changes.
      will-change only while it slides (.is-moving), so iPhone Safari keeps no extra layer between slides. */
   var bar = document.querySelector('.topbar[data-smart-header="on"]');
   if(bar){
-    var rootEl = document.documentElement, lastY = 0, acc = 0, hidden = false, stuck = false, pinned = false, pinT, ticking = false, TH = 8;
+    var rootEl = document.documentElement, lastY = 0, acc = 0, hidden = false, stuck = false, pinned = false, pinT, pinCap, ticking = false, TH = 8;
     var reduceHM = window.matchMedia('(prefers-reduced-motion: reduce)');
     var curY = function(){ var max = Math.max(0, rootEl.scrollHeight - window.innerHeight);
       return Math.min(max, Math.max(0, window.scrollY || window.pageYOffset || 0)); };   // iOS bounce at either end is ignored
@@ -318,6 +318,10 @@
     };
     bar.addEventListener('transitionend', function(e){ if(e.target === bar && e.propertyName === 'transform') bar.classList.remove('is-moving'); });
     bar.addEventListener('transitioncancel', function(e){ if(e.target === bar) bar.classList.remove('is-moving'); });
+    // keyboard focus only: after a click (and after Back, when the browser restores the page with that link still focused)
+    // focus sits on a link in the bar but is not :focus-visible, so the bar keeps hiding and showing as normal
+    var kbFocus = function(){ var f = document.activeElement; if(!f || !bar.contains(f)) return false;
+      try { return f.matches(':focus-visible'); } catch(e){ return false; } };
     var setStuck = function(st){ if(st !== stuck){ stuck = st; bar.classList.toggle('is-stuck', st); } };
     var update = function(){
       ticking = false;
@@ -326,7 +330,7 @@
       setStuck(y > h);                                          // over the hero / page head the bar stays see-through
       // a step of more than 60% of the screen in one frame is a jump (anchor, hash on load, End key), not a finger or wheel:
       // show the bar, so the target lands below it (also covers jumps that outlast the pin on a slow phone)
-      if(y <= h || pinned || Math.abs(dy) > window.innerHeight * .6 || bar.contains(document.activeElement)){ setHidden(false); acc = 0; return; }
+      if(y <= h || pinned || Math.abs(dy) > window.innerHeight * .6 || kbFocus()){ setHidden(false); acc = 0; return; }
       if((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;   // direction changed: start counting again
       acc += dy;
       if(acc > TH) setHidden(true);
@@ -334,14 +338,31 @@
     };
     var queue = function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } };
     // an in-page jump (menu link, "Book", "Email us", FAQ link): show the bar and keep it shown until the scroll settles
-    var pin = function(){ pinned = true; setHidden(false); clearTimeout(pinT); pinT = setTimeout(function(){ pinned = false; }, 1000); };   // the scroll may start late on a busy page; ends 350ms after it stops (Edge sends its last smooth step ~200ms late)
-    window.addEventListener('scroll', function(){ if(pinned){ clearTimeout(pinT); pinT = setTimeout(function(){ pinned = false; lastY = curY(); acc = 0; }, 350); } queue(); }, {passive:true});
+    // The jump lock ALWAYS releases by itself, at the first of: the user's own input (finger, wheel, key), the jump's scroll
+    // settling (350ms without a scroll event: Edge sends its last smooth step ~200ms late), or 1.5s after the tap, whatever
+    // the scroll events do. (12-07: the settle timer alone was re-armed by every scroll event, so on an iPhone that kept
+    // scrolling the bar stayed forced on until the scrolling paused.)
+    var unpin = function(){ if(!pinned) return; pinned = false; clearTimeout(pinT); clearTimeout(pinCap); lastY = curY(); acc = 0; };
+    var pin = function(){ pinned = true; setHidden(false); clearTimeout(pinT); clearTimeout(pinCap);
+      pinT = setTimeout(unpin, 1000);       // nothing scrolled at all (already there): let go
+      pinCap = setTimeout(unpin, 1500); };  // hard cap
+    var userInput = function(){ unpin(); };
+    window.addEventListener('wheel', userInput, {passive:true});
+    window.addEventListener('touchstart', userInput, {passive:true});
+    window.addEventListener('keydown', function(e){ if(!/^(Enter| )$/.test(e.key)) unpin(); });   // Enter/Space may be the tap on the link itself
+    window.addEventListener('scroll', function(){ if(pinned){ clearTimeout(pinT); pinT = setTimeout(unpin, 350); } queue(); }, {passive:true});
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href*="#"]');
       if(a && a.pathname === location.pathname && a.hash && a.hash.length > 1) pin();
     });
     window.addEventListener('hashchange', pin);
-    bar.addEventListener('focusin', function(){ setHidden(false); });
+    bar.addEventListener('focusin', function(){ if(kbFocus()) setHidden(false); });
+    // Back/Forward from the browser's page cache: the page comes back frozen as it was left. Start fresh from where it is now.
+    window.addEventListener('pageshow', function(e){
+      if(!e.persisted) return;
+      clearTimeout(pinT); clearTimeout(pinCap); pinned = false; ticking = false; acc = 0; lastY = curY();
+      bar.classList.remove('is-moving'); update();
+    });
     lastY = curY(); if(location.hash) pin(); update();
   }
 
