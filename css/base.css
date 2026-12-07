@@ -239,9 +239,10 @@ footer>.wrap{position:relative;z-index:1}
   .qa-a p{padding:0 8px 20px 2px}
 }
 /* small tablets (760-899px): four nav items would crowd the logo (8px gap at 760), so "Questions" waits for 900px+ (it is in the footer) */
-/* tablets / small laptops (760-1079px): six items would crowd the logo, so "Compliance Corner" and "Questions" wait for
-   1080px+ (both are in the footer; the phone menu has everything) */
-@media (min-width:760px) and (max-width:1079px){.nav .nav-cc,.nav .nav-q{display:none}}
+/* tablets / small laptops (760-1219px): seven items would crowd the logo (they wrap at 1080-1170px since "The ClearLine
+   Advantage" joined, 2026-12-06), so "Compliance Corner" and "Questions" wait for 1220px+ (both are in the footer; the
+   phone menu has everything) */
+@media (min-width:760px) and (max-width:1219px){.nav .nav-cc,.nav .nav-q{display:none}}
 /* narrow phones (320-379px): the logo would touch "Book a call", so the bar keeps logo + menu (booking is in the menu and the hero) */
 @media (max-width:379px){
   .topbar .nav .btn{display:none}
