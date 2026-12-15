@@ -159,7 +159,7 @@
   })();
 
   /* ================= "A visit in photos" (homepage) =================
-     Mouse screens: the four photos fade + rise in once, left to right, when the row scrolls into view; then still.
+     Mouse screens: two rows (photos 1 + 2 | text 1, then text 2 | photos 3 + 4); each fades + rises in once, left to right, when it scrolls into view.
      Touch screens / narrow windows: a sideways swipe row (CSS scroll-snap). Nothing ever moves on its own.
      When the row scrolls sideways it becomes a labelled, focusable region so keyboards can scroll it too. */
   (function(){
@@ -237,11 +237,17 @@
     }
     var swipe = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 759px)').matches;
     if(swipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    row.classList.add('visit-anim');
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ row.classList.add('in'); io.disconnect(); } });
-    }, {threshold:.2});
-    io.observe(row);
+    var body = document.querySelector('.visit-body'), texts = body ? body.querySelectorAll('.visit-text') : [];
+    if(cards.length < 4 || texts.length < 2) return;
+    body.classList.add('visit-anim');
+    // the list itself has no box on desktop (display:contents), so each row is watched through its first photo
+    [[cards[0], cards[1], texts[0]], [texts[1], cards[2], cards[3]]].forEach(function(group, g){
+      group.forEach(function(el, i){ el.style.setProperty('--d', (i*174)+'ms'); });
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ group.forEach(function(el){ el.classList.add('in'); }); io.disconnect(); } });
+      }, {threshold:.25});
+      io.observe(cards[g*2]);
+    });
   })();
 
   /* ================= FAQ: accessible accordion (several can be open; height via grid rows) ================= */
