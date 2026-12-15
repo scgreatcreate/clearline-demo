@@ -1,7 +1,8 @@
 /* ClearLine homepage: hero, What we check, sample report, booking calendar (Liquid Glass). Needs base.css first. */
 
 /* ---------- HERO ---------- */
-.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;overflow:clip;isolation:isolate;
+.hero{position:relative;height:auto;min-height:100vh;min-height:max(100svh,640px);overflow:hidden;overflow:clip;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:92px;
   background:
     radial-gradient(70% 60% at 78% 42%, rgba(0,34,77,.95) 0%, rgba(0,11,61,.35) 45%, transparent 75%),
     radial-gradient(50% 40% at 60% 100%, rgba(0,128,212,.10), transparent 70%),
@@ -12,8 +13,10 @@
              linear-gradient(0deg,rgba(2,8,24,.5) 0%,transparent 25%)}
 .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* desktop: copy block nudged up (kicker/headline -25px), CTAs a little lower with more air above them */
-.hero-copy{position:absolute;z-index:4;left:0;right:0;top:calc(50% - 9px);transform:translateY(-46%)}
+/* (laptop fix by Elio's friend, 12-15) Clearance under the line below the logo (.brand-tag).
+   The copy stays centered on tall screens. On short ones the hero grows so the
+   kicker never slides up into that line. */
+.hero-copy{position:relative;z-index:4;width:100%}
 .hero-copy .inner{max-width:660px}
 h1{font-weight:500;font-size:clamp(40px,4.7vw,74px);line-height:1.03;letter-spacing:-.032em;color:#fff;max-width:12.5em;text-wrap:balance}
 h1 .w{display:inline-block;will-change:transform}
@@ -374,14 +377,20 @@ h1 .w{display:inline-block;will-change:transform}
 @media (prefers-reduced-motion: reduce){.t-text-soft,.t-text-soft>span{transition:none!important}}
 
 /* ---------- Responsive (homepage) ---------- */
+/* tablets (768-820): the intro sentence wraps a little earlier, clear of the finding cards and their lines (12-15) */
+@media (min-width:760px) and (max-width:859px){.hero-sub{max-width:31em}}
+/* Short windows: a slightly smaller headline keeps the trust line on screen. Tall screens keep the full size. */
+@media (min-width:760px) and (max-height:760px){
+  .hero h1{font-size:clamp(40px,4.7vw,56px)}
+}
 @media (max-width:1100px){
   .report .grid,.book .grid{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:759px){
-  .hero{min-height:600px}   /* = the visible height on an iPhone (100svh, ~660px with Safari's toolbars): the whole sweep stays above the fold */
+  .hero{display:block;height:100svh;min-height:600px;padding:0}   /* = the visible height on an iPhone (100svh, ~660px with Safari's toolbars): the whole sweep stays above the fold */
   /* the scrim ends where the copy ends (JS sets --scrim-end), so the line below it is never dimmed */
   .hero-scrim{background:linear-gradient(180deg,rgba(2,8,24,.55) 0%,rgba(2,8,24,.8) 16%,rgba(2,8,24,.55) calc(var(--scrim-end,62%) - 10%),rgba(2,8,24,0) var(--scrim-end,62%))}
-  .hero-copy{top:80px;transform:none}
+  .hero-copy{position:absolute;left:0;right:0;top:80px;transform:none}
   .kicker{font-size:13px;margin-bottom:10px}
   h1{font-size:clamp(30px,8.4vw,38px);line-height:1.04}
   .hero-sub{font-size:15px;margin-top:12px;line-height:1.5}
@@ -472,6 +481,8 @@ h1 .w{display:inline-block;will-change:transform}
 .price-single .price-card .price{margin-top:6px;font-size:52px}
 .price-card .price-per{margin-top:4px;font-size:15px;color:var(--text-l2)}
 .price-single .price-card .price-line{margin:16px 0 24px}
+/* H-04 (Mark, 12-15): three short lines */
+.price-card ul.price-line{list-style:none;padding:0;display:grid;gap:8px;line-height:1.45;text-wrap:balance}
 .price-fine{max-width:34em;text-align:center;font-size:13px;line-height:1.5;color:var(--text-l2)}
 .btn-ghost-l{color:var(--text-l);border:1px solid rgba(0,34,77,.22);background:rgba(255,255,255,.55)}
 .btn-ghost-l:hover{border-color:rgba(0,34,77,.5);background:#fff}

@@ -327,6 +327,7 @@
       ticking = false;
       if(rootEl.classList.contains('menu-open')){ lastY = curY(); acc = 0; return; }
       var y = curY(), dy = y - lastY, h = bar.offsetHeight; lastY = y;
+      bar.classList.toggle('is-off-top', y > 4);                // the line under the logo fades as soon as the page moves, so nothing slides into it (12-15)
       setStuck(y > h);                                          // over the hero / page head the bar stays see-through
       // a step of more than 60% of the screen in one frame is a jump (anchor, hash on load, End key), not a finger or wheel:
       // show the bar, so the target lands below it (also covers jumps that outlast the pin on a slow phone)

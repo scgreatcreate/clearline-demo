@@ -17,9 +17,9 @@
   var running = true, lastT = 0;
 
   var NODE_DEF = {
-    desk:  { op1:{t:.62,side:'up'}, op3:{t:.71,side:'down'}, ster:{t:.81,side:'up'}, sds:{t:.91,side:'down'} },
+    desk:  { op1:{t:.62,side:'up'}, op3:{t:.71,side:'down'}, shock:{t:.81,side:'up'}, ster:{t:.91,side:'down'} },
     // phone: four points spread along the whole sweep; chips go above the line early on, below it later
-    mob:   { op1:{t:.24,side:'up'}, ster:{t:.44,side:'up'}, op3:{t:.62,side:'down'}, sds:{t:.84,side:'down'} }
+    mob:   { op1:{t:.24,side:'up'}, shock:{t:.44,side:'up'}, op3:{t:.62,side:'down'}, ster:{t:.84,side:'down'} }
   };
   var labelEl = document.querySelector('.tags-label');
   var band = { y0:0, y1:0, R:0 };     // phone: the free band below the CTAs that the line sweeps through

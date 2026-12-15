@@ -36,8 +36,8 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261207c">
-<link rel="stylesheet" href="css/home.css?v=20261207c">
+<link rel="stylesheet" href="css/base.css?v=20261215a">
+<link rel="stylesheet" href="css/home.css?v=20261215a">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
@@ -52,8 +52,8 @@
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="#top">
       <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
-      <!-- copy: Mark to OK (his brochure note: in italics with the logo) -->
-      <span class="brand-tag">serving Georgia dental practices</span>
+      <!-- copy: Mark's (12-15). Was "serving Georgia dental practices". One line from 1240px; two lines below that (.bt-2, css/base.css) -->
+      <span class="brand-tag">Independent Dental Infection Control <span class="bt-2">&amp; Waterline Audits</span></span>
     </a>
     <!-- copy-id: M-02 --><nav class="nav" aria-label="Main">
       <a class="link nav-svc" href="services/">Our service</a>
@@ -129,10 +129,11 @@
     </div></div>
   </div>
 
+  <!-- copy: Mark's (12-15) -->
   <!-- copy-id: H-06 --><div class="tags" aria-label="Sample findings">
-    <div class="tag pass" data-key="op1" data-value="38">
+    <div class="tag pass" data-key="op1" data-value="400">
       <div class="t-area">Operatory 1 waterline</div>
-      <div class="t-val"><span class="n">38</span><small>CFU/mL</small></div>
+      <div class="t-val"><span class="n">400</span><small>CFU/mL</small></div>
       <div class="t-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets standard</div>
     </div>
     <div class="tag fix" data-key="op3" data-value="640">
@@ -140,15 +141,15 @@
       <div class="t-val"><span class="n">640</span><small>CFU/mL</small></div>
       <div class="t-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v4.2M6 9.1v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Action needed</div>
     </div>
+    <div class="tag pass" data-key="shock">
+      <div class="t-area">Waterline shock treatment</div>
+      <div class="t-val">Complete</div>
+      <div class="t-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets standard</div>
+    </div>
     <div class="tag pass" data-key="ster">
       <div class="t-area">Sterilizer spore-test log</div>
       <div class="t-val">Complete</div>
       <div class="t-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Infection control</div>
-    </div>
-    <div class="tag fix" data-key="sds">
-      <div class="t-area">Safety data sheets</div>
-      <div class="t-val">2 <small>out of date</small></div>
-      <div class="t-status"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.5v4.2M6 9.1v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Update needed</div>
     </div>
     <p class="tags-label">Sample findings, for illustration</p>
   </div>
@@ -160,11 +161,12 @@
 <!-- ===================== WHAT WE CHECK ===================== -->
 <section class="check zone deep" id="check" aria-labelledby="check-h">
   <div class="wrap">
-    <!-- copy: Mark to OK. Links to the FAQ answer (and opens it) until /georgia exists in Wave C -->
-    <!-- copy-id: H-07 --><a class="news" href="georgia/"><span class="dot" aria-hidden="true"></span><span class="txt"><b>New in Georgia:</b> quarterly dental waterline </span><span class="nw"><span class="txt">testing</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <!-- copy: Mark's (12-15) -->
+    <!-- copy-id: H-07 --><a class="news" href="georgia/"><span class="dot" aria-hidden="true"></span><span class="txt">Mandatory State </span><span class="nw"><span class="txt">Requirements</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     <div class="sec-head">
-      <h2 id="check-h">One comprehensive service. One quarterly fee.</h2>
-      <!-- copy-id: H-08 --><p>We look at the parts of your practice that are easiest to miss day to day, and write down exactly what we found.</p>
+      <!-- copy: Mark's (12-15) -->
+      <h2 id="check-h">One quarterly visit. Complete compliance clarity.</h2>
+      <!-- copy-id: H-08 --><p>We check the blind spots that busy clinical teams don't have time to audit&mdash;and deliver clear, written findings after every visit.</p>
       <!-- phones: shown here only when the hero has no room for its own trust line (short screens, see hero.js layout) -->
       <!-- copy-id: H-01 --><p class="trust-m hero-trust"><!-- copy: Mark to OK (was the inspect-only line) -->[Hero trust line]</p>
     </div>
@@ -230,8 +232,8 @@
         <ul><li>Safety data sheets and written plans</li><li>Staff training records</li></ul>
       </article>
     </div>
-    <!-- copy: Mark to OK -->
-    <!-- copy-id: H-12 --><p class="areas-note">Photos on this page are illustrative.</p>
+    <!-- copy: Mark's (12-15) -->
+    <!-- copy-id: H-12 --><p class="areas-note">Photos are illustrative of our techniques.</p>
   </div>
 </section>
 
@@ -296,18 +298,20 @@
   <!-- copy: Mark to OK. "Results", not "Lab results": the lab isn't confirmed yet -->
   <!-- Batch 4 (12-06): preview reads as one visit: 1st row was "Operatory 1 waterline, 38 CFU/mL"; now an ATP surface row (same numbers as /sample-report/) -->
   <div class="wrap">
+    <!-- copy: steps 2-4 are Mark's (12-15) -->
     <!-- copy-id: H-14 --><ol class="steps" aria-label="How a visit works">
       <li><span class="n" aria-hidden="true">1</span><span class="t">Book a free 15&#8209;minute call</span></li>
-      <li><span class="n" aria-hidden="true">2</span><span class="t">We visit your practice</span></li>
-      <li><span class="n" aria-hidden="true">3</span><span class="t">Results come back</span></li>
-      <li class="last"><span class="n" aria-hidden="true">4</span><span class="t">Your written report</span></li>
+      <li><span class="n" aria-hidden="true">2</span><span class="t">Assess practice</span></li>
+      <li><span class="n" aria-hidden="true">3</span><span class="t">Audit and file created</span></li>
+      <li class="last"><span class="n" aria-hidden="true">4</span><span class="t">Reports with regulatory precision</span></li>
     </ol>
   </div>
   <div class="wrap grid">
     <div>
       <div class="sec-head">
-        <!-- copy-id: H-15 --><h2 id="report-h">A written report, line by line.</h2>
-        <p>Every item shows what we measured or reviewed, whether it meets the standard, and what to do next when it doesn't.</p>
+        <!-- copy: Mark's (12-15) -->
+        <!-- copy-id: H-15 --><h2 id="report-h">Inspection-Ready Documentation</h2>
+        <p>Organized physical binder updates and digital quarterly reports archived to meet Georgia's mandatory 5-year retention rule.</p>
       </div>
       <div class="legend">
         <div><span class="chip" style="background:var(--pass-bg);color:var(--pass-l)">Meets standard</span>Nothing to do</div>
@@ -386,7 +390,12 @@
         <p class="price-from">Starting at</p>
         <p class="price">$395</p>
         <p class="price-per">per quarter*</p>
-        <!-- copy-id: H-04 --><p class="price-line">[Short line: what's included]</p>
+        <!-- copy: Mark's (12-15) -->
+        <!-- copy-id: H-04 --><ul class="price-line">
+          <li>Inspection-ready waterline compliance</li>
+          <li>Quantitative ATP luminometer scoring &amp; sterilization log reviews</li>
+          <li>100% independent, third-party verification</li>
+        </ul>
         <!-- was: <a ... href="#book" data-book="inspection">Book an inspection</a> (inspection booking is off; see the switch on #book) -->
         <a class="btn btn-primary" href="#book">Book a free 15-minute call
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -426,8 +435,8 @@
           <li>[Inspection point 3]</li>
         </ul>
       </div>
-      <!-- copy: Mark to OK (replaces the old inspect-only line). Last line of this column: directly above the calendar on phones -->
-      <!-- copy-id: B-01 --><p class="book-note"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.3"/><path d="m5.6 8 1.7 1.7 3.1-3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>[Booking reassurance line]</p>
+      <!-- copy: Mark's (12-15) (replaces the old inspect-only line). Last line of this column: directly above the calendar on phones -->
+      <!-- copy-id: B-01 --><p class="book-note"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.3"/><path d="m5.6 8 1.7 1.7 3.1-3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Protecting Patients. Supporting Practices. Ensuring Compliance.</p>
       <!-- copy: Mark to OK (Elio, batch 6: the form has its own section after the FAQ). Left column, on the plain background, never on the
            silk behind the calendar (12-07). Desktop only: stacked (1100px and under) the copy under the calendar card shows instead. -->
       <!-- copy-id: B-08 --><p class="book-write"><a class="tlink" href="#write">Prefer to write? Send us a message <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
@@ -506,9 +515,9 @@
 <section class="write-sec zone clear" id="write" aria-labelledby="write-h">
   <div class="wrap grid">
     <div class="sec-head">
-      <!-- copy-id: B-06 --><h2 id="write-h" tabindex="-1">Prefer to write?</h2>
-      <!-- copy: Mark to OK -->
-      <!-- copy-id: B-02 --><p class="write-intro">[Form intro line]</p>
+      <!-- copy: Mark's (12-15) -->
+      <!-- copy-id: B-06 --><h2 id="write-h" tabindex="-1">Ask Us Anything</h2>
+      <!-- copy-id: B-02 --><!-- no intro line under this heading (Mark, 12-15) -->
     </div>
     <!-- "Prefer to write?" (planning/08 A12): demo only, no network call. The friend connects it to Mark's inbox later.
          id="write" (the section) is the target of every "Email us" button on the site (Mark, 12-04: a form with several fields, not the email app).
@@ -553,8 +562,8 @@
         <div class="brand-foot">
           <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="219" height="60" loading="lazy" decoding="async">
         </div>
-        <!-- copy: Mark to OK -->
-        <!-- copy-id: M-01 --><p class="tagline">[Footer tagline]</p>
+        <!-- copy: Mark's (12-15) -->
+        <!-- copy-id: M-01 --><p class="tagline">Dedicated Specialists for Modern Dental Compliance</p>
       </div>
       <div class="foot-side">
         <div class="contact">
@@ -607,8 +616,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261207c"></script>
-<script src="js/hero.js?v=20261207c"></script>
-<script src="js/booking.js?v=20261207c"></script>
+<script src="js/site.js?v=20261215a"></script>
+<script src="js/hero.js?v=20261215a"></script>
+<script src="js/booking.js?v=20261215a"></script>
 </body>
 </html>
