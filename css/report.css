@@ -74,6 +74,7 @@
   .sr-summary .l{font-size:12px}
   .sr-table .std{display:none}                 /* the standard is stated above the table */
   .sr-table th,.sr-table td{padding:12px 6px}
+  .sr-table thead .num{white-space:normal}        /* "Result (CFU/mL)" may take two lines, so the status chips fit at 360px */
   .sr-table .num small{display:none}             /* the unit moves into the column header on phones */
   .sr-table .ph-unit{display:inline;font-weight:400}
   .sr-table .chip{font-size:11px;padding:3px 8px}

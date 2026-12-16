@@ -90,10 +90,12 @@ a{color:inherit;text-decoration:none}
 .brand-tag{position:absolute;left:0;top:100%;margin-top:3px;white-space:nowrap;font-size:12.5px;font-style:italic;font-weight:300;letter-spacing:.01em;color:var(--text-d2);pointer-events:none;transition:opacity 120ms linear}
 /* from 4px of scroll it is gone: the bar is fixed, so the kicker would slide up into the line (it did on laptops, 12-15) */
 .topbar[data-smart-header="on"].is-off-top .brand-tag{opacity:0}
-/* 760-1239px: two short lines, so the long line never runs in under the nav links (12-15) */
-@media (min-width:760px) and (max-width:1239px){.brand-tag{line-height:1.3}.brand-tag .bt-2{display:block}}
+/* 760-1279px: two short lines, so the long line never runs in under the nav links (12-15; was 1239 before the wider "Schedule" button) */
+@media (min-width:760px) and (max-width:1279px){.brand-tag{line-height:1.3}.brand-tag .bt-2{display:block}}
 .brand-foot{--logo-h:60px;margin-bottom:26px}
 .brand-doc{--logo-h:44px}
+/* a rule number (150-8-.05) never splits at its hyphens; used around every visible rule number, site-wide */
+.rule-no{white-space:nowrap}
 /* small label above a headline (hero, inner page heads) */
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mist);margin-bottom:26px}
 .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(1,148,253,.16)}
@@ -262,7 +264,7 @@ footer>.wrap{position:relative;z-index:1}
   .nav .btn{height:38px;padding:0 14px;font-size:13px}
   /* same look as .hero .btn-ghost on every page: no backdrop blur (on the homepage it sits above the animating canvas) */
   .topbar .btn-ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(3,12,32,.72)}
-  .nav{gap:8px}                          /* only "Book a call" + the menu button are shown here */
+  .nav{gap:8px}                          /* only "Schedule" + the menu button are shown here */
   .menu-btn{display:grid}
   .menu{display:block}
   .foot{grid-template-columns:1fr}
@@ -274,13 +276,16 @@ footer>.wrap{position:relative;z-index:1}
   .qa-a p{padding:0 8px 20px 2px}
 }
 /* Desktop header tiers (batch 6, measured logo-to-first-link gap, need >= 40px; Edge + WebKit):
-     1080px+     all six links + Book (gap 45px at 1080, 185px at 1220)
-     860-1079px  "Compliance Corner" and "FAQ" wait (gap 53px at 860)
-     760-859px   "Why ClearLine" waits too (gap 85px at 760; with it, 0px: it touched the logo)
+     1080px+     all six links + "Schedule" (links 21px apart up to 1139px, then 26px)
+     860-1079px  "Compliance Corner" and "FAQ" wait (links 19px apart up to 899px, then 26px)
+     760-859px   "Why ClearLine" waits too (gap 55px at 760)
+   Re-measured 12-16 with the wider "Schedule" button: 45px at 1080, 51px at 860.
    Every hidden link is in the footer and the phone menu. Re-measure if a label changes. */
 @media (min-width:760px) and (max-width:1079px){.nav .nav-cc,.nav .nav-q{display:none}}
 @media (min-width:760px) and (max-width:859px){.nav .nav-adv{display:none}}
-/* narrow phones (320-379px): the logo would touch "Book a call", so the bar keeps logo + menu (booking is in the menu and the hero) */
+@media (min-width:860px) and (max-width:899px){.nav{gap:19px}}
+@media (min-width:1080px) and (max-width:1139px){.nav{gap:21px}}
+/* narrow phones (320-379px): the logo would crowd "Schedule", so the bar keeps logo + menu (booking is in the menu and the hero) */
 @media (max-width:379px){
   .topbar .nav .btn{display:none}
 }

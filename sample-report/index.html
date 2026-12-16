@@ -28,9 +28,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/new/apple-touch-icon.png?v=3">
 <link rel="manifest" href="../site.webmanifest?v=3">
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/base.css?v=20261216a">
-<link rel="stylesheet" href="../css/page.css?v=20261216a">
-<link rel="stylesheet" href="../css/report.css?v=20261216a">
+<link rel="stylesheet" href="../css/base.css?v=20261216b">
+<link rel="stylesheet" href="../css/page.css?v=20261216b">
+<link rel="stylesheet" href="../css/report.css?v=20261216b">
 </head>
 <body>
 <!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py -->
@@ -41,7 +41,7 @@
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="../#top">
       <img class="brand-logo" src="../assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
-      <!-- copy: Mark's (12-15). Was "serving Georgia dental practices". One line from 1240px; two lines below that (.bt-2, css/base.css) -->
+      <!-- copy: Mark's (12-15). Was "serving Georgia dental practices". One line from 1280px; two lines below that (.bt-2, css/base.css) -->
       <span class="brand-tag">Independent Dental Infection Control <span class="bt-2">&amp; Waterline Audits</span></span>
     </a>
     <!-- copy-id: M-02 --><nav class="nav" aria-label="Main">
@@ -53,7 +53,7 @@
       <a class="link nav-adv" href="../advantage/">Why ClearLine</a>
       <a class="link nav-cc" href="../compliance-corner/">Compliance Corner</a>
       <a class="link nav-q" href="../faq/">FAQ</a>
-      <a class="btn btn-ghost" href="../#book">Book</a>
+      <a class="btn btn-ghost" href="../#book">Schedule</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <svg class="menu-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -84,7 +84,7 @@
       </ul>
     </nav>
     <div class="menu-cta">
-      <a class="btn btn-primary" href="../#book">Book a free 15-minute call
+      <a class="btn btn-primary" href="../#book">Schedule a time with us
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn btn-ghost" href="../#write">Email us</a>
     </div>
@@ -103,7 +103,7 @@
     <div class="page-ctas">
       <a class="btn btn-primary" href="../assets/new/clearline-sample-report.pdf" download>Download the PDF
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="../#book">Book a free 15-minute call
+      <a class="btn btn-ghost" href="../#book">Schedule a time with us
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div></div>
@@ -153,20 +153,20 @@
         <p class="sr-rec">Operatory 3. Recommended: shock the line and retest.</p>
       </section>
 
-      <!-- ATP readings: FICTIONAL sample numbers. Pass level not set yet: Mark to set it (it depends on the ATP meter brand). -->
+      <!-- ATP readings: FICTIONAL sample numbers. Meter: Mark's (12-16). Pass level 50 RLU is OUR STAND-IN until Mark confirms his own limit. -->
       <section class="sr-sec" aria-labelledby="sr2">
         <h3 id="sr2"><span>2</span>ATP surface cleanliness verification</h3>
-        <!-- copy-id: D-03 --><p class="sr-sub">ATP (adenosine triphosphate) on high-touch surfaces, one swab per surface, in relative light units (RLU). Lower is cleaner. Pass level: [ATP pass level: RLU limit].</p>
+        <!-- copy-id: D-03 --><p class="sr-sub">ATP (adenosine triphosphate) on high-touch surfaces, one swab per surface, in relative light units (RLU). Lower is cleaner. Pass level: 50 RLU or less. Measured with a Hygiena SystemSURE Plus meter.</p>
         <table class="sr-table sr-atp">
           <thead><tr><th scope="col">Surface</th><th scope="col" class="num">Reading<span class="ph-unit"> (RLU)</span></th><th scope="col" class="std">Pass level</th><th scope="col">Status</th></tr></thead>
           <tbody>
-            <tr class="pass"><th scope="row">Operatory 1<span class="sr-where">Light handle</span></th><td class="num">22<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
-            <tr class="pass"><th scope="row">Operatory 1<span class="sr-where">Chair controls</span></th><td class="num">35<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
-            <tr class="pass"><th scope="row">Operatory 2<span class="sr-where">Handpiece holder</span></th><td class="num">48<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
-            <tr class="fix"><th scope="row">Operatory 3<span class="sr-where">Countertop</span></th><td class="num">412<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Action needed</span></td></tr>
-            <tr class="pass"><th scope="row">Operatory 3<span class="sr-where">X-ray head handle</span></th><td class="num">61<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
-            <tr class="pass"><th scope="row">Sterilization area<span class="sr-where">Clean-side counter</span></th><td class="num">18<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
-            <tr class="pass"><th scope="row">Sterilization area<span class="sr-where">Drawer handles</span></th><td class="num">27<small> RLU</small></td><td class="std">&le; [limit]</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="pass"><th scope="row">Operatory 1<span class="sr-where">Light handle</span></th><td class="num">22<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="pass"><th scope="row">Operatory 1<span class="sr-where">Chair controls</span></th><td class="num">35<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="pass"><th scope="row">Operatory 2<span class="sr-where">Handpiece holder</span></th><td class="num">48<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="fix"><th scope="row">Operatory 3<span class="sr-where">Countertop</span></th><td class="num">412<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Action needed</span></td></tr>
+            <tr class="pass"><th scope="row">Operatory 3<span class="sr-where">X-ray head handle</span></th><td class="num">41<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="pass"><th scope="row">Sterilization area<span class="sr-where">Clean-side counter</span></th><td class="num">18<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
+            <tr class="pass"><th scope="row">Sterilization area<span class="sr-where">Drawer handles</span></th><td class="num">27<small> RLU</small></td><td class="std">&le; 50</td><td><span class="chip">Meets standard</span></td></tr>
           </tbody>
         </table>
         <p class="sr-rec">Operatory 3 countertop. Recommended: clean and disinfect again, then re-swab.</p>
@@ -249,7 +249,7 @@
       <!-- copy-id: R-05 --><h2>Put an inspection-ready report on file for your practice.</h2>
       <p>Schedule a free 15-minute call&mdash;we'll handle the testing, documentation, and quarterly tracking so your team doesn't have to.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="../#book">Book a free 15-minute call
+        <a class="btn btn-primary" href="../#book">Schedule a time with us
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost-l" href="../#write">Email us</a>
       </div>
@@ -320,6 +320,6 @@
 </footer>
 <!-- /@footer -->
 
-<script src="../js/site.js?v=20261216a"></script>
+<script src="../js/site.js?v=20261216b"></script>
 </body>
 </html>

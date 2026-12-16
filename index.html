@@ -36,8 +36,8 @@
     setTimeout(function(){ document.documentElement.classList.remove('pre'); }, 3500); // safety net if the CDN fails
   }
 </script>
-<link rel="stylesheet" href="css/base.css?v=20261216a">
-<link rel="stylesheet" href="css/home.css?v=20261216a">
+<link rel="stylesheet" href="css/base.css?v=20261216b">
+<link rel="stylesheet" href="css/home.css?v=20261216b">
 </head>
 <body>
 <!-- Liquid Glass optics: filters are written here by JS (one per glass size, maps baked once and cached) -->
@@ -52,7 +52,7 @@
   <div class="wrap">
     <a class="logo brand-nav" id="navBrand" href="#top">
       <img class="brand-logo" src="assets/new/clearline-logo-full-white.svg" alt="ClearLine Dental Compliance" width="190" height="52">
-      <!-- copy: Mark's (12-15). Was "serving Georgia dental practices". One line from 1240px; two lines below that (.bt-2, css/base.css) -->
+      <!-- copy: Mark's (12-15). Was "serving Georgia dental practices". One line from 1280px; two lines below that (.bt-2, css/base.css) -->
       <span class="brand-tag">Independent Dental Infection Control <span class="bt-2">&amp; Waterline Audits</span></span>
     </a>
     <!-- copy-id: M-02 --><nav class="nav" aria-label="Main">
@@ -64,7 +64,7 @@
       <a class="link nav-adv" href="advantage/">Why ClearLine</a>
       <a class="link nav-cc" href="compliance-corner/">Compliance Corner</a>
       <a class="link nav-q" href="faq/">FAQ</a>
-      <a class="btn btn-ghost" href="#book">Book</a>
+      <a class="btn btn-ghost" href="#book">Schedule</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <svg class="menu-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -95,7 +95,7 @@
       </ul>
     </nav>
     <div class="menu-cta">
-      <a class="btn btn-primary" href="#book">Book a free 15-minute call
+      <a class="btn btn-primary" href="#book">Schedule a time with us
         <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn btn-ghost" href="#write">Email us</a>
     </div>
@@ -120,12 +120,12 @@
       <!-- copy: Mark to OK (his brochure, page 1) -->
       <!-- copy-id: H-05 --><p class="hero-price">Starting at $395 per quarter<span class="sep" aria-hidden="true">|</span>1&ndash;6 operatories</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#book">Book a free 15-minute call
+        <a class="btn btn-primary" href="#book">Schedule a time with us
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <!-- was "Email us" (Mark: not next to the call button; it moved to the menu, the form and the footer). Our pick, Elio OK 12-06 -->
         <!-- copy-id: D-06 --><a class="btn btn-ghost" href="sample-report/">See a sample report</a>
       </div>
-      <!-- copy-id: H-01 --><p class="hero-trust"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg><!-- copy: Mark to OK (was the inspect-only line) -->[Hero trust line]</p>
+      <!-- copy-id: H-01 --><p class="hero-trust"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 13.5 4v4c0 3.2-2.4 5.6-5.5 6.5C4.9 13.6 2.5 11.2 2.5 8V4L8 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg><!-- copy: Mark's (12-16); he wants to see how it looks --><span>Georgia&rsquo;s Rule <span class="rule-no">150-8-.05</span> accepts reports from an independent testing entity</span></p>
     </div></div>
   </div>
 
@@ -191,7 +191,7 @@
       <h2 id="check-h">One quarterly visit. Complete compliance clarity.</h2>
       <!-- copy-id: H-08 --><p>We check the blind spots that busy clinical teams don't have time to audit&mdash;and deliver clear, written findings after every visit.</p>
       <!-- phones: shown here only when the hero has no room for its own trust line (short screens, see hero.js layout) -->
-      <!-- copy-id: H-01 --><p class="trust-m hero-trust"><!-- copy: Mark to OK (was the inspect-only line) -->[Hero trust line]</p>
+      <!-- copy-id: H-01 --><p class="trust-m hero-trust"><!-- copy: Mark's (12-16); he wants to see how it looks --><span>Georgia&rsquo;s Rule <span class="rule-no">150-8-.05</span> accepts reports from an independent testing entity</span></p>
     </div>
     <div class="areas">
       <article class="area">
@@ -333,12 +333,12 @@
     <!-- copy: Mark's (12-15) -->
     <!-- copy-id: H-23 --><div class="visit-text visit-text-1">
       <h3>Running a 3&ndash;5 Chair Practice? Keep Your Schedule 100% Intact.</h3>
-      <p>We know that in a lean office, pulling your dental assistant off the floor—or blocking a hygiene chair—costs real production. For practices with 3 to 5 operatories, we offer dedicated Lunch-Window (12:00–1:00 PM) and Early-Morning (7:30 AM) on-site visits. We collect your waterline samples, verify your sterilization logs, and check your operatories while your chairs are already open—giving you complete Georgia Rule 150-8-.05 compliance with $0 in lost chair time.</p>
+      <p>We know that in a lean office, pulling your dental assistant off the floor—or blocking a hygiene chair—costs real production. For practices with 3 to 5 operatories, we offer dedicated Lunch-Window (12:00–1:00 PM) and Early-Morning (7:30 AM) on-site visits. We collect your waterline samples, verify your sterilization logs, and check your operatories while your chairs are already open—giving you complete Georgia Rule <span class="rule-no">150-8-.05</span> compliance with $0 in lost chair time.</p>
     </div>
     <!-- copy: Mark's (12-15) -->
     <!-- copy-id: H-24 --><div class="visit-text visit-text-2">
       <h3>What Happens If a Waterline Tests Above 500 CFU/mL?</h3>
-      <p>Even in well-maintained dental offices, occasional biofilm spikes happen. Under Georgia Board of Dentistry Rule 150-8-.05, any waterline exceeding 500 CFU/mL requires immediate remedial action and documented verification. We handle failures calmly, confidentially, and without surprise fees.</p>
+      <p>Even in well-maintained dental offices, occasional biofilm spikes happen. Under Georgia Board of Dentistry Rule <span class="rule-no">150-8-.05</span>, any waterline exceeding 500 CFU/mL requires immediate remedial action and documented verification. We handle failures calmly, confidentially, and without surprise fees.</p>
     </div>
     </div>
   </div>
@@ -351,7 +351,7 @@
   <div class="wrap">
     <!-- copy: steps 2-4 are Mark's (12-15) -->
     <!-- copy-id: H-14 --><ol class="steps" aria-label="How a visit works">
-      <li><span class="n" aria-hidden="true">1</span><span class="t">Book a free 15&#8209;minute call</span></li>
+      <li><span class="n" aria-hidden="true">1</span><span class="t">Schedule a time with us</span></li>
       <li><span class="n" aria-hidden="true">2</span><span class="t">Assess practice</span></li>
       <li><span class="n" aria-hidden="true">3</span><span class="t">Audit and file created</span></li>
       <li class="last"><span class="n" aria-hidden="true">4</span><span class="t">Reports with regulatory precision</span></li>
@@ -403,7 +403,7 @@
       </article>
       <!-- copy-id: H-16 --><p class="ga"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--blue)"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5M12 7.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <!-- copy: Mark to OK. Facts: planning/05-georgia-rule-facts.md (no "in effect since" date) -->
-        <span><b>In Georgia?</b> Quarterly waterline testing is now required (Georgia Board of Dentistry <a class="ga-link" href="georgia/">Rule 150-8-.05</a>, as amended April 30, 2026).</span></p>
+        <span><b>In Georgia?</b> Quarterly waterline testing is now required (Georgia Board of Dentistry <a class="ga-link" href="georgia/">Rule <span class="rule-no">150-8-.05</span></a>, in effect since July 20, 2025).</span></p>
     </div>
   </div>
 </section>
@@ -430,10 +430,10 @@
      Mark's earlier pricing line, kept for reference: "Tailored compliance solutions with pricing designed around your practice's size and requirements." -->
 <section class="pricing zone clear" id="pricing" aria-labelledby="pricing-h">
   <div class="wrap">
-    <!-- copy: Mark to OK -->
+    <!-- copy: Mark OK'd both lines (12-16). The $395 price shows on the homepage ONLY (here + the hero line), so no price on other pages. -->
     <div class="sec-head">
-      <!-- copy-id: H-18 --><h2 id="pricing-h">Simple, predictable pricing</h2>
-      <!-- copy-id: H-03 --><p>[Pricing intro line]</p>
+      <!-- copy-id: H-18 --><h2 id="pricing-h">Clear pricing for year-round compliance</h2>
+      <!-- copy-id: H-03 --><p>Tailored to your practice</p>
     </div>
     <div class="price-single">
       <!-- copy: Mark to OK -->
@@ -448,7 +448,7 @@
           <li>100% independent, third-party verification</li>
         </ul>
         <!-- was: <a ... href="#book" data-book="inspection">Book an inspection</a> (inspection booking is off; see the switch on #book) -->
-        <a class="btn btn-primary" href="#book">Book a free 15-minute call
+        <a class="btn btn-primary" href="#book">Schedule a time with us
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <p class="price-fine">*Based on a yearly contract for dental offices with 6 or fewer operatories.</p>
@@ -468,9 +468,9 @@
         <button type="button" class="path" data-path="call" aria-pressed="true">Book a free 15&#8209;minute call</button>
         <button type="button" class="path" data-path="inspection" aria-pressed="false">Book an inspection</button>
       </div>
-      <h2 id="book-h"><!-- copy-id: B-04 --><span data-for="call">Book a free 15-minute call.</span><span data-for="inspection" hidden>Book an inspection.</span></h2>
+      <h2 id="book-h"><!-- copy-id: B-04 --><!-- copy: Mark's button name (12-16) --><span data-for="call">Schedule a time with us.</span><span data-for="inspection" hidden>Book an inspection.</span></h2>
       <div data-for="call">
-        <p>Tell us about your practice and we'll explain what a visit covers. No obligation.</p>
+        <!-- copy: ours, Mark to OK --><p>A free 15-minute call. Tell us about your practice and we'll explain what a visit covers. No obligation.</p>
         <ul class="points">
           <li>How many operatories we'd sample</li>
           <li>What we review on site</li>
@@ -673,8 +673,8 @@
 <!-- /@footer -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="js/site.js?v=20261216a"></script>
-<script src="js/hero.js?v=20261216a"></script>
-<script src="js/booking.js?v=20261216a"></script>
+<script src="js/site.js?v=20261216b"></script>
+<script src="js/hero.js?v=20261216b"></script>
+<script src="js/booking.js?v=20261216b"></script>
 </body>
 </html>
