@@ -159,7 +159,7 @@
   })();
 
   /* ================= "A visit in photos" (homepage) =================
-     Mouse screens: two rows (photos 1 + 2 | text 1, then text 2 | photos 3 + 4); each fades + rises in once, left to right, when it scrolls into view.
+     Mouse screens: two rows (photos 1 + 2 | text 1, then text 2 | photos 3 + 4); each row fades in once, as one soft group, when it is in view and its photos are ready.
      Touch screens / narrow windows: a sideways swipe row (CSS scroll-snap). Nothing ever moves on its own.
      When the row scrolls sideways it becomes a labelled, focusable region so keyboards can scroll it too. */
   (function(){
@@ -240,12 +240,25 @@
     var body = document.querySelector('.visit-body'), texts = body ? body.querySelectorAll('.visit-text') : [];
     if(cards.length < 4 || texts.length < 2) return;
     body.classList.add('visit-anim');
+    // the four photos load right after the page itself, not when they come near, so they are ready when a scroll gets there
+    var imgs = Array.prototype.map.call(cards, function(c){ return c.querySelector('img'); });
+    function fetchPhotos(){ imgs.forEach(function(im){ im.loading = 'eager'; }); }
+    if(document.readyState === 'complete') fetchPhotos(); else window.addEventListener('load', fetchPhotos);
     // the list itself has no box on desktop (display:contents), so each row is watched through its first photo
     [[cards[0], cards[1], texts[0]], [texts[1], cards[2], cards[3]]].forEach(function(group, g){
-      group.forEach(function(el, i){ el.style.setProperty('--d', (i*174)+'ms'); });
+      var shown = false;
+      function show(){ if(shown) return; shown = true; group.forEach(function(el){ el.classList.add('in'); }); }
+      group.forEach(function(el, i){ el.style.setProperty('--d', (i*80)+'ms'); });
       var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ group.forEach(function(el){ el.classList.add('in'); }); io.disconnect(); } });
-      }, {threshold:.25});
+        if(!es.some(function(e){ return e.isIntersecting; })) return;
+        io.disconnect();
+        // wait until both photos can be painted, 1 s at most: nothing may stay hidden because of a slow or broken photo
+        setTimeout(show, 1000);
+        Promise.all([imgs[g*2], imgs[g*2 + 1]].map(function(im){
+          // once a photo is ready its blue placeholder goes: it showed as a hairline along the edge while the card moved
+          return im.decode ? im.decode().then(function(){ im.parentNode.style.background = 'none'; }, function(){}) : null;
+        })).then(show);
+      }, {threshold:.4, rootMargin:'99999px 0px 0px 0px'});   // the top margin: a row that was jumped over counts as seen too
       io.observe(cards[g*2]);
     });
   })();

@@ -216,8 +216,11 @@
     g.addColorStop(0.45,'rgba(0,140,232,0.85)');
     g.addColorStop(0.8,'rgba(1,148,253,1)');
     g.addColorStop(1,'rgba(184,230,249,0.8)');
-    ctx.strokeStyle = g; ctx.lineWidth = mobile?0.9:1;
-    strokeLines(lineAlpha);
+    // Desktop: exactly 1 canvas pixel wide (1/DPR), never wider. Above that the browser leaves its fast thin-line path and the
+    // hero fell from ~60 to ~10 fps at 125% Windows scaling. Test: tools/tests/regression/heroperf.py
+    var ink = mobile ? 1 : 1 + (DPR-1)*0.8;     // the thinner lines get a little more opacity, so they look as bright as before
+    ctx.strokeStyle = g; ctx.lineWidth = mobile?0.9:1/DPR;
+    strokeLines(function(u){ return Math.min(1, lineAlpha(u)*ink); });
 
     // 1b) the clear line: one brighter, continuous stroke through the bundle (brand swoosh)
     var mid = Math.floor((N-1)/2), k0 = mid*(S+1)*2;
@@ -244,8 +247,8 @@
       hg.addColorStop(0,'rgba(184,230,249,0)');
       hg.addColorStop(0.5,'rgba(220,244,255,1)');
       hg.addColorStop(1,'rgba(184,230,249,0)');
-      ctx.strokeStyle = hg; ctx.lineWidth = mobile?1:1.15;
-      strokeLines(function(u){ return sa*(0.25+0.75*lineAlpha(u)); });
+      ctx.strokeStyle = hg; ctx.lineWidth = mobile?1:1/DPR;
+      strokeLines(function(u){ return Math.min(1, sa*(0.25+0.75*lineAlpha(u))*ink); });
       ctx.restore();
       // glow band + hairline
       var bg = ctx.createLinearGradient(sx-90,0,sx+90,0);
