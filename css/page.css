@@ -4,12 +4,14 @@
    DEPTH PRESETS (the same seams as the homepage's "What we check" -> "Sample report" clearing):
      .z-head      deep page head:  w0 -> w3, then w3 -> w3c over its bottom padding    (text theme: .deep)
      .z-clearing  first body zone: w3c -> w7 within --clear-run (kept as top padding), then -> w9   (.clear)
+                  Head to body is --head-pb + --clear-run: 64 + 136 = 200px, phones 48 + 102 = 150px. This --clear-run is for
+                  inner pages only; the homepage keeps its own, longer one (base.css).
      .z-clear     any further body zone: stays at w9                                              (.clear)
    The footer (base.css) always starts at w9 and sinks to w0.
    Order on a page: z-head -> z-clearing -> z-clear ... -> footer. Never put text over w4-w6. */
-:root{--head-pb:96px}
+:root{--head-pb:64px}
 .z-head{--from:var(--w0);--land:var(--w3);--settle:calc(100% - var(--head-pb));--to:var(--w3c)}
-.z-clearing{--from:var(--w3c);--land:var(--w7);--settle:var(--clear-run);--to:var(--w9)}
+.z-clearing{--clear-run:136px;--from:var(--w3c);--land:var(--w7);--settle:var(--clear-run);--to:var(--w9)}
 .z-clear{--from:var(--w9);--to:var(--w9)}
 
 /* the shared bar overlays the page head, exactly as it overlays the hero on the homepage */
@@ -232,7 +234,8 @@
   .compare tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-l2)}
   .compare tbody td.cl{border-top:1px solid #BFDCF2}
   .compare tbody td.cl::before{color:var(--pass-l)}
-  :root{--head-pb:72px}
+  :root{--head-pb:48px}
+  .z-clearing{--clear-run:102px}
   .split{grid-template-columns:1fr;gap:48px}
   .blocks{grid-template-columns:1fr;gap:12px}
   .block{padding:18px 18px 20px}

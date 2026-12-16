@@ -179,12 +179,13 @@ h1 .w{display:inline-block;will-change:transform}
 .visit-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform calc(var(--duration-very-slow) * 1.05) var(--ease-smooth-out)}
 @media (hover:hover){.visit-card:hover .visit-media img{transform:scale(1.08)}}   /* same as the "What we check" cards */
 .visit-card figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-l2)}
-/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): each row (2 photos + its text) fades in
-   as one soft group, once: 1100ms, a gentle ease-out, 10px rise, 80ms apart from left to right (site.js sets --d). It starts when
-   the row is properly in view and its photos are ready to paint. */
-.visit-anim .visit-card,.visit-anim .visit-text{opacity:0;transform:translateY(10px);will-change:opacity,transform}
-.visit-anim .in{--soft:cubic-bezier(.25,.46,.45,.94);opacity:1;transform:none;will-change:auto;
-  transition:opacity 1100ms var(--soft) var(--d,0ms),transform 1100ms var(--soft) var(--d,0ms)}
+/* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): the three items of a row (2 photos + its
+   text) come in one by one from left to right, once: "one, two, three", 260ms apart (site.js: STEP, it sets --d), 1300ms each. The
+   opacity starts and ends softly, the 16px rise settles with an ease-out. It starts when the row is properly in view and its photos
+   are ready to paint; with both rows on screen, row 2 follows row 1. */
+.visit-anim .visit-card,.visit-anim .visit-text{opacity:0;transform:translateY(16px);will-change:opacity,transform}
+.visit-anim .in{opacity:1;transform:none;will-change:auto;
+  transition:opacity 1300ms cubic-bezier(.4,0,.4,1) var(--d,0ms),transform 1300ms cubic-bezier(.22,.61,.36,1) var(--d,0ms)}
 @media (max-width:1100px){.visit-text p{font-size:15px;line-height:1.6}}
 /* touch screens (and narrow windows): one sideways row, wider than the screen, with snap; one card plus the edge of the next */
 @media (hover:none) and (pointer:coarse), (max-width:759px){

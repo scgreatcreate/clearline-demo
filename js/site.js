@@ -159,7 +159,7 @@
   })();
 
   /* ================= "A visit in photos" (homepage) =================
-     Mouse screens: two rows (photos 1 + 2 | text 1, then text 2 | photos 3 + 4); each row fades in once, as one soft group, when it is in view and its photos are ready.
+     Mouse screens: two rows (photos 1 + 2 | text 1, then text 2 | photos 3 + 4); each row comes in once, item by item from left to right, when it is in view and its photos are ready.
      Touch screens / narrow windows: a sideways swipe row (CSS scroll-snap). Nothing ever moves on its own.
      When the row scrolls sideways it becomes a labelled, focusable region so keyboards can scroll it too. */
   (function(){
@@ -245,10 +245,22 @@
     function fetchPhotos(){ imgs.forEach(function(im){ im.loading = 'eager'; }); }
     if(document.readyState === 'complete') fetchPhotos(); else window.addEventListener('load', fetchPhotos);
     // the list itself has no box on desktop (display:contents), so each row is watched through its first photo
+    var STEP = 260, row1At = 0, row2Waiting = null;   // ms between items; when row 1 started; row 2, if it is ready before row 1
     [[cards[0], cards[1], texts[0]], [texts[1], cards[2], cards[3]]].forEach(function(group, g){
       var shown = false;
-      function show(){ if(shown) return; shown = true; group.forEach(function(el){ el.classList.add('in'); }); }
-      group.forEach(function(el, i){ el.style.setProperty('--d', (i*80)+'ms'); });
+      function show(){
+        if(shown) return;
+        var now = performance.now(), wait = 0;
+        // both rows on screen: row 2 carries on where row 1 ends (one item step after its last item started). Row 1 already
+        // scrolled away behind the bar: row 2 starts at once, so nobody waits on an empty row.
+        if(g === 1 && cards[0].getBoundingClientRect().bottom > 80){
+          if(!row1At){ row2Waiting = show; return; }      // row 1 always starts (1 s at most), and then calls this again
+          wait = Math.max(0, row1At + group.length*STEP - now);
+        }
+        shown = true;
+        group.forEach(function(el, i){ el.style.setProperty('--d', Math.round(wait + i*STEP)+'ms'); el.classList.add('in'); });
+        if(g === 0){ row1At = now; if(row2Waiting) row2Waiting(); }
+      }
       var io = new IntersectionObserver(function(es){
         if(!es.some(function(e){ return e.isIntersecting; })) return;
         io.disconnect();
