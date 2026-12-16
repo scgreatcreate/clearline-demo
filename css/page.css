@@ -105,27 +105,46 @@
   box-shadow:0 30px 60px -36px rgba(0,34,77,.6)}
 .statement p{font-size:clamp(20px,2vw,26px);font-weight:400;line-height:1.45;letter-spacing:-.01em;color:#fff}
 /* ---------- Compliance Corner ---------- */
-.post-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* 2 x 2 for four articles */
 .post-link{position:relative;display:flex;flex-direction:column;height:100%;padding:24px 24px 26px;border-radius:18px;background:#fff;border:1px solid var(--line-l);
   box-shadow:0 30px 60px -40px rgba(0,34,77,.35);color:var(--text-l);
   transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast) var(--ease-smooth-out),border-color var(--duration-fast) var(--ease-smooth-out)}
 .post-link:hover{transform:translateY(-3px);border-color:#B7CCE0;box-shadow:0 36px 64px -38px rgba(0,34,77,.45)}
 .post-link:active{transform:translateY(-1px)}
 .post-link:focus-visible{border-radius:18px;outline-offset:3px}
-.post-sample{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fix-l);background:var(--fix-bg);border-radius:6px;padding:3px 8px}
-.post-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--text-l2)}
+.post-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--text-l2)}
 .post-link h2{margin-top:8px;font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.3;color:var(--text-l)}
-.post-sum{margin-top:10px;font-size:15px;line-height:1.55;color:var(--text-l2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post-sum{margin-top:10px;font-size:15px;line-height:1.55;color:var(--text-l2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .post-more{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--pass-l)}
 .post-more .arrow{width:16px;height:16px;transition:transform var(--duration-fast) var(--ease-smooth-out)}
 .post-link:hover .post-more .arrow{transform:translateX(3px)}
-.template-banner+.post-grid,.template-banner+.article-grid{margin-top:32px}
+.template-banner+.article-grid{margin-top:32px}
 .article-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:64px;align-items:start}
 .article-grid .body-sec+.body-sec{margin-top:0}
 .related{padding:22px 24px;border-radius:16px;background:rgba(255,255,255,.66);border:1px solid var(--line-l)}
 .related h2{font-size:16px;font-weight:600;letter-spacing:0;color:var(--text-l);margin-bottom:12px}
 .related ul{list-style:none;display:grid;gap:10px}
 .related .tlink{font-size:15px}
+/* an article: a long read, so a larger type size and about 75 characters per line. List items are plain blocks (no flex):
+   text, bold and a nested list can sit directly inside <li> */
+.article-head h1{font-size:clamp(32px,3.3vw,46px);line-height:1.12}
+.prose.article{max-width:40em;font-size:17px}
+.article strong{font-weight:600}
+.article h2{font-size:clamp(23px,2vw,28px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.article h3{margin-top:26px;font-size:17px;font-weight:600;letter-spacing:-.005em;line-height:1.35;color:var(--text-l)}
+.article h3+ul{margin-top:10px}
+.prose.article ul,.prose.article ol{gap:16px}
+.prose.article h3+ul{gap:8px}
+.prose.article li{display:block;position:relative;padding-left:24px}
+.prose.article ol>li{padding-left:42px}
+.prose.article ol>li::before{position:absolute;left:0;top:2px;transform:none}
+.prose.article ul>li{counter-increment:none}
+.prose.article ul>li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--blue);transform:none}
+.prose.article li>ul{margin-top:12px;gap:8px}
+.article .note{margin-top:40px}
+.article-grid+.cta-band{margin-top:88px}
+.article-cta h2{font-size:clamp(26px,2.6vw,38px);max-width:24em;text-wrap:balance}
+.article-cta p{max-width:42em;line-height:1.65}
 /* ---------- service pages: price line + water quality block ---------- */
 .price-band{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:22px 26px;border-radius:16px;background:#fff;border:1px solid var(--line-l);max-width:46em}
 .price-band .price-lead{font-size:20px;font-weight:500;letter-spacing:-.015em;line-height:1.35;color:var(--text-l)}   /* no price here: homepage only (Mark, 12-16) */
@@ -176,7 +195,6 @@
 .remediation p{max-width:46em;padding:18px 22px;border-left:2px solid var(--blue);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0;font-size:16px;line-height:1.6;color:var(--text-l)}
 
 @media (max-width:1100px){
-  .post-grid{grid-template-columns:1fr 1fr}
   .article-grid{grid-template-columns:1fr;gap:40px}
   .qa-group{grid-template-columns:1fr;gap:20px}
   .part{grid-template-columns:1fr;gap:16px}
@@ -230,4 +248,10 @@
   .page-ctas .btn{height:44px;padding:0 18px;font-size:14px;flex:1 1 auto}
   .page-body{padding-bottom:84px}
   .prose h2{margin-top:44px}
+  .article-head h1{font-size:clamp(27px,7.4vw,32px);line-height:1.14}
+  .prose.article{font-size:16px}
+  .prose.article h2{font-size:22px}
+  .prose.article ol>li{padding-left:38px}
+  .article-cta h2{font-size:24px}
+  .article-grid+.cta-band{margin-top:64px}
 }

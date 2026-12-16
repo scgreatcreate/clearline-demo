@@ -305,6 +305,32 @@
     if(wideMQ.addEventListener) wideMQ.addEventListener('change', onWide); else wideMQ.addListener(onWide);
   }
 
+  /* ================= BINDER PAGES (/sample-report/): a page opens larger in one native <dialog> =================
+     Closes with the button, Esc (native) or a click outside; focus goes back to the page that was opened. */
+  var binder = document.getElementById('binder-dialog');
+  if(binder && binder.showModal){
+    var binderImg = binder.querySelector('.binder-view img'), binderView = binder.querySelector('.binder-view'), binderFrom = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.binder-page'), function(btn){
+      btn.addEventListener('click', function(){
+        var thumb = btn.querySelector('img');
+        binderFrom = btn;
+        binderImg.removeAttribute('src');                        // never show the last page while this one loads
+        binderImg.src = btn.getAttribute('data-full'); binderImg.alt = thumb.alt;
+        document.getElementById('binder-title').textContent = btn.querySelector('.binder-cap').lastChild.textContent;
+        document.documentElement.classList.add('binder-lock');
+        binder.showModal(); binderView.scrollTop = 0;
+        binder.focus({ preventScroll:true });
+      });
+    });
+    binder.querySelector('.binder-close').addEventListener('click', function(){ binder.close(); });
+    binder.addEventListener('click', function(e){ if(e.target === binder) binder.close(); });   // the dialog has no padding: only the backdrop hits it
+    binder.addEventListener('close', function(){
+      document.documentElement.classList.remove('binder-lock');
+      if(binderFrom) binderFrom.focus({ preventScroll:true });   // Safari doesn't focus a clicked button, so do it by hand
+      binderFrom = null;
+    });
+  }
+
   /* ================= SMART STICKY HEADER (batch 6) =================
      Switch: data-smart-header="on" on .topbar (tools/partials/header.html); anything else = the old bar, nothing runs here.
      At the very top: shown, transparent (as designed). Scrolling down past the bar: it slides up out of view. Scrolling up

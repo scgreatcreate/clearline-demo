@@ -27,8 +27,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/new/apple-touch-icon.png?v=3">
 <link rel="manifest" href="../site.webmanifest?v=3">
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/base.css?v=20261216b">
-<link rel="stylesheet" href="../css/page.css?v=20261216b">
+<link rel="stylesheet" href="../css/base.css?v=20261216c">
+<link rel="stylesheet" href="../css/page.css?v=20261216c">
 </head>
 <body>
 <!-- SHARED HEADER: edit tools/partials/header.html, then run tools/sync-partials.py -->
@@ -92,7 +92,8 @@
 
 <div id="water" aria-hidden="true"></div>
 <main id="main">
-<!-- Compliance Corner (planning/08 A14). Mark posts through a private admin page later (the friend builds it). Until then: SAMPLE cards only. -->
+<!-- Compliance Corner. One card per article, in the order shown. Later the private admin page (the friend builds it) writes these cards
+     and the article folders from _template/article/. See "How articles work" in BUILDER-HANDOFF.md. -->
 <section class="page-head zone deep z-head" aria-labelledby="page-h">
   <div class="wrap"><div class="inner">
     <!-- copy: Mark's intro line (planning/07, item 11), word for word -->
@@ -108,40 +109,48 @@
 
 <section class="page-body zone clear z-clearing" aria-label="Articles">
   <div class="wrap">
-    <p class="template-banner" role="note"><strong>Sample articles</strong> &ndash; placeholders until the first posts are in.</p>
     <ul class="body-sec post-grid">
+      <!-- copy: title: Mark's; summary: ours, Mark to OK -->
       <li class="post-card">
-        <a class="post-link" href="sample-article/">
-          <span class="post-sample">Sample</span>
-          <!-- copy-id: K-05 --><p class="post-meta"><span>[Date]</span><span aria-hidden="true">&middot;</span><span>Waterline testing</span></p>
-          <h2>What Georgia&rsquo;s waterline rule asks of your practice</h2>
-          <p class="post-sum">Quarterly testing, retests after repairs, the 500 CFU/mL standard and five years of records: the rule in plain English.</p>
+        <a class="post-link" href="georgia-rule-150-8-05/">
+          <!-- copy-id: K-05 --><p class="post-meta"><span>December 2026</span><span aria-hidden="true">&middot;</span><span>Waterline testing</span></p>
+          <h2>Georgia Rule <span class="rule-no">150-8-.05</span>: What Your Dental Practice Must Do to Stay Compliant</h2>
+          <p class="post-sum">The five core requirements in plain English, and the documentation traps that catch busy practices.</p>
           <span class="post-more">Read the article <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </li>
+      <!-- copy: title: Mark's; summary: ours, Mark to OK -->
       <li class="post-card">
-        <a class="post-link" href="sample-article/">
-          <span class="post-sample">Sample</span>
-          <!-- copy-id: K-01 --><p class="post-meta"><span>[Date]</span><span aria-hidden="true">&middot;</span><span>Infection control</span></p>
-          <h2>[Article title]</h2>
-          <p class="post-sum">[Two-line summary of the article.]</p>
+        <a class="post-link" href="weekly-spore-testing/">
+          <!-- copy-id: K-01 --><p class="post-meta"><span>December 2026</span><span aria-hidden="true">&middot;</span><span>Infection control</span></p>
+          <h2>Weekly Spore Testing: Why Chemical Strips Alone Won&rsquo;t Protect Your Practice</h2>
+          <p class="post-sum">What the CDC and Georgia expect for sterilizer monitoring, and how to keep your logs audit-ready.</p>
           <span class="post-more">Read the article <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </li>
+      <!-- copy: title: Mark's; summary: ours, Mark to OK -->
       <li class="post-card">
-        <a class="post-link" href="sample-article/">
-          <span class="post-sample">Sample</span>
-          <!-- copy-id: K-02 --><p class="post-meta"><span>[Date]</span><span aria-hidden="true">&middot;</span><span>OSHA requirements</span></p>
-          <h2>[Article title]</h2>
-          <p class="post-sum">[Two-line summary of the article.]</p>
+        <a class="post-link" href="operatory-surface-hygiene/">
+          <!-- copy-id: K-02 --><p class="post-meta"><span>December 2026</span><span aria-hidden="true">&middot;</span><span>OSHA requirements</span></p>
+          <h2>Operatory Turnover &amp; OSHA Surface Hygiene: What Actually Counts as Clean</h2>
+          <p class="post-sum">What counts as clean between patients, where residue hides, and a fast three-step turnover.</p>
+          <span class="post-more">Read the article <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+      <!-- copy: ours, Mark to OK -->
+      <li class="post-card">
+        <a class="post-link" href="water-testing-options/">
+          <p class="post-meta"><span>December 2026</span><span aria-hidden="true">&middot;</span><span>Waterline testing</span></p>
+          <h2>Understanding Your Water Testing Options</h2>
+          <p class="post-sum">In-office paddles, laboratory cultures and flow cytometry: how the three common methods compare, in plain English.</p>
           <span class="post-more">Read the article <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </li>
     </ul>
-    <!-- copy: Mark to OK -->
-    <div class="body-sec cta-band">
-      <!-- copy-id: K-03 --><h2>[Compliance Corner call-to-action headline]</h2>
-      <p>[Compliance Corner call-to-action line]</p>
+    <!-- copy: ours, Mark to OK -->
+    <div class="body-sec cta-band article-cta">
+      <!-- copy-id: K-03 --><h2>Not sure if your practice would pass an unannounced inspection?</h2>
+      <p>Take compliance off your team&rsquo;s plate. Verify before the State Board does.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="../#book">Schedule a time with us
           <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -214,6 +223,6 @@
 </footer>
 <!-- /@footer -->
 
-<script src="../js/site.js?v=20261216b"></script>
+<script src="../js/site.js?v=20261216c"></script>
 </body>
 </html>

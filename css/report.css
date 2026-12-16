@@ -30,7 +30,7 @@
 .sr-table .num small{font-size:12px;font-weight:400;color:var(--text-l2)}
 .sr-table .ph-unit{display:none}
 .sr-table th,.sr-table .num{white-space:nowrap}
-.sr-table .std{color:var(--text-l2);font-variant-numeric:tabular-nums}
+.sr-table .sr-std{color:var(--text-l2);font-variant-numeric:tabular-nums}
 .sr-table tbody tr{transition:background-color var(--duration-fast) var(--ease-smooth-out)}
 .sr-table tbody tr:hover{background:#F6FAFD}
 .sr-table tr.fix{background:#FFFBF2}
@@ -63,8 +63,39 @@
 
 .sr+.body-sec{margin-top:88px}
 
+/* ---------- binder pages: four watermarked pictures, each opens larger in a native <dialog> (js/site.js) ---------- */
+.binder>h2{margin-bottom:0}
+.binder-line{margin-top:12px;font-size:17px;line-height:1.6;color:var(--text-l2)}
+.binder-grid{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.binder-page{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in;border-radius:12px}
+.binder-page img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-l);border-radius:12px;box-shadow:0 24px 44px -32px rgba(0,34,77,.45);
+  transition:transform var(--duration-fast) var(--ease-smooth-out),border-color var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast) var(--ease-smooth-out)}
+.binder-page:hover img{transform:translateY(-3px);border-color:#B7CCE0;box-shadow:0 30px 50px -30px rgba(0,34,77,.55)}
+.binder-page:active img{transform:translateY(-1px)}
+.binder-page:focus-visible{outline-offset:4px}
+.binder-cap{display:block;margin-top:14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--text-l)}
+.binder-dialog{width:min(920px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:#fff;color:var(--text-l)}
+.binder-dialog:focus{outline:none}                       /* focus lands on the dialog itself; Tab goes to Close */
+.binder-dialog::backdrop{background:rgba(2,16,44,.78)}
+.binder-box{display:flex;flex-direction:column;max-height:inherit}
+.binder-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line-l)}
+.binder-bar p{font-size:16px;font-weight:500;line-height:1.35}
+.binder-close{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--text-l);cursor:pointer;transition:background-color var(--duration-fast) var(--ease-smooth-out)}
+.binder-close:hover{background:#E9F1F8}
+.binder-close:active{background:#DCE9F4}
+.binder-view{min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.binder-view:focus-visible{outline-offset:-3px}
+.binder-view img{display:block;width:100%;height:auto;background:#fff}
+html.binder-lock{overflow:hidden;scrollbar-gutter:stable}   /* the page behind stays put and doesn't jump sideways */
+@media (max-width:1023px){.binder-grid{grid-template-columns:1fr 1fr;gap:28px 20px}}
+
 @media (max-width:759px){
   .sr+.body-sec{margin-top:64px}
+  .binder-line{font-size:16px}
+  .binder-grid{margin-top:24px;gap:24px 14px}
+  .binder-cap{margin-top:10px;font-size:14px}
+  .binder-dialog{width:calc(100vw - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}
+  .binder-bar{padding:6px 6px 6px 14px}
   .sr-head,.sr-title,.sr-sec{padding-left:18px;padding-right:18px}
   .sr-meta,.sr-summary{margin-left:18px;margin-right:18px}
   .sr-meta{grid-template-columns:1fr 1fr}
@@ -72,7 +103,7 @@
   .sr-summary>div{padding:12px}
   .sr-summary .v{font-size:26px}
   .sr-summary .l{font-size:12px}
-  .sr-table .std{display:none}                 /* the standard is stated above the table */
+  .sr-table .sr-std{display:none}                 /* the standard is stated above the table */
   .sr-table th,.sr-table td{padding:12px 6px}
   .sr-table thead .num{white-space:normal}        /* "Result (CFU/mL)" may take two lines, so the status chips fit at 360px */
   .sr-table .num small{display:none}             /* the unit moves into the column header on phones */
@@ -88,7 +119,7 @@
 @media print{
   html,body{background:#fff!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .topbar,.menu,.page-head,#water,footer.zone,.cta-band{display:none!important}
+  .topbar,.menu,.page-head,#water,footer.zone,.cta-band,.binder,.binder-dialog{display:none!important}
   .zone::before{display:none!important}
   .page-body{padding:0!important;background:#fff}
   .page-body .wrap{width:auto!important;max-width:none}
@@ -96,7 +127,7 @@
   .sr-head,.sr-title,.sr-sec,.sr-foot{padding-left:0!important;padding-right:0!important}
   .sr-meta,.sr-summary{margin-left:0!important;margin-right:0!important}
   .sr-meta{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  .sr-table .std{display:table-cell!important}
+  .sr-table .sr-std{display:table-cell!important}
   .sr-table .num small{display:inline!important}.sr-table .ph-unit{display:none!important}
   .sr-table .chip{font-size:12px;padding:3px 10px}
   .sr-table th,.sr-table td{padding:10px 10px!important}
