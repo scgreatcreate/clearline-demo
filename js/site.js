@@ -7,8 +7,11 @@
 
   /* ================= THE WATER: one continuous gradient through every zone =================
      Anchors come from the depth map (each zone's --from / --land at --settle / --land at --sink / --to).
-     A monotone cubic (Fritsch-Carlson) runs through all anchors in oklab, so the slope is continuous
-     across section edges (no Mach bands). Sampled every 12px into ONE gradient, plus a static dither. */
+     A monotone cubic (Fritsch-Carlson) runs through the anchors in oklab, so the slope is continuous across section edges.
+     THE DARK-TO-LIGHT FADE (12-16): where two zones both carry --fade-spread (a page head and the body below it), the seam is a
+     "spray paint" fade instead of a cubic. The deep water above and the light water below are mixed along a Gaussian S-curve
+     (normal CDF) around --fade-mid, which has no corners: its tails run on softly behind the last item above and the heading below.
+     Everything ends up in ONE CSS gradient (unrounded colours) plus a static dither. */
   var waterEl = document.getElementById('water');
   function hex2rgb(s){ s = s.trim(); var m = s.match(/^#([0-9a-f]{6})$/i); if(m){ var n = parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
     m = s.match(/rgba?\(([^)]+)\)/); if(m){ var p = m[1].split(/[ ,/]+/).map(parseFloat); return [p[0],p[1],p[2]]; } return null; }
@@ -45,43 +48,57 @@
       var v = r < .5 ? 0 : 255; D[i]=D[i+1]=D[i+2]=v; D[i+3]=a|0; }
     x.putImageData(id,0,0); return c.toDataURL('image/png');
   }
-  // A zone with [data-own-water] paints its own eased gradient + dither, anchored to its own top, so it moves
-  // with the zone (e.g. when the FAQ above it opens) instead of waiting for the shared water layer to rebuild.
-  var ditherURL = '';
-  function smoothStops(xs, cols, step){
-    var labs = cols.map(toLab), ch = [0,1,2].map(function(k){ return labs.map(function(l){ return l[k]; }); });
-    var ms = ch.map(function(c){ return fcSlopes(xs, c); }), total = xs[xs.length-1], out = [], seg = 0;
-    for(var y = 0; y <= total + .01; y += step){
-      var yy = Math.min(y, total);
-      while(seg < xs.length - 2 && yy > xs[seg+1]) seg++;
-      var rgb = fromLab([0,1,2].map(function(k){ return hermite(xs, ch[k], ms[k], seg, yy); }));
-      out.push('rgb('+rgb[0].toFixed(1)+','+rgb[1].toFixed(1)+','+rgb[2].toFixed(1)+') '+yy.toFixed(1)+'px');
-      if(yy === total) break;
-    }
-    return out;
+  // the curve through all anchors, and one stretch of it: between anchors i0 and i1 it is the curve itself; beyond them it keeps
+  // that end's colour, its slope running out over about RUNOUT px (so no corner where the stretch ends)
+  var RUNOUT = 30;
+  function curve(xs, labs){
+    var ch = [0,1,2].map(function(k){ return labs.map(function(l){ return l[k]; }); }), ms = ch.map(function(c){ return fcSlopes(xs, c); }), n = xs.length;
+    return function(i0, i1){ return function(y){
+      if(y < xs[i0] || y > xs[i1]){ var e = y < xs[i0] ? i0 : i1, d = y - xs[e], run = RUNOUT*(1 - Math.exp(-Math.abs(d)/RUNOUT))*(d < 0 ? -1 : 1);
+        return [0,1,2].map(function(k){ return ch[k][e] + ms[k][e]*run; }); }
+      var i = 0; while(i < n-2 && y > xs[i+1]) i++;
+      return [0,1,2].map(function(k){ return hermite(xs, ch[k], ms[k], i, y); });
+    }; };
   }
-  var ownKey = '';
+  function mix(a, b, t){ return [0,1,2].map(function(k){ return a[k]*(1-t) + b[k]*t; }); }
+  // normal CDF (Abramowitz-Stegun 7.1.26, error below 2e-7)
+  function ncdf(z){ var x = Math.abs(z)/Math.SQRT2, t = 1/(1+.3275911*x);
+    var e = 1 - ((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x); return z < 0 ? (1-e)/2 : (1+e)/2; }
+  var FADE_BLUE = .024;   // extra chroma (hue 240) so the middle stays a clean blue
+  // rgb() is rounded to whole numbers by the browser, which leaves small steps in the slope; color(srgb ...) is not
+  // ("in srgb": plain, cheap blending between stops that are only 6-16px apart; the default for these colours is oklab, slower to paint)
+  var fineCol = !!(window.CSS && CSS.supports && CSS.supports('background-image', 'linear-gradient(180deg in srgb,color(srgb .1 .2 .3) 0px,color(srgb .2 .3 .4) 9px)'));
+  var GRAD = 'linear-gradient(180deg' + (fineCol ? ' in srgb,' : ',');
+  function stop(L, y){ var c = fromLab(L);
+    return (fineCol ? 'color(srgb '+c.map(function(v){ return (v/255).toFixed(5); }).join(' ')+')' : 'rgb('+c.map(function(v){ return v.toFixed(1); }).join(',')+')')+' '+y.toFixed(1)+'px'; }
+
+  // A zone with [data-own-water] (the footer) paints its own eased gradient + dither, anchored to its own top, so it moves
+  // with the zone (e.g. when the FAQ above it opens) instead of waiting for the shared water layer to rebuild.
+  // --run = length of its fade (it may run on softly behind the first content; --settle is only the padding).
+  var ditherURL = '';
   function paintOwnWater(){
     if(!ditherURL) ditherURL = ditherTile();
     Array.prototype.forEach.call(document.querySelectorAll('.zone[data-own-water]'), function(z){
-      var cs = getComputedStyle(z), from = hex2rgb(cs.getPropertyValue('--from')), land = hex2rgb(cs.getPropertyValue('--land')), to = hex2rgb(cs.getPropertyValue('--to'));
-      var settle = lenPx(cs.getPropertyValue('--settle'), z.offsetHeight);
-      if(!from || !land || !to || settle < 1) return;
-      var key = settle + '|' + from + land;
+      var cs = getComputedStyle(z), from = hex2rgb(cs.getPropertyValue('--from')), land = hex2rgb(cs.getPropertyValue('--land'));
+      var run = lenPx(cs.getPropertyValue('--run') || cs.getPropertyValue('--settle'), z.offsetHeight);
+      if(!from || !land || run < 1) return;
+      var key = run + '|' + from + land;
       if(z._ownKey === key) return; z._ownKey = key;
-      var stops = smoothStops([0, settle], [from, land], 10);
-      z.style.backgroundImage = 'url("'+ditherURL+'"), linear-gradient(180deg,'+stops.join(',')+',rgb('+to.join(',')+') '+settle.toFixed(1)+'px)';
+      var A = toLab(from), B = toLab(land), stops = [], n = Math.ceil(run/6);
+      for(var i = 0; i <= n; i++){ var t = i/n, s = (t*t*(3-2*t) + t*t*t*(t*(6*t-15)+10))/2;   // halfway between smoothstep and smootherstep
+        stops.push(stop(mix(A, B, s), t*run)); }
+      z.style.backgroundImage = 'url("'+ditherURL+'"), '+GRAD+stops.join(',')+')';
       z.style.backgroundSize = '128px 128px, 100% 100%'; z.style.backgroundRepeat = 'repeat, no-repeat';
     });
   }
-  var waterKey = '';
+  var waterKey = '', waterAt = null;   // waterAt(page y) = the water's colour there (the scroll arrow reads it)
   function buildWater(){
     // zones that own their water (the footer: its sink is anchored to its own top) are painted separately
     var zones = Array.prototype.slice.call(document.querySelectorAll('.zone:not([data-own-water])'));
     if(!zones.length) return;
     paintOwnWater();
     var sy = window.scrollY || window.pageYOffset || 0;
-    var top0 = zones[0].getBoundingClientRect().top + sy, xs = [], cols = [];
+    var top0 = zones[0].getBoundingClientRect().top + sy, xs = [], cols = [], fades = [], above = 0;
     function add(y, col){
       var rgb = hex2rgb(col); if(!rgb) return;
       var n = xs.length;
@@ -94,6 +111,9 @@
       var from = cs.getPropertyValue('--from'), to = cs.getPropertyValue('--to'), land = cs.getPropertyValue('--land') || from;
       var settle = lenPx(cs.getPropertyValue('--settle'), h), sink = lenPx(cs.getPropertyValue('--sink'), h);
       add(y0, from);
+      var spread = lenPx(cs.getPropertyValue('--fade-spread'), h);
+      if(spread > 1 && above > 1){ fades.push({ seam: xs.length-1, mid: y0 + lenPx(cs.getPropertyValue('--fade-mid'), h), spread: spread }); spread = 0; }
+      above = spread;
       if(settle > .5) add(y0 + settle, land);
       if(sink < h - .5) add(y0 + h - sink, land);
       add(y0 + h, to);
@@ -101,19 +121,27 @@
     var total = xs[xs.length-1];
     var key = Math.round(top0)+'|'+xs.map(Math.round).join(',')+'|'+window.innerWidth;
     if(key === waterKey) return; waterKey = key;
-    var labs = cols.map(toLab), ch = [0,1,2].map(function(k){ return labs.map(function(l){ return l[k]; }); });
-    var ms = ch.map(function(c){ return fcSlopes(xs, c); });
-    var stops = [], seg = 0, STEP = 12;
-    for(var y = 0; y <= total + .01; y += STEP){
-      var yy = Math.min(y, total);
-      while(seg < xs.length - 2 && yy > xs[seg+1]) seg++;
-      var L = [0,1,2].map(function(k){ return hermite(xs, ch[k], ms[k], seg, yy); });
-      var rgb = fromLab(L);
-      stops.push('rgb('+rgb[0].toFixed(1)+','+rgb[1].toFixed(1)+','+rgb[2].toFixed(1)+') '+yy.toFixed(1)+'px');
-      if(yy === total) break;
+    // one stretch of the curve above each fade, one below; the seam anchor between them only shapes the ends (and the no-JS fallback)
+    var part = curve(xs, cols.map(toLab)), tracks = [], a = 0;
+    fades.forEach(function(f){ tracks.push(part(a, f.seam-1)); a = f.seam+1; });
+    tracks.push(part(a, xs.length-1));
+    function labAt(y){
+      var L = tracks[0](y);
+      fades.forEach(function(f, i){
+        var t = ncdf((y - f.mid)/f.spread), k = FADE_BLUE*4*t*(1-t);
+        L = mix(L, tracks[i+1](y), t); L[1] -= .5*k; L[2] -= .866*k;
+      });
+      return L;
     }
-    waterEl.style.top = top0+'px'; waterEl.style.height = total+'px';
-    waterEl.style.backgroundImage = 'linear-gradient(180deg,'+stops.join(',')+')';
+    waterAt = function(pageY){ return fromLab(labAt(Math.max(0, Math.min(total, pageY - top0)))); };
+    var stops = [], y = 0, near = function(f){ return Math.abs(y - f.mid) < f.spread*4; };
+    for(;;){
+      stops.push(stop(labAt(y), y));
+      if(y >= total) break;
+      y = Math.min(total, y + (fades.some(near) ? 6 : 16));   // close stops inside a fade
+    }
+    waterEl.style.top = top0+'px'; waterEl.style.height = (total+4)+'px';   // 4px under the footer: no hairline at a fractional edge
+    waterEl.style.backgroundImage = GRAD+stops.join(',')+')';
     if(!waterEl.style.getPropertyValue('--dither')){ if(!ditherURL) ditherURL = ditherTile(); waterEl.style.setProperty('--dither', 'url("'+ditherURL+'")'); }
     document.documentElement.classList.add('water-on');
   }
@@ -362,6 +390,7 @@
      (8px or more): it slides back on its near-opaque bar (.is-stuck). Keyboard focus inside it (:focus-visible; a mouse
      click leaves focus on a link too, and that must not hold the bar), or a jump to an anchor, keeps it shown (the anchor lands below it: scroll-margin-top in base.css). While the phone menu is open nothing changes.
      will-change only while it slides (.is-moving), so iPhone Safari keeps no extra layer between slides. */
+  var pinBar = null;   // the header's jump lock, for jumps that are not #links (the scroll arrow)
   var bar = document.querySelector('.topbar[data-smart-header="on"]');
   if(bar){
     var rootEl = document.documentElement, lastY = 0, acc = 0, hidden = false, stuck = false, pinned = false, pinT, pinCap, ticking = false, TH = 8;
@@ -414,6 +443,7 @@
       if(a && a.pathname === location.pathname && a.hash && a.hash.length > 1) pin();
     });
     window.addEventListener('hashchange', pin);
+    pinBar = pin;
     bar.addEventListener('focusin', function(){ if(kbFocus()) setHidden(false); });
     // Back/Forward from the browser's page cache: the page comes back frozen as it was left. Start fresh from where it is now.
     window.addEventListener('pageshow', function(e){
@@ -422,6 +452,65 @@
       bar.classList.remove('is-moving'); update();
     });
     lastY = curY(); if(location.hash) pin(); update();
+  }
+
+  /* ================= SCROLL ARROW (12-17): inner pages only =================
+     A small down arrow at the bottom centre of the first screen, made here so there is nothing without JavaScript.
+     Shown only when: the page opens at its top, it scrolls, less than PEEK px of the first content is in view, and the arrow's
+     tap box touches no text, button or picture. It fades out on the first scroll and is then removed for this page view. */
+  var cueHead = document.querySelector('.page-head.z-head'), cueBody = document.querySelector('.z-clearing'), cueFirst = cueBody && cueBody.querySelector('.wrap');
+  if(cueHead && cueFirst){
+    var PEEK = 48, CUE = 48, cue = null, cueDone = false;
+    var pageY = function(){ return window.scrollY || window.pageYOffset || 0; };
+    // where the arrow may go: the top of its tap box (page px), or null when it should not show
+    var cueSpot = function(){
+      var sy = pageY(), vh = window.innerHeight, vw = document.documentElement.clientWidth, first = cueFirst.getBoundingClientRect().top + sy;
+      if(vh - first >= PEEK || document.documentElement.scrollHeight - vh < PEEK) return null;
+      var top = Math.min(vh - 6, first - 2) - CUE, box = { l: vw/2 - CUE/2, r: vw/2 + CUE/2, t: top - sy, b: top + CUE - sy };
+      var hits = function(r){ return r.width > 0 && r.height > 0 && r.left < box.r && r.right > box.l && r.top < box.b && r.bottom > box.t; };
+      if(box.t < 100) return null;
+      var w = document.createTreeWalker(cueHead, NodeFilter.SHOW_TEXT), n, range = document.createRange();
+      while((n = w.nextNode())){ if(!n.textContent.trim() || n.parentNode === cue) continue; range.selectNodeContents(n);
+        if(Array.prototype.some.call(range.getClientRects(), hits)) return null; }
+      if(Array.prototype.some.call(cueHead.querySelectorAll('a,button:not(.scroll-cue),img,picture,video,figure'), function(e){ return hits(e.getBoundingClientRect()); })) return null;
+      return top;
+    };
+    var cueGone = function(){
+      if(cueDone) return; cueDone = true;
+      window.removeEventListener('scroll', cueScroll); window.removeEventListener('resize', cuePlace);
+      if(cue){ var c = cue; cue = null; c.classList.remove('on'); setTimeout(function(){ c.remove(); }, 450); }
+    };
+    var cueScroll = function(){ if(pageY() > 4) cueGone(); };
+    var cueGo = function(){
+      var clear = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-clear')) || 24;
+      var y = cueFirst.getBoundingClientRect().top + pageY() - clear;
+      cueBody.setAttribute('tabindex', '-1'); cueBody.focus({ preventScroll: true });   // the next Tab goes on from the content
+      if(pinBar) pinBar();
+      window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      cueGone();
+    };
+    var cuePlace = function(){
+      if(cueDone) return;
+      var top = cueSpot();
+      if(top === null){ if(cue){ cue.remove(); cue = null; } return; }
+      if(!cue){
+        cue = document.createElement('button'); cue.type = 'button'; cue.className = 'scroll-cue'; cue.setAttribute('aria-label', 'Scroll to content');
+        cue.innerHTML = '<svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        cue.addEventListener('click', cueGo); cueHead.appendChild(cue);
+        cue.getBoundingClientRect(); cue.classList.add('on');   // laid out first, so it fades in
+      }
+      // white or navy, whichever reads better on the water behind it (always above 4:1)
+      var c = waterAt ? waterAt(top + CUE/2) : [1,7,22], lum = .2126*lin(c[0]) + .7152*lin(c[1]) + .0722*lin(c[2]);
+      cue.style.color = lum > .207 ? 'var(--text-l)' : '#fff';
+      cue.style.top = Math.round(top - (cueHead.getBoundingClientRect().top + pageY())) + 'px';
+    };
+    var cueStart = function(){ setTimeout(function(){
+      if(location.hash || pageY() > 4){ cueDone = true; return; }                  // opened at an anchor, or put back mid-page
+      window.addEventListener('scroll', cueScroll, { passive: true }); window.addEventListener('resize', cuePlace);
+      cuePlace();
+    }, 600); };
+    var cueFonts = function(){ if(document.fonts && document.fonts.ready) document.fonts.ready.then(cueStart); else cueStart(); };
+    if(document.readyState === 'complete') cueFonts(); else window.addEventListener('load', cueFonts);
   }
 
   /* ================= OPENED FROM DISK (file://): folder links -> folder/index.html =================

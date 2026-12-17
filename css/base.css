@@ -108,6 +108,10 @@ a{color:inherit;text-decoration:none}
      --to     color at its bottom
      --land   optional color reached early, at --settle from the top (a fast clearing behind padding)
      --sink   optional distance from the bottom where the color starts sinking toward --to
+     --fade-mid + --fade-spread   on the two zones around a dark-to-light fade (page heads, the homepage's check -> visit):
+              the fade's middle, measured from the seam between them, and its softness (sigma). js/site.js draws it as a Gaussian
+              S-curve, so it has no corners; its tails run on behind the text above and below, which is how it is long without extra space
+     --run    the footer only: length of its fade (longer than --settle, its padding, so it ends softly behind the logo)
    Colors come from the water scale --w0 (abyss) to --w9 (clear). Text theme follows depth:
      .deep  (light text)  only while the zone stays at or below --w3
      .clear (dark text)   from --w7 up (the homepage report starts just past w6, about 7.5:1); never put text over w4 to w6
@@ -115,14 +119,35 @@ a{color:inherit;text-decoration:none}
 :root{
   --w0:#010716;--w1:#031634;--w2:#062A5A;--w3:#0B3D73;--w4:#1A5D98;
   --w5:#3F86BF;--w6:#7FB4DD;--w7:#BCDCF1;--w8:#E2EFF8;--w9:#EEF4F9;
-  --w3c:#416B98;   /* clearing seam: 30% of the way from w3 to w7 (oklab), so the curve through it is an S */
+  --w3c:#416B98;   /* marks the seam of a dark-to-light fade; the real colours there come from the curve */
 }
 .zone{--land:var(--from);--settle:0px;--sink:100%;position:relative}
 /* Fallback only (no JS): each zone paints its own gradient on a layer BELOW the shared water layer,
-   so when the water fades in on top, nothing flashes or shifts. */
-.zone::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   so when the water fades in on top, nothing flashes or shifts. It reaches 1px under the next zone (no hairline at 125%). */
+.zone::before{content:"";position:absolute;inset:0 0 -1px;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,var(--from) 0,var(--land) var(--settle),var(--land) calc(100% - var(--sink)),var(--to) 100%);
   background:linear-gradient(180deg in oklab,var(--from) 0,var(--land) var(--settle),var(--land) calc(100% - var(--sink)),var(--to) 100%)}
+/* the same fallback for the dark-to-light fade: the S-curve as fixed stops around its middle (--o), shared by both zones */
+.z-head::before,.z-clearing::before,#check::before,#visit::before{--o:var(--fade-mid);--fade-stops:
+  #316BA3 calc(var(--o) + -0.6*var(--fade-spread)),
+  #447FB5 calc(var(--o) + -0.25*var(--fade-spread)),
+  #5C95C7 calc(var(--o) + 0.1*var(--fade-spread)),
+  #78ACD7 calc(var(--o) + 0.5*var(--fade-spread)),
+  #92BFE3 calc(var(--o) + 0.9*var(--fade-spread)),
+  #AAD0EC calc(var(--o) + 1.4*var(--fade-spread)),
+  #BADBF0 calc(var(--o) + 2*var(--fade-spread)),
+  #C3E0F2 calc(var(--o) + 2.8*var(--fade-spread))}
+.z-head::before,#check::before{--o:calc(100% + var(--fade-mid))}
+.z-clearing::before,#visit::before{background:linear-gradient(180deg,#1E568E calc(var(--o) + -1*var(--fade-spread)),var(--fade-stops),var(--to) 100%)}
+.z-head::before{background:linear-gradient(180deg,var(--w0) 0,#00091C calc(var(--o)*.2),#000D29 calc(var(--o)*.35),#00153A calc(var(--o)*.5),#00204C calc(var(--o)*.62),
+  #003468 calc(var(--o) + -1.8*var(--fade-spread)),
+  #0B4279 calc(var(--o) + -1.4*var(--fade-spread)),
+  #1E568E calc(var(--o) + -1*var(--fade-spread)),var(--fade-stops))}
+#check::before{background:linear-gradient(180deg,var(--w1) 0,#021D43 calc(var(--o)*.25),#002350 calc(var(--o)*.5),#002F62 calc(var(--o)*.75),
+  #093E75 calc(var(--o) + -1.8*var(--fade-spread)),
+  #12487F calc(var(--o) + -1.4*var(--fade-spread)),
+  #1E568E calc(var(--o) + -1*var(--fade-spread)),var(--fade-stops))}
+footer.zone::before{inset:0;background:linear-gradient(180deg,var(--w9) 0,#E9EFF4 calc(var(--run)*0.1),#D7DEE4 calc(var(--run)*0.2),#B9C1C9 calc(var(--run)*0.3),#929BA5 calc(var(--run)*0.4),#68727F calc(var(--run)*0.5),#404B5A calc(var(--run)*0.6),#202C3B calc(var(--run)*0.7),#0B1625 calc(var(--run)*0.8),#020A19 calc(var(--run)*0.9),var(--w0) var(--run))}
 /* The water: ONE continuous gradient behind every zone, built in JS from the depth anchors with a smooth
    (monotone cubic, oklab) curve, so the rate of change never jumps at a section edge. A static dither kills 8-bit banding. */
 #water{position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none;opacity:0;background-repeat:no-repeat;background-size:100% 100%;
@@ -132,9 +157,9 @@ a{color:inherit;text-decoration:none}
 .deep{color:var(--text-d);--text-d3:#9DB3C8}   /* dimmest light text lifted so it stays AA on --w3 */
 .clear{color:var(--text-l)}
 /* Depth map: the only place to edit when sections are added or reordered */
-:root{--clear-run:200px;--sink-run:230px;--check-pb:120px;--foot-sink:380px}
+:root{--clear-run:200px;--sink-run:230px;--check-pb:120px;--foot-sink:380px;--foot-run:460px}
 /* the sink into the footer lives in the footer itself (anchored to its top), so a growing FAQ can't move it */
-footer.zone{--from:var(--w9);--land:var(--w0);--settle:var(--foot-sink);--to:var(--w0)}
+footer.zone{--from:var(--w9);--land:var(--w0);--settle:var(--foot-sink);--run:var(--foot-run);--to:var(--w0)}
 .sec-head{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:56px;max-width:720px}
 h2{font-size:clamp(30px,3.3vw,48px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
 .sec-head p{color:var(--text-d2);font-weight:300;font-size:17px;max-width:36em}
@@ -254,7 +279,7 @@ footer>.wrap{position:relative;z-index:1}
   .faq .grid{grid-template-columns:1fr;gap:40px}
 }
 @media (max-width:759px){
-  :root{--clear-run:150px;--sink-run:170px;--check-pb:84px;--foot-sink:280px}
+  :root{--clear-run:150px;--sink-run:170px;--check-pb:84px;--foot-sink:280px;--foot-run:345px}
   .topbar{height:72px;padding-top:6px}
   :root:has(.topbar[data-smart-header="on"]){--head-clear:84px}
   .brand-nav{--logo-h:44px}
