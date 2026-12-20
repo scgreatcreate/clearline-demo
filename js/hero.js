@@ -471,6 +471,9 @@
   if(!rows.length) return;
   var SLOW = 1.15;                                                        // the whole scan, 15% slower than design B's timings below (Elio, 12-20)
   var LIT = 600 * SLOW;                                                   // ms an icon stays lit
+  // Same line speed everywhere: design B's beat per row is for the desktop rows (99, 134, 98 px tall). A taller row (phones: about
+  // 126, 193, 125) gets a longer beat in proportion, so the line does not race; never shorter, so desktop stays exactly as it is.
+  var REF = [99, 134, 98];
   var chips = rows.map(function(r){ return r.querySelector('.chip'); }), recs = Array.prototype.slice.call(card.querySelectorAll('.rec'));
   var done = false, playing = false, tl = null, line = null, ghosts = [], io = null, passed = null;
 
@@ -506,17 +509,19 @@
       .set(line, { opacity:1, y:rows[0].offsetTop });
     rows.forEach(function(r, i){
       var icon = r.querySelector('.st'), rec = r.querySelector('.rec');
-      tl.to(line, { y:r.offsetTop + r.offsetHeight, duration:.42, ease:'power1.inOut' })
-        .to(r, { opacity:1, duration:.35, ease:'power2.out' }, '<0.15')
-        .to(ghosts[i], { opacity:0, duration:.35, ease:'power2.out' }, '<')
+      var f = Math.max(1, r.offsetHeight / (REF[i] || REF[REF.length - 1]));   // this row's beat, stretched as a whole
+      tl.to(line, { y:r.offsetTop + r.offsetHeight, duration:.42*f, ease:'power1.inOut' })
+        .to(r, { opacity:1, duration:.35*f, ease:'power2.out' }, '<'+(.15*f))
+        .to(ghosts[i], { opacity:0, duration:.35*f, ease:'power2.out' }, '<')
         .call(function(){ icon.classList.add('lit'); gsap.delayedCall(LIT/1000, function(){ icon.classList.remove('lit'); }); }, null, '<')
-        .fromTo(chips[i], { opacity:0, x:-6 }, { opacity:1, x:0, duration:.35, ease:'back.out(2)' }, '<0.1');
-      if(rec) tl.to(rec, { opacity:1, duration:.35 }, '<0.1');
+        .fromTo(chips[i], { opacity:0, x:-6 }, { opacity:1, x:0, duration:.35*f, ease:'back.out(2)' }, '<'+(.1*f));
+      if(rec) tl.to(rec, { opacity:1, duration:.35*f }, '<'+(.1*f));
     });
     tl.to(line, { opacity:0, duration:.4 });
     // start once the setup has been painted, so the fade does not lose its first frames to it
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(!done) tl.play(); }); }); });
-    setTimeout(finish, 6000);   // 3.5 s long; GSAP's clock slows down when a browser hands out very few frames: never leave the card half hidden
+    // GSAP's clock slows down when a browser hands out very few frames: never leave the card half hidden. 2 s after its normal end (+ the few frames before it starts).
+    setTimeout(finish, Math.round(tl.duration() / tl.timeScale() * 1000) + 2250);
   }
 
   // Already on screen (a reload in the middle of the page): the card stays, only its rows are scanned. Otherwise it waits, hidden.
