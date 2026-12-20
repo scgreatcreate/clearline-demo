@@ -42,7 +42,13 @@
 @media print{.scroll-cue{display:none!important}}
 
 /* ---------- page body (clear) ---------- */
-.page-body{padding:var(--settle) 0 120px}
+.page-body{padding:calc(var(--settle) + var(--push,0px)) 0 120px}
+/* --push: extra clear water between the fade and the first content, on five pages only (12-20). The fade itself stays the same.
+   Cards: just enough that Elio's laptop window (1512x706) shows none of the first row, plus 8px (14 + 8, 44 + 8). Not on phones.
+   Legal pages: the space of the removed "Template" banner (54px + 40px margin; its text took two lines up to 471px), so the text kept its place. */
+.push-legal{--push:94px}
+@media (max-width:471px){.push-legal{--push:118px}}
+@media (min-width:760px){.push-cards{--push:22px}.push-report{--push:52px}}
 .page-body>.wrap{position:relative;z-index:1}
 .prose{max-width:46em;color:var(--text-l2);font-size:16px;line-height:1.7}
 .prose>*+*{margin-top:18px}
@@ -110,7 +116,6 @@
 /* legal templates */
 .template-banner{max-width:46em;padding:14px 18px;border-radius:12px;background:var(--fix-bg);color:var(--fix-l);font-size:15px;border:1px solid rgba(181,114,10,.25)}
 .template-banner strong{font-weight:600}
-.template-banner+.body-sec{margin-top:40px}
 .legal h2{font-size:clamp(20px,1.8vw,24px);margin-top:36px}
 .legal .updated{margin-top:36px;font-size:13px}
 

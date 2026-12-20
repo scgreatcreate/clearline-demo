@@ -456,16 +456,17 @@
 
   /* ================= SCROLL ARROW (12-17): inner pages only =================
      A small down arrow at the bottom centre of the first screen, made here so there is nothing without JavaScript.
-     Shown only when: the page opens at its top, it scrolls, less than PEEK px of the first content is in view, and the arrow's
+     Shown only when: the page opens at its top, it scrolls, less than PEEK px of the first content is in view (48,
+     or data-cue-peek on the body section: 120 on the legal pages, 12-20), and the arrow's
      tap box touches no text, button or picture. It fades out on the first scroll and is then removed for this page view. */
   var cueHead = document.querySelector('.page-head.z-head'), cueBody = document.querySelector('.z-clearing'), cueFirst = cueBody && cueBody.querySelector('.wrap');
   if(cueHead && cueFirst){
-    var PEEK = 48, CUE = 48, cue = null, cueDone = false;
+    var PEEK = parseFloat(cueBody.getAttribute('data-cue-peek')) || 48, CUE = 48, cue = null, cueDone = false;
     var pageY = function(){ return window.scrollY || window.pageYOffset || 0; };
     // where the arrow may go: the top of its tap box (page px), or null when it should not show
     var cueSpot = function(){
       var sy = pageY(), vh = window.innerHeight, vw = document.documentElement.clientWidth, first = cueFirst.getBoundingClientRect().top + sy;
-      if(vh - first >= PEEK || document.documentElement.scrollHeight - vh < PEEK) return null;
+      if(vh - first >= PEEK || document.documentElement.scrollHeight - vh < 48) return null;
       var top = Math.min(vh - 6, first - 2) - CUE, box = { l: vw/2 - CUE/2, r: vw/2 + CUE/2, t: top - sy, b: top + CUE - sy };
       var hits = function(r){ return r.width > 0 && r.height > 0 && r.left < box.r && r.right > box.l && r.top < box.b && r.bottom > box.t; };
       if(box.t < 100) return null;
