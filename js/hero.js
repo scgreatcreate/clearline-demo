@@ -469,7 +469,8 @@
   if(!card || typeof window.gsap === 'undefined' || reduceMQ.matches || !('IntersectionObserver' in window)) return;
   var rows = Array.prototype.slice.call(card.querySelectorAll('.row'));
   if(!rows.length) return;
-  var LIT = 600;                                                          // ms an icon stays lit
+  var SLOW = 1.15;                                                        // the whole scan, 15% slower than design B's timings below (Elio, 12-20)
+  var LIT = 600 * SLOW;                                                   // ms an icon stays lit
   var chips = rows.map(function(r){ return r.querySelector('.chip'); }), recs = Array.prototype.slice.call(card.querySelectorAll('.rec'));
   var done = false, playing = false, tl = null, line = null, ghosts = [], io = null, passed = null;
 
@@ -500,6 +501,7 @@
     gsap.set(rows, { opacity:0, willChange:'opacity' });
     if(+gsap.getProperty(card, 'opacity') === 0) gsap.set(card, { opacity:.01 });   // painted during the delay, so the fade itself starts smoothly
     tl = gsap.timeline({ paused:true, onComplete:finish });
+    tl.timeScale(1 / SLOW);
     tl.to(card, { y:0, opacity:1, duration:.8, ease:'power3.out' })
       .set(line, { opacity:1, y:rows[0].offsetTop });
     rows.forEach(function(r, i){
@@ -514,7 +516,7 @@
     tl.to(line, { opacity:0, duration:.4 });
     // start once the setup has been painted, so the fade does not lose its first frames to it
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(!done) tl.play(); }); }); });
-    setTimeout(finish, 5000);   // 3 s long; GSAP's clock slows down when a browser hands out very few frames: never leave the card half hidden
+    setTimeout(finish, 6000);   // 3.5 s long; GSAP's clock slows down when a browser hands out very few frames: never leave the card half hidden
   }
 
   // Already on screen (a reload in the middle of the page): the card stays, only its rows are scanned. Otherwise it waits, hidden.
