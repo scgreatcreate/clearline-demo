@@ -178,6 +178,9 @@ h1 .w{display:inline-block;will-change:transform}
 .visit-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform calc(var(--duration-very-slow) * 1.05) var(--ease-smooth-out)}
 @media (hover:hover){.visit-card:hover .visit-media img{transform:scale(1.08)}}   /* same as the "What we check" cards */
 .visit-card figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:#38526D}   /* on the light end of the fade: a step darker than --text-l2, 5:1 */
+/* phones: a photo that is not there yet when its turn comes fades in over the blue, instead of popping (site.js) */
+.visit-media img.late{opacity:0}
+.visit-media img.late.ready{opacity:1;transition:opacity var(--duration-medium) var(--ease-out)}
 /* desktop entrance (site.js adds .visit-anim only for mouse screens without reduced motion): the three items of a row (2 photos + its
    text) come in one by one from left to right, once: "one, two, three", 260ms apart (site.js: STEP, it sets --d), 1300ms each. The
    opacity starts and ends softly, the 16px rise settles with an ease-out. It starts when the row is properly in view and its photos
@@ -251,19 +254,25 @@ h1 .w{display:inline-block;will-change:transform}
 .report .sec-head p{color:var(--text-l2)}
 .report .legend{display:grid;gap:14px;margin-top:8px}
 .legend div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--text-l2)}
-.doc{background:var(--white);border-radius:18px;border:1px solid var(--line-l);box-shadow:0 30px 60px -40px rgba(0,34,77,.35);overflow:hidden;overflow:clip}
+.doc{position:relative;background:var(--white);border-radius:18px;border:1px solid var(--line-l);box-shadow:0 30px 60px -40px rgba(0,34,77,.35);overflow:hidden;overflow:clip}
 .doc-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line-l)}
 
 .doc-meta{padding:16px 26px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:var(--text-l2);border-bottom:1px solid var(--line-l);background:#F8FBFD}
 .doc-meta b{font-weight:500;color:var(--text-l)}
 .stamp{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--pass-l);border:1.5px solid currentColor;border-radius:6px;padding:4px 10px}
 .rows{list-style:none}
-.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:20px 26px;border-bottom:1px solid var(--line-l);transition:background-color var(--duration-fast) var(--ease-smooth-out)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:20px 26px;border-bottom:1px solid var(--line-l);transition:background-color var(--duration-fast) var(--ease-smooth-out)}
 .row:last-child{border-bottom:0}
 .row:hover{background:#F6FAFD}
-.row .st{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
-.row.pass .st{background:var(--pass-bg);color:var(--pass-l)}
-.row.fix .st{background:var(--fix-bg);color:var(--fix-l)}
+/* icon tile (12-20): says what was checked; the status is only in the chip. Lit = while the scan line passes, or the row is hovered. */
+.row .st{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-top:1px;background:rgba(0,128,212,.12);color:#0072BF;
+  transition:background-color var(--duration-fast) var(--ease-smooth-out),color var(--duration-fast) var(--ease-smooth-out)}
+.row .st.lit{background:var(--blue);color:#fff}
+@media (hover:hover){.row:hover .st{background:var(--blue);color:#fff}}
+/* the scan line (js/hero.js makes it, and takes it away after the one play); moved by transform only */
+.row.ghost{position:absolute;left:0;right:0;border-color:transparent;opacity:.28;filter:blur(3px);will-change:opacity;pointer-events:none}
+.doc-scan{position:absolute;z-index:1;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--accent) 20%,var(--accent) 80%,transparent);
+  box-shadow:0 0 18px 4px rgba(1,148,253,.35);opacity:0;pointer-events:none;will-change:transform,opacity}
 .row .what{font-size:15px;font-weight:500;line-height:1.4}
 .row .note{font-size:13px;color:var(--text-l2);margin-top:4px}
 .row .rec{margin-top:10px;font-size:13px;color:var(--text-l);background:var(--fix-bg);border-radius:8px;padding:8px 12px;display:inline-block}
@@ -488,7 +497,10 @@ h1 .w{display:inline-block;will-change:transform}
   .steps li::after{display:none!important}           /* no connectors in the 2 x 2 grid */
   .legend .chip{white-space:nowrap}
   .steps .t{font-size:14px}
-  .row{grid-template-columns:24px minmax(0,1fr);padding:18px}
+  .row{grid-template-columns:34px minmax(0,1fr);gap:14px 12px;padding:18px}
+  .row .st{width:34px;height:34px;border-radius:10px}
+  .row .st svg{width:19px;height:19px}
+  @media (max-width:389px){.row{column-gap:8px;grid-template-columns:30px minmax(0,1fr)}.row .st{width:30px;height:30px;border-radius:9px}.row .st svg{width:18px;height:18px}}   /* small phones: the text keeps its width */
   .row .rd{grid-column:2;text-align:left;display:flex;gap:10px;align-items:center}
   .row .chip{margin-top:0}
   .doc-head,.doc-meta{padding-inline:18px}

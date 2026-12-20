@@ -264,6 +264,26 @@
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); render(); });
     }
     var swipe = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 759px)').matches;
+    // Swipe row: lazy photos further along are only asked for once they slide in (a blue square for a moment). So when the
+    // section is about a screen and a half away, all four are fetched. Not at page start: the hero comes first.
+    if(swipe && 'IntersectionObserver' in window){
+      var near = new IntersectionObserver(function(es){
+        if(!es.some(function(e){ return e.isIntersecting; })) return;
+        near.disconnect();
+        Array.prototype.forEach.call(row.querySelectorAll('img'), function(im){
+          if(!(im.complete && im.naturalWidth)){
+            im.classList.add('late');
+            im.addEventListener('load', function(){
+              im.classList.add('ready');
+              setTimeout(function(){ im.classList.remove('late','ready'); }, 600);
+            }, {once:true});
+            im.addEventListener('error', function(){ im.classList.remove('late'); }, {once:true});
+          }
+          im.loading = 'eager';
+        });
+      }, { rootMargin:'150% 0px' });
+      near.observe(scroller);
+    }
     if(swipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     var body = document.querySelector('.visit-body'), texts = body ? body.querySelectorAll('.visit-text') : [];
     if(cards.length < 4 || texts.length < 2) return;

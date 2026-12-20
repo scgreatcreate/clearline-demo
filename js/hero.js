@@ -455,3 +455,83 @@
   }
 
 })();
+
+/* ================= REPORT CARD: the scan reveal (12-20, from design B "The Report") =================
+   Plays once, when about 38% of the card is in view: the card fades up, then a glowing line runs down row by row; each row
+   sharpens, its icon lights up for a moment, and its chip (and the "Recommended" note) comes in.
+   Everything hidden is hidden from here, so without JavaScript or GSAP, or with reduced motion, the card simply shows.
+   Opacity, not visibility: screen readers can read the whole card at any time.
+   The blur: a filter that changes on the live row made this laptop drop frames (41 fps), because its icon and chip repaint inside
+   it. So each row gets a blurred copy that never changes (.ghost), and the two cross-fade: same look, opacity only. */
+(function(){
+  'use strict';
+  var card = document.querySelector('.report .doc'), reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!card || typeof window.gsap === 'undefined' || reduceMQ.matches || !('IntersectionObserver' in window)) return;
+  var rows = Array.prototype.slice.call(card.querySelectorAll('.row'));
+  if(!rows.length) return;
+  var LIT = 600;                                                          // ms an icon stays lit
+  var chips = rows.map(function(r){ return r.querySelector('.chip'); }), recs = Array.prototype.slice.call(card.querySelectorAll('.rec'));
+  var done = false, playing = false, tl = null, line = null, ghosts = [], io = null, passed = null;
+
+  // the card as it is in the HTML: nothing inline left, no line. Also the way out at any moment.
+  function finish(){
+    if(done) return; done = true;
+    if(io) io.disconnect();
+    if(passed) passed.disconnect();
+    if(tl) tl.kill();
+    gsap.set([card].concat(rows, chips, recs), { clearProps:'opacity,transform,willChange' });
+    if(line) line.remove();
+    ghosts.forEach(function(g){ g.remove(); });
+    rows.forEach(function(r){ r.querySelector('.st').classList.remove('lit'); });
+    window.removeEventListener('beforeprint', finish);
+  }
+  function play(){
+    if(playing || done) return; playing = true;
+    io.disconnect();
+    line = document.createElement('span'); line.className = 'doc-scan'; line.setAttribute('aria-hidden','true');
+    card.appendChild(line);
+    gsap.set(chips.concat(recs), { opacity:0 });
+    ghosts = rows.map(function(r){
+      var g = r.cloneNode(true); g.classList.add('ghost'); g.setAttribute('aria-hidden','true');
+      g.style.top = r.offsetTop+'px'; g.style.height = r.offsetHeight+'px';
+      return g;
+    });
+    ghosts.forEach(function(g){ card.appendChild(g); });
+    gsap.set(rows, { opacity:0, willChange:'opacity' });
+    if(+gsap.getProperty(card, 'opacity') === 0) gsap.set(card, { opacity:.01 });   // painted during the delay, so the fade itself starts smoothly
+    tl = gsap.timeline({ paused:true, onComplete:finish });
+    tl.to(card, { y:0, opacity:1, duration:.8, ease:'power3.out' })
+      .set(line, { opacity:1, y:rows[0].offsetTop });
+    rows.forEach(function(r, i){
+      var icon = r.querySelector('.st'), rec = r.querySelector('.rec');
+      tl.to(line, { y:r.offsetTop + r.offsetHeight, duration:.42, ease:'power1.inOut' })
+        .to(r, { opacity:1, duration:.35, ease:'power2.out' }, '<0.15')
+        .to(ghosts[i], { opacity:0, duration:.35, ease:'power2.out' }, '<')
+        .call(function(){ icon.classList.add('lit'); gsap.delayedCall(LIT/1000, function(){ icon.classList.remove('lit'); }); }, null, '<')
+        .fromTo(chips[i], { opacity:0, x:-6 }, { opacity:1, x:0, duration:.35, ease:'back.out(2)' }, '<0.1');
+      if(rec) tl.to(rec, { opacity:1, duration:.35 }, '<0.1');
+    });
+    tl.to(line, { opacity:0, duration:.4 });
+    // start once the setup has been painted, so the fade does not lose its first frames to it
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(!done) tl.play(); }); }); });
+    setTimeout(finish, 5000);   // 3 s long; GSAP's clock slows down when a browser hands out very few frames: never leave the card half hidden
+  }
+
+  // Already on screen (a reload in the middle of the page): the card stays, only its rows are scanned. Otherwise it waits, hidden.
+  var b = card.getBoundingClientRect();
+  if(b.bottom <= 0) return;
+  if(b.top >= window.innerHeight) gsap.set(card, { y:24, opacity:0 });
+  io = new IntersectionObserver(function(es){
+    var e = es[es.length - 1], vh = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+    if(e.isIntersecting && (e.intersectionRatio >= .38 || e.intersectionRect.height >= vh * .5)) play();
+  }, { threshold:[0, .1, .2, .3, .38, .5, .7, 1] });
+  io.observe(card);
+  // Skipped (a reload further down, an anchor, a menu jump): once the card is above the screen it is just there, so nobody scrolls
+  // up to an empty spot. This "screen" is everything above the real one.
+  passed = new IntersectionObserver(function(es){
+    if(es[es.length - 1].isIntersecting) finish();
+  }, { rootMargin:'100000px 0px -100% 0px', threshold:1 });
+  passed.observe(card);
+  window.addEventListener('beforeprint', finish);
+  if(reduceMQ.addEventListener) reduceMQ.addEventListener('change', function(){ if(reduceMQ.matches) finish(); });
+})();
